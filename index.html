@@ -371,16 +371,16 @@
   }
 </style>
 </head>
-<body class="java">
+<body>
 
 <div class="switcher">
-  <button id="tab-java" class="tab-btn active" type="button">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
-    جافا (Java)
-  </button>
-  <button id="tab-bedrock" class="tab-btn" type="button">
+  <button id="tab-bedrock" class="tab-btn active" type="button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>
     بيدروك (Bedrock)
+  </button>
+  <button id="tab-java" class="tab-btn" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+    جافا (Java)
   </button>
 </div>
 
@@ -524,7 +524,7 @@ const LOADER_AR = {
 const $ = (id) => document.getElementById(id);
 
 const state = {
-  mode: 'java',
+  mode: 'bedrock',
   q: '', cat: '', loader: '', ver: '', sort: 'relevance',
   offset: 0, total: 0, hits: [], loading: false, done: false, error: null
 };
@@ -1400,6 +1400,7 @@ function route() {
   }
   const m = hash.match(/^\/mod\/(.+)$/);
   if (m) {
+    if (state.mode !== 'java') setMode('java');
     showDetailView();
     renderDetail(decodeURIComponent(m[1]));
     return;
