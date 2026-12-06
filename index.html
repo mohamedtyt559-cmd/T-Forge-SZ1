@@ -129,6 +129,11 @@
     -webkit-text-fill-color: transparent;
     display: inline-block;
   }
+  .logo-sub {
+    font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: .95rem;
+    letter-spacing: .42em; color: var(--accent); direction: ltr;
+    margin-top: 2px; opacity: .92; text-transform: uppercase;
+  }
   .sub { color: var(--muted); font-size: .96rem; margin-top: 8px; }
   .sub b { color: #e2e8f0; font-weight: 700; }
   .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
@@ -442,6 +447,14 @@
     color: var(--muted); font-size: .84rem; font-weight: 600; text-decoration: none; cursor: pointer;
   }
   .fnav a:hover, .fnav button:hover { color: var(--accent); }
+  .rel-note { grid-column: 1 / -1; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.02); padding: 14px 16px; }
+  .rel-note .rn-t { font-size: .88rem; font-weight: 900; color: #e2e8f0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rel-note .rn-p { color: var(--muted); font-size: .82rem; line-height: 1.85; margin-top: 6px; }
+  .rel-note .rn-list { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .rel-note .rn-list li { color: var(--dim); font-size: .8rem; line-height: 1.7; padding-inline-start: 16px; position: relative; }
+  .rel-note .rn-list li::before { content: "\2022"; position: absolute; inset-inline-start: 2px; color: var(--accent); font-weight: 900; }
+  .rel-note .rn-link { display: inline-block; margin-top: 10px; color: var(--accent); font-size: .78rem; text-decoration: none; direction: ltr; unicode-bidi: isolate; }
+  .rel-note .rn-link:hover { text-decoration: underline; }
   .foot-bottom {
     border-top: 1px solid var(--border);
     padding-top: 16px; padding-bottom: 22px;
@@ -462,6 +475,7 @@
     .brand .ver { display: none; }
     .tab-btn { padding: 7px 11px; font-size: .82rem; }
     .hero-band { padding: 26px 0 16px; }
+    .logo-sub { font-size: .8rem; letter-spacing: .34em; }
     .sub { font-size: .88rem; }
     .hero-pills { gap: 6px; }
     .pill { font-size: .74rem; padding: 6px 10px; }
@@ -587,6 +601,7 @@
   <section class="hero-band">
     <div class="wrap">
       <div class="logo">T FORGE</div>
+      <div class="logo-sub">SZ1</div>
       <p class="sub" id="sub">إضافات وباكات ماين كرافت بيدروك — التحميل من <b>CurseForge</b></p>
       <div class="hero-pills">
         <span class="pill">📦 <b id="hero-count">…</b> إضافة بيدروك</span>
@@ -595,7 +610,7 @@
       </div>
       <div class="hero-cta">
         <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank" rel="noopener noreferrer">
-          <span class="play-ico" aria-hidden="true"></span> حمّل ماين كرت
+          <span class="play-ico" aria-hidden="true"></span> حمّل ماين كرافت
         </a>
       </div>
     </div>
@@ -775,6 +790,18 @@
         <span class="sig">Tanjiro Kamado</span>
         <span class="mark" aria-hidden="true">✦</span>
       </div>
+    </div>
+    <div class="rel-note">
+      <div class="rn-t"><span aria-hidden="true">🚀</span> رسميًا: النسخة الأولى المستقرة من T FORGE SZ1</div>
+      <p class="rn-p">كتالوج عربي لمودات وإضافات ماين كرافت، بيدروك وجافا، في مكان واحد:</p>
+      <ul class="rn-list">
+        <li>أكتر من ١٥٠ إضافة بيدروك جاهزة</li>
+        <li>مودات جافا مباشرة من Modrinth</li>
+        <li>أقسام واضحة: إضافات، باكات ملمس، عوالم، سكنز</li>
+        <li>إضافات أصلية من تصميم تنجرو، تنزيلها من الموقع على طول</li>
+        <li>كل تحميل بيوصل للمصدر الرسمي، وحقوق كل صاحب مود محفوظة</li>
+      </ul>
+      <a class="rn-link" href="https://mohamedtyt559-cmd.github.io/T-Forge-SZ1/">mohamedtyt559-cmd.github.io/T-Forge-SZ1</a>
     </div>
     <div class="fnav">
       <h4>🧭 الأقسام</h4>
