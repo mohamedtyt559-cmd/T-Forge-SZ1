@@ -2519,9 +2519,10 @@ function renderOwnDetail(slug) {
   frag.appendChild(hero);
 
   const ip = ILLUS_AT[o.slug];
-  if (o.illus) {
+  const bigArt = o.cover || o.illus;
+  if (bigArt) {
     const art = el('div');
-    art.style.cssText = 'width:100%;aspect-ratio:16/9;margin:14px auto 0;max-width:720px;border:1px solid var(--border);border-radius:14px;background-repeat:no-repeat;background-size:cover;background-image:url(' + JSON.stringify(o.illus) + ')';
+    art.style.cssText = 'width:100%;aspect-ratio:16/9;margin:14px auto 0;max-width:720px;border:1px solid var(--border);border-radius:14px;background-repeat:no-repeat;background-size:cover;background-image:url(' + JSON.stringify(bigArt) + ')';
     art.setAttribute('role', 'img');
     art.setAttribute('aria-label', 'صورة توضيحية لـ' + o.ar);
     frag.appendChild(art);
