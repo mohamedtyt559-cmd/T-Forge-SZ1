@@ -645,6 +645,17 @@
   .dl-count { display: inline-flex; align-items: center; font-size: .78rem; font-weight: 700; color: var(--muted, #94a3b8); background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
   .dl-count[hidden] { display: none; }
   .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .gate-ov { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(5,6,10,.72); backdrop-filter: blur(4px); }
+  .gate-box { position: relative; width: min(420px, 100%); background: #11151f; border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px 18px; box-shadow: 0 20px 60px rgba(0,0,0,.55); text-align: center; }
+  .gate-t { font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
+  .gate-mod { font-size: .8rem; color: var(--muted, #94a3b8); margin-bottom: 14px; word-break: break-all; }
+  .gate-in { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: #0b0e16; color: inherit; font: inherit; font-size: 1rem; text-align: left; }
+  .gate-in:focus { outline: 2px solid #ff3d6e; outline-offset: 1px; }
+  .gate-hint { margin-top: 8px; font-size: .82rem; color: #ff8aa5; }
+  .gate-hint[hidden] { display: none; }
+  .gate-go { width: 100%; margin-top: 14px; border: 0; cursor: pointer; justify-content: center; }
+  .gate-note { margin-top: 12px; font-size: .75rem; line-height: 1.6; color: var(--muted, #94a3b8); }
+  .gate-x { position: absolute; top: 8px; inset-inline-start: 10px; border: 0; background: transparent; color: var(--muted, #94a3b8); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -2426,6 +2437,119 @@ function seoItemList() {
 const __utSeo = updateTotals;
 updateTotals = function () { __utSeo(); seoItemList(); };
 setTimeout(seoAlt, 400);
+
+/* بوابة التحميل: خانة إيميل بس، والتحميل ما بيتعطلش أبدًا لو أي حاجة فشلت */
+const GATE_KEY = 'tforge_dl_email_v1';
+const GATE_URL = 'https://formsubmit.co/ajax/mohamedtyt559@gmail.com';
+function gateIsDl(a) {
+  return !!(a && a.href && /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//.test(a.href));
+}
+function gateLabel(u) {
+  try { return decodeURIComponent(String(u).split('/').pop() || '').replace(/\.(mcaddon|mcpack|apk)$/i, '').replace(/^\d+-/, '').replace(/_/g, ' '); }
+  catch (e) { return String(u); }
+}
+function gateSend(email, url) {
+  try {
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    if (ctl) setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 5000);
+    fetch(GATE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        email: email, mod: gateLabel(url), file: url, page: location.href,
+        _subject: 'T FORGE download: ' + gateLabel(url), _template: 'table', _captcha: 'false'
+      }),
+      keepalive: true, credentials: 'omit', signal: ctl ? ctl.signal : undefined
+    }).catch(function () {});
+  } catch (e) {}
+}
+function gateGo(url) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.rel = 'noopener';
+  a.setAttribute('data-gate-ok', '1');
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+function gateOpen(url) {
+  const old = document.getElementById('gate-ov');
+  if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.className = 'gate-ov';
+  ov.id = 'gate-ov';
+  const box = document.createElement('form');
+  box.className = 'gate-box';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'إيميلك قبل التحميل');
+  box.noValidate = true;
+  const h = document.createElement('div');
+  h.className = 'gate-t';
+  h.textContent = 'اكتب إيميلك وبعدها التحميل يبدأ';
+  const lab = document.createElement('div');
+  lab.className = 'gate-mod';
+  lab.dir = 'ltr';
+  lab.textContent = gateLabel(url);
+  const inp = document.createElement('input');
+  inp.type = 'email';
+  inp.className = 'gate-in';
+  inp.dir = 'ltr';
+  inp.placeholder = 'name@example.com';
+  inp.autocomplete = 'email';
+  inp.setAttribute('aria-label', 'الإيميل');
+  const hint = document.createElement('div');
+  hint.className = 'gate-hint';
+  hint.hidden = true;
+  hint.textContent = 'اكتب الإيميل صح، مثال: name@example.com';
+  const go = document.createElement('button');
+  go.type = 'submit';
+  go.className = 'btn-primary gate-go';
+  go.textContent = '⬇️ ابدأ التحميل';
+  const note = document.createElement('div');
+  note.className = 'gate-note';
+  note.textContent = 'إيميل بس، من غير باسورد ولا حساب. بيوصل لصاحب الموقع عشان يعرف إن التحميلات حقيقية، ومش هتتسأل تاني.';
+  const x = document.createElement('button');
+  x.type = 'button';
+  x.className = 'gate-x';
+  x.setAttribute('aria-label', 'إغلاق');
+  x.textContent = '×';
+  const close = function () { ov.remove(); document.removeEventListener('keydown', onKey, true); };
+  const onKey = function (ev) { if (ev.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey, true);
+  x.addEventListener('click', close);
+  ov.addEventListener('click', function (ev) { if (ev.target === ov) close(); });
+  box.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    const v = inp.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { hint.hidden = false; inp.focus(); return; }
+    try { localStorage.setItem(GATE_KEY, v); } catch (e) {}
+    gateSend(v, url);
+    close();
+    gateGo(url);
+  });
+  [x, h, lab, inp, hint, go, note].forEach(function (n) { box.appendChild(n); });
+  ov.appendChild(box);
+  document.body.appendChild(ov);
+  setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+}
+document.addEventListener('click', function (ev) {
+  let url = '';
+  try {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!gateIsDl(a) || a.hasAttribute('data-gate-ok')) return;
+    let saved = '';
+    try { saved = localStorage.getItem(GATE_KEY) || ''; } catch (e) {}
+    if (saved) { gateSend(saved, a.href); return; }
+    url = a.href;
+    ev.preventDefault();
+    gateOpen(url);
+  } catch (e) {
+    if (url) { try { gateGo(url); } catch (e2) { location.href = url; } }
+  }
+}, true);
 
 let ANNOUNCE = "رسميًا: النسخة الأولى المستقرة من T FORGE VERSION 1\n\nكتالوج عربي لمودات وإضافات ماين كرافت، بيدروك وجافا، في مكان واحد:\n- أكتر من ١٥٠ إضافة بيدروك جاهزة\n- مودات جافا مباشرة من Modrinth\n- أقسام واضحة: إضافات، باكات ملمس، عوالم، سكنز\n- إضافات أصلية من تصميم タンゴカマド، تنزيلها من الموقع على طول\n- كل تحميل بيوصل للمصدر الرسمي، وحقوق كل صاحب مود محفوظة\n\nhttps://mohamedtyt559-cmd.github.io/T-Forge-SZ1/\n\n#ماين_كرافت #Minecraft #Bedrock #مودات #T_FORGE";
 
