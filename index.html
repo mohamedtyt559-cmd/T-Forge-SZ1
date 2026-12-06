@@ -740,6 +740,11 @@
   @media (max-width: 560px) {
     .fab { width: 50px; height: 50px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   }
+
+  .sb-thanks { text-align: center; padding: 28px 22px; }
+  .sb-thanks h2 { justify-content: center; }
+  .sb-thanks .sb-tick { font-size: 2.1rem; line-height: 1; margin-bottom: 10px; }
+  .sb-thanks p { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -951,7 +956,7 @@
       <p>عامل مود أو إضافة لماينكرافت بيدروك وعايزها تتنشر على الموقع؟ اختار الملف من جهازك واملأ البيانات. كل مود بيتراجع بإيدي قبل ما يظهر على الموقع، والملف نفسه بيتفحص قبل النشر.</p>
     </div>
 
-    <form class="panel sb-form" id="sb-form" novalidate enctype="multipart/form-data">
+    <form class="panel sb-form" id="sb-form" novalidate method="POST" enctype="multipart/form-data" action="https://formsubmit.co/mohamedtyt559@gmail.com">
       <div class="sb-grid">
         <div class="sb-field">
           <label for="sb-name">اسمك</label>
@@ -983,6 +988,10 @@
           <span>أنا اللي عملت المود ده بنفسي، ومش منقول ولا معمول له إعادة تسمية من شغل حد تاني.</span>
         </label>
       </div>
+      <input type="hidden" name="_subject" value="T FORGE — مود جديد">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://mohamedtyt559-cmd.github.io/T-Forge-SZ1/#/thanks">
       <input type="text" name="_honey" id="sb-honey" class="sb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="sb-bar" id="sb-bar"><i id="sb-bar-fill"></i></div>
       <div class="sb-msg" id="sb-msg" role="status" aria-live="polite"></div>
@@ -1006,6 +1015,22 @@
         <li>ملف مش بيفتح فعلاً كـ <span class="sb-ltr" dir="ltr">.mcaddon</span> أو <span class="sb-ltr" dir="ltr">.mcpack</span>.</li>
         <li>ملف أكبر من ١٠ ميجا أو مش من نفس نوع الحزم.</li>
       </ul>
+    </div>
+  </div>
+</div>
+
+
+<div id="view-thanks" class="wrap hide">
+  <a class="back" href="#/">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    رجوع للكتالوج
+  </a>
+  <div class="sb-wrap">
+    <div class="panel sb-thanks">
+      <div class="sb-tick" aria-hidden="true">✅</div>
+      <h2>وصلنا مودك</h2>
+      <p>شكراً! الملف والبيانات وصلوا على إيميل صاحب الموقع. هنراجعه قبل النشر، وهنرد عليك على الإيميل اللي كتبته.</p>
+      <p class="sb-note">لو عايز تبعت مود تاني، <a href="#/submit">ارجع للفورم</a>.</p>
     </div>
   </div>
 </div>
@@ -2716,10 +2741,10 @@ document.addEventListener('click', function (ev) {
 
 /* --------------------- صفحة إرسال المودات --------------------- */
 (function () {
-  var FORM_URL = 'https://formsubmit.co/ajax/' + "mohamedtyt559@gmail.com";
   var MAIL = "mohamedtyt559@gmail.com";
   var MAX_BYTES = 10 * 1024 * 1024;
   var view = document.getElementById('view-submit');
+  var thanks = document.getElementById('view-thanks');
   var form = document.getElementById('sb-form');
   if (!view || !form) return;
   var msg = document.getElementById('sb-msg');
@@ -2732,23 +2757,28 @@ document.addEventListener('click', function (ev) {
   if (fab) fab.addEventListener('click', function () { location.hash = '#/submit'; });
   var HOME_TITLE = document.title;
   var SUB_TITLE = 'أرسل مودك | T Forge — T Forge Minecraft Bedrock Addons';
+  var THANKS_TITLE = 'وصلنا مودك | T Forge';
 
   function show(el, on) { if (el) el.classList.toggle('hide', !on); }
 
   function sync() {
-    var on = location.hash.replace(/^#/, '') === '/submit';
-    if (on) {
+    var h = location.hash.replace(/^#/, '');
+    var isSubmit = h === '/submit';
+    var isThanks = h === '/thanks';
+    if (isSubmit || isThanks) {
       show(document.getElementById('view-home'), false);
       show(document.getElementById('view-detail'), false);
       show(document.getElementById('view-bdetail'), false);
-      show(view, true);
+      show(view, isSubmit);
+      show(thanks, isThanks);
       if (fab) fab.classList.add('hide');
-      document.title = SUB_TITLE;
+      document.title = isSubmit ? SUB_TITLE : THANKS_TITLE;
       window.scrollTo(0, 0);
     } else {
       show(view, false);
+      show(thanks, false);
       if (fab) fab.classList.remove('hide');
-      if (document.title === SUB_TITLE) document.title = HOME_TITLE;
+      if (document.title === SUB_TITLE || document.title === THANKS_TITLE) document.title = HOME_TITLE;
     }
   }
   window.addEventListener('hashchange', function () { setTimeout(sync, 0); });
@@ -2771,10 +2801,7 @@ document.addEventListener('click', function (ev) {
     }, { passive: true });
   })();
 
-  function say(kind, text) {
-    msg.className = 'sb-msg show ' + kind;
-    msg.textContent = text;
-  }
+  function say(kind, text) { msg.className = 'sb-msg show ' + kind; msg.textContent = text; }
   function clearMsg() { msg.className = 'sb-msg'; msg.textContent = ''; }
   function bad(el, on) { if (el) el.classList.toggle('bad', !!on); }
   function fmtSize(n) {
@@ -2820,20 +2847,6 @@ document.addEventListener('click', function (ev) {
     return problems;
   }
 
-  function setSending(on, pct) {
-    btn.disabled = on;
-    if (on) {
-      btn.innerHTML = '<span class="sb-spin"></span>بنبعت الملف…';
-      bar.classList.add('on');
-      if (typeof pct === 'number') fill.style.width = Math.max(4, pct) + '%';
-      say('ok', 'بنرفع الملف، سيب الصفحة مفتوحة لحد ما تخلص.');
-    } else {
-      btn.innerHTML = '📤 ابعت المود';
-      bar.classList.remove('on');
-      fill.style.width = '0%';
-    }
-  }
-
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     clearMsg();
@@ -2847,54 +2860,43 @@ document.addEventListener('click', function (ev) {
       return;
     }
 
-    var fd = new FormData();
-    var f = fileIn.files[0];
-    fd.append('attachment', f, f.name);
-    fd.append('name', document.getElementById('sb-name').value.trim());
-    fd.append('email', document.getElementById('sb-email').value.trim());
-    fd.append('mod', document.getElementById('sb-mod').value.trim());
-    fd.append('description', document.getElementById('sb-desc').value.trim());
-    fd.append('own_work', 'أكد إن المود من شغله');
-    fd.append('page', location.href);
-    fd.append('_subject', 'T FORGE — مود جديد: ' + document.getElementById('sb-mod').value.trim());
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-
-    setSending(true, 0);
-    var done = false;
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', FORM_URL, true);
-    xhr.setRequestHeader('Accept', 'application/json');
-    xhr.timeout = 120000;
-    if (xhr.upload) {
-      xhr.upload.onprogress = function (e) {
-        if (e.lengthComputable) setSending(true, Math.round((e.loaded / e.total) * 100));
-      };
-    }
-    xhr.onload = function () {
-      if (done) return;
-      done = true;
-      var ok = false, data = null;
-      try { data = JSON.parse(xhr.responseText); } catch (e) {}
-      if (xhr.status >= 200 && xhr.status < 300) {
-        ok = !(data && (data.success === false || data.success === 'false'));
-      }
-      setSending(false);
-      if (ok) {
-        say('ok', 'وصلنا الملف ✅ هنراجعه قبل النشر وهنرد عليك على إيميلك.');
-        form.reset();
-        fname.textContent = 'لسه مفيش ملف مختار.';
-      } else {
-        say('err', 'ما اتبعتش. جرّب تاني بعد شوية، أو ابعت الملف بنفسك على ' + MAIL + '.');
-      }
-    };
-    xhr.onerror = xhr.ontimeout = xhr.onabort = function () {
-      if (done) return;
-      done = true;
-      setSending(false);
+    // حالة الإرسال: الزرار يتقفل، سبينر، وشريط بيتحرك لحد ما الصفحة تروح لصفحة الشكر
+    var modName = document.getElementById('sb-mod').value.trim();
+    var subj = form.querySelector('input[name="_subject"]');
+    if (subj) subj.value = 'T FORGE — مود جديد: ' + modName;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="sb-spin"></span>بنبعت الملف…';
+    bar.classList.add('on');
+    fill.style.width = '8%';
+    say('ok', 'بنرفع الملف، سيب الصفحة مفتوحة لحد ما تخلص.');
+    setTimeout(function () { fill.style.width = '35%'; }, 400);
+    setTimeout(function () { fill.style.width = '62%'; }, 1600);
+    setTimeout(function () { fill.style.width = '82%'; }, 4000);
+    setTimeout(function () {
+      if (!btn.disabled) return;
+      fill.style.width = '90%';
+      say('ok', 'الملف كبير شوية، استنى شوية كمان…');
+    }, 9000);
+    setTimeout(function () {
+      if (!btn.disabled) return;
+      btn.disabled = false;
+      btn.innerHTML = '📤 ابعت المود';
+      bar.classList.remove('on');
+      fill.style.width = '0%';
       say('err', 'ما اتبعتش. جرّب تاني بعد شوية، أو ابعت الملف بنفسك على ' + MAIL + '.');
-    };
-    xhr.send(fd);
+    }, 45000);
+
+    // الإرسال العادي بالـ multipart — هو الطريق اللي بيتبعت فيه الملف فعلاً
+    HTMLFormElement.prototype.submit.call(form);
+  });
+
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted && btn) {
+      btn.disabled = false;
+      btn.innerHTML = '📤 ابعت المود';
+      if (bar) bar.classList.remove('on');
+      if (fill) fill.style.width = '0%';
+    }
   });
 })();
 
