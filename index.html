@@ -1999,21 +1999,21 @@ document.addEventListener('click', (ev) => {
     b.textContent = 'اتنسخ ✓';
     setTimeout(() => { b.textContent = '📋 نسخ الإعلان'; }, 1800);
   };
-  const fallback = () => {
-    const ta = document.createElement('textarea');
-    ta.value = ANNOUNCE;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-1000px';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
-    ta.remove();
-    done();
-  };
+  const ta = document.createElement('textarea');
+  ta.value = ANNOUNCE;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, ANNOUNCE.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+  ta.remove();
+  if (ok) { done(); return; }
   try {
-    navigator.clipboard.writeText(ANNOUNCE).then(done).catch(fallback);
-  } catch (_) { fallback(); }
+    navigator.clipboard.writeText(ANNOUNCE).then(done).catch(done);
+  } catch (_) { done(); }
 });
 
 /* نسخ رقم الدعم */
