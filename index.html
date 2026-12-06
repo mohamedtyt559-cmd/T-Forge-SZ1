@@ -656,6 +656,39 @@
   .gate-go { width: 100%; margin-top: 14px; border: 0; cursor: pointer; justify-content: center; }
   .gate-note { margin-top: 12px; font-size: .75rem; line-height: 1.6; color: var(--muted, #94a3b8); }
   .gate-x { position: absolute; top: 8px; inset-inline-start: 10px; border: 0; background: transparent; color: var(--muted, #94a3b8); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+
+  /* --- submit page --- */
+  #view-submit { padding-top: 26px; padding-bottom: 46px; }
+  .sb-wrap { max-width: 760px; }
+  .sb-head h1 { font-size: 1.55rem; font-weight: 900; margin: 0 0 10px; line-height: 1.45; }
+  .sb-head p { color: var(--muted); font-size: .92rem; line-height: 1.9; margin: 0; }
+  .sb-form { padding: 20px; }
+  .sb-grid { display: grid; gap: 14px; }
+  .sb-ltr { unicode-bidi: isolate; }
+  .sb-field label { display: block; font-size: .84rem; color: var(--muted); margin-bottom: 7px; font-weight: 700; }
+  .sb-field input, .sb-field textarea {
+    width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg-2); color: var(--text);
+    font: inherit; font-size: .94rem; resize: vertical;
+  }
+  .sb-field input::placeholder, .sb-field textarea::placeholder { color: var(--dim); }
+  .sb-field input:focus, .sb-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .sb-field input.bad, .sb-field textarea.bad { border-color: #ff4d6d; }
+  .sb-check { display: flex; gap: 9px; align-items: flex-start; font-size: .85rem; color: var(--muted); line-height: 1.8; }
+  .sb-check input { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--accent); flex: none; }
+  .sb-hp { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; opacity: 0; }
+  .sb-msg { display: none; margin-top: 14px; padding: 11px 14px; border-radius: 12px; font-size: .87rem; line-height: 1.8; }
+  .sb-msg.show { display: block; }
+  .sb-msg.err { background: rgba(255, 77, 109, .1); border: 1px solid rgba(255, 77, 109, .4); color: #ffb3c0; }
+  .sb-msg.ok { background: rgba(60, 220, 140, .1); border: 1px solid rgba(60, 220, 140, .4); color: #9ff0c4; }
+  .sb-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+  .sb-actions button[disabled] { opacity: .6; cursor: default; }
+  .sb-note { margin-top: 14px; font-size: .78rem; color: var(--dim); line-height: 1.8; }
+  .sb-note a { color: var(--muted); }
+  .sb-rej { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 4px 0 0; padding: 0; }
+  .sb-rej li { color: var(--muted); font-size: .89rem; line-height: 1.8; padding-inline-start: 20px; position: relative; }
+  .sb-rej li::before { content: "\2715"; position: absolute; inset-inline-start: 0; color: var(--accent); font-weight: 900; font-size: .8rem; top: 3px; }
+  @media (max-width: 560px) { .sb-head h1 { font-size: 1.25rem; } .sb-form { padding: 16px; } }
 </style>
 </head>
 <body>
@@ -853,6 +886,77 @@
   <div id="bdetail-body"></div>
 </div>
 
+<div id="view-submit" class="wrap hide">
+  <a class="back" href="#/">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    رجوع للكتالوج
+  </a>
+  <div class="crumbs">
+    <a href="#/">الرئيسية</a><span>/</span><span>أرسل مودك</span>
+  </div>
+  <div class="sb-wrap">
+    <div class="sb-head">
+      <h1>أرسل مودك لـ T FORGE</h1>
+      <p>عامل مود أو إضافة لماينكرافت بيدروك وعايزها تتنشر على الموقع؟ املأ الفورم تحت. كل مود بيتراجع بإيدي قبل ما يظهر على الموقع، والملف نفسه بيتفحص قبل النشر.</p>
+    </div>
+
+    <form class="panel sb-form" id="sb-form" novalidate>
+      <div class="sb-grid">
+        <div class="sb-field">
+          <label for="sb-name">اسمك</label>
+          <input id="sb-name" name="name" type="text" autocomplete="name" placeholder="الاسم اللي عايز يظهر مع المود">
+        </div>
+        <div class="sb-field">
+          <label for="sb-email">إيميلك</label>
+          <input id="sb-email" name="email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
+        </div>
+        <div class="sb-field">
+          <label for="sb-mod">اسم المود</label>
+          <input id="sb-mod" name="mod" type="text" placeholder="مثال: Vein Miner">
+        </div>
+        <div class="sb-field">
+          <label for="sb-desc">وصف قصير</label>
+          <textarea id="sb-desc" name="description" rows="3" maxlength="600" placeholder="المود بيعمل إيه في سطرين أو تلاتة"></textarea>
+        </div>
+        <div class="sb-field">
+          <label for="sb-file">رابط الملف <span class="sb-ltr" dir="ltr">(.mcaddon / .mcpack)</span></label>
+          <input id="sb-file" name="file" type="url" dir="ltr" placeholder="https://drive.google.com/...">
+        </div>
+        <div class="sb-field">
+          <label for="sb-vt">رابط فحص VirusTotal</label>
+          <input id="sb-vt" name="virustotal" type="url" dir="ltr" placeholder="https://www.virustotal.com/gui/file/...">
+        </div>
+        <label class="sb-check" for="sb-own">
+          <input id="sb-own" name="own_work" type="checkbox">
+          <span>أنا اللي عملت المود ده بنفسي، ومش منقول ولا معمول له إعادة تسمية من شغل حد تاني.</span>
+        </label>
+      </div>
+      <input type="text" name="_honey" id="sb-honey" class="sb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="sb-msg" id="sb-msg" role="status" aria-live="polite"></div>
+      <div class="sb-actions">
+        <button class="btn-primary" type="submit" id="sb-send">📤 ابعت المود</button>
+        <a class="btn-ghost" href="#/">رجوع للكتالوج</a>
+      </div>
+      <p class="sb-note">البيانات بتروح على إيميل صاحب الموقع. لو الإرسال فشل، ابعت نفس البيانات على <a href="mailto:mohamedtyt559@gmail.com">mohamedtyt559@gmail.com</a>.</p>
+    </form>
+
+    <div class="panel">
+      <h2>بنفحص إيه بالظبط</h2>
+      <p>مفيش فحص أوتوماتيك على السيرفر. اللي بيحصل: تحقق من الفورم (الإيميل والروابط)، ومراجعة بإيدي لكل مود قبل النشر، وفحص الملف على VirusTotal بالرابط اللي انت بتبعته. مفيش فحص فيروسات ولا فحص سرقة شغل أوتوماتيك.</p>
+    </div>
+
+    <div class="panel">
+      <h2>إيه اللي بيترفض</h2>
+      <ul class="sb-rej">
+        <li>أي مود منقول أو مأخوذ من شغل حد تاني من غير إذنه.</li>
+        <li>حزم معمول لها إعادة تسمية وبتتقدّم كأنها شغل جديد.</li>
+        <li>ملف من غير رابط فحص VirusTotal.</li>
+        <li>ملف مش بيفتح فعلاً كـ <span class="sb-ltr" dir="ltr">.mcaddon</span> أو <span class="sb-ltr" dir="ltr">.mcpack</span>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
 <footer class="site-foot">
   <div class="wrap foot-own">
     <h4>✍️ إضافاتي على الموقع</h4>
@@ -928,6 +1032,7 @@
     <div class="fnav">
       <h4>📄 الموقع</h4>
       <ul>
+        <li><a href="#/submit">أرسل مودك للموقع</a></li>
         <li>الإصدار الحالي: v2.0</li>
         <li>كل مود أو إضافة ملك صاحبه</li>
         <li>الترخيص معروض في صفحة المصدر</li>
@@ -2550,6 +2655,126 @@ document.addEventListener('click', function (ev) {
     if (url) { try { gateGo(url); } catch (e2) { location.href = url; } }
   }
 }, true);
+
+
+/* --------------------- صفحة إرسال المودات --------------------- */
+(function () {
+  var FORM_URL = 'https://formsubmit.co/ajax/' + "mohamedtyt559@gmail.com";
+  var view = document.getElementById('view-submit');
+  var form = document.getElementById('sb-form');
+  if (!view || !form) return;
+  var msg = document.getElementById('sb-msg');
+  var btn = document.getElementById('sb-send');
+  var HOME_TITLE = document.title;
+  var SUB_TITLE = 'أرسل مودك | T Forge — T Forge Minecraft Bedrock Addons';
+
+  function show(el, on) { if (el) el.classList.toggle('hide', !on); }
+
+  function sync() {
+    var on = location.hash.replace(/^#/, '') === '/submit';
+    if (on) {
+      show(document.getElementById('view-home'), false);
+      show(document.getElementById('view-detail'), false);
+      show(document.getElementById('view-bdetail'), false);
+      show(view, true);
+      document.title = SUB_TITLE;
+      window.scrollTo(0, 0);
+    } else {
+      show(view, false);
+      if (document.title === SUB_TITLE) document.title = HOME_TITLE;
+    }
+  }
+  window.addEventListener('hashchange', function () { setTimeout(sync, 0); });
+  setTimeout(sync, 0);
+
+  function say(kind, text) {
+    msg.className = 'sb-msg show ' + kind;
+    msg.textContent = text;
+  }
+  function clear() { msg.className = 'sb-msg'; msg.textContent = ''; }
+  function bad(el, on) { if (el) el.classList.toggle('bad', !!on); }
+
+  function isHttpUrl(s) { try { var u = new URL(s); return u.protocol === 'https:' || u.protocol === 'http:'; } catch (e) { return false; } }
+  function endsPack(s) {
+    try { var u = new URL(s); return /\.(mcaddon|mcpack)$/i.test(u.pathname); } catch (e) { return false; }
+  }
+  function isVT(s) {
+    try { var h = new URL(s).hostname.toLowerCase(); return h === 'virustotal.com' || h.slice(-15) === '.virustotal.com'; } catch (e) { return false; }
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    clear();
+    var name = document.getElementById('sb-name');
+    var mail = document.getElementById('sb-email');
+    var mod = document.getElementById('sb-mod');
+    var desc = document.getElementById('sb-desc');
+    var file = document.getElementById('sb-file');
+    var vt = document.getElementById('sb-vt');
+    var own = document.getElementById('sb-own');
+    var honey = document.getElementById('sb-honey');
+    [name, mail, mod, desc, file, vt].forEach(function (el) { bad(el, false); });
+
+    if (honey && honey.value) return;
+
+    var problems = [];
+    if (!name.value.trim()) { bad(name, true); problems.push('اكتب اسمك.'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim())) { bad(mail, true); problems.push('الإيميل مش مظبوط، اكتبه زي ⁦name@example.com⁩.'); }
+    if (!mod.value.trim()) { bad(mod, true); problems.push('اكتب اسم المود.'); }
+    if (desc.value.trim().length < 10) { bad(desc, true); problems.push('اكتب وصف قصير للمود (10 حروف على الأقل).'); }
+    if (!file.value.trim()) { bad(file, true); problems.push('حط رابط الملف.'); }
+    else if (!isHttpUrl(file.value.trim())) { bad(file, true); problems.push('رابط الملف لازم يبدأ بـ ⁦https://⁩.'); }
+    else if (!endsPack(file.value.trim())) { bad(file, true); problems.push('رابط الملف لازم ينتهي بـ ⁦.mcaddon⁩ أو ⁦.mcpack⁩.'); }
+    if (!vt.value.trim()) { bad(vt, true); problems.push('حط رابط فحص VirusTotal.'); }
+    else if (!isVT(vt.value.trim())) { bad(vt, true); problems.push('رابط الفحص لازم يكون لينك من ⁦virustotal.com⁩.'); }
+    if (!own.checked) problems.push('لازم تأكد إن المود من شغلك انت.');
+
+    if (problems.length) {
+      say('err', problems[0] + (problems.length > 1 ? ' (فيه ' + problems.length + ' حاجات ناقصة فوق)' : ''));
+      var firstBad = form.querySelector('.bad');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    var payload = {
+      name: name.value.trim(),
+      email: mail.value.trim(),
+      mod: mod.value.trim(),
+      description: desc.value.trim(),
+      file: file.value.trim(),
+      virustotal: vt.value.trim(),
+      own_work: 'أكد إن المود من شغله',
+      page: location.href,
+      _subject: 'T FORGE — مود جديد من ' + name.value.trim(),
+      _template: 'table',
+      _captcha: 'false'
+    };
+
+    btn.disabled = true;
+    say('ok', 'بنبعت…');
+
+    fetch(FORM_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = null;
+        try { data = JSON.parse(txt); } catch (e) {}
+        if (!r.ok) throw new Error('http ' + r.status);
+        if (data && (data.success === false || data.success === 'false')) throw new Error('not activated');
+        return data;
+      });
+    }).then(function () {
+      say('ok', 'وصلنا مودك ✅ هنراجعه وهنرد عليك على إيميلك. لو عايز تبعت ملف تاني، املأ الفورم من جديد.');
+      form.reset();
+    }).catch(function () {
+      say('err', 'ما قدرناش نبعت من هنا. جرّب تاني بعد شوية، أو ابعت نفس البيانات على ' + "mohamedtyt559@gmail.com" + '.');
+    }).then(function () {
+      btn.disabled = false;
+    });
+  });
+})();
 
 let ANNOUNCE = "رسميًا: النسخة الأولى المستقرة من T FORGE VERSION 1\n\nكتالوج عربي لمودات وإضافات ماين كرافت، بيدروك وجافا، في مكان واحد:\n- أكتر من ١٥٠ إضافة بيدروك جاهزة\n- مودات جافا مباشرة من Modrinth\n- أقسام واضحة: إضافات، باكات ملمس، عوالم، سكنز\n- إضافات أصلية من تصميم タンゴカマド، تنزيلها من الموقع على طول\n- كل تحميل بيوصل للمصدر الرسمي، وحقوق كل صاحب مود محفوظة\n\nhttps://mohamedtyt559-cmd.github.io/T-Forge-SZ1/\n\n#ماين_كرافت #Minecraft #Bedrock #مودات #T_FORGE";
 
