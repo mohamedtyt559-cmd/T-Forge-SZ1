@@ -1,5 +1,5 @@
 /* T FORGE - service worker: يخلي الموقع يتثبت كتطبيق ويفتح من الكاش */
-const CACHE = 'tforge-shell-v1';
+const CACHE = 'tforge-shell-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -29,16 +29,15 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
+  const url = new URL(req.url);
+  const fresh = url.origin === self.location.origin && /\.json$/i.test(url.pathname);
   e.respondWith(
-    caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.ok && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      });
-    })
+    fetch(req).then((res) => {
+      if (res && res.ok && res.type === 'basic' && !fresh) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy));
+      }
+      return res;
+    }).catch(() => caches.match(req))
   );
 });
