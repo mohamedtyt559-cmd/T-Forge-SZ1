@@ -506,8 +506,8 @@
   }
   .own-in { display: grid; grid-template-columns: auto 1fr 260px; gap: 16px; align-items: center; }
   .own-art {
-    width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center;
-    font-size: 1.9rem; background: var(--card-2); border: 1px solid var(--border-2);
+    width: 64px; height: 64px; border-radius: 14px; display: block; object-fit: contain;
+    padding: 4px; background: var(--card-2); border: 1px solid var(--border-2);
     box-shadow: inset 0 0 22px var(--wash);
   }
   .own-txt h2 { font-size: 1.16rem; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -621,7 +621,7 @@
     <section class="own" id="own-mod" aria-labelledby="own-title">
       <div class="own-tag">✍️ من صناعة صاحب الموقع · مش من الكتالوج</div>
       <div class="own-in">
-        <div class="own-art" aria-hidden="true">⚔️</div>
+        <img class="own-art" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACI0lEQVR42u2du0oDQRiFZ0MKkQhCwCbaaGchAX2HIKiFpYqFoD6Il6dQK2uroOYdFEK8VIkKpnSToMbGaz2bxbhudmd2/+90S1Yxczzf+SdjojM0PPqtkDFlWAIMwABkTlmHNSABohOgFBkAQSAIYQAGIDqABCDGUAN6vbvVrnOT0ySADhCsONeEBFDC4ktYll48heunWrGoXc9UqxF2gEML9O2ECNcIBNEBdECq9dy46XvP/fKKdn1Sb7IPkLIvAEHmEUQGTGYgdQjqNK4D8d6P+TvdFghiDEUYIKKEk94B7YDM95vxd2NkPlNQ7JM+CKIDUIo6oNW4CsX8vW7bIgCRABAEgoSdiNn2fK0/D3DrtVDM33/rgCCEAYyh8va4f/z58rkxq94p36zMhfr68dIFCEKBpqC0QShZzyfL8gveBzxWZkN/j4nSJWMowgD2ATBf7BTkJN2A+LR9vqRdT62We+7ZOF7Qro/W9Hven75AEL/vlDAGoAR0wJaH+V6ee3nvd89Hypjf2wGWH0mm/cgUBGEAHTAwbZ4tBmK+93GllPp0ZX2SsnX7AGl/KgyCMEB8B/w/9Jl8sPsP5stAyGQH8FYQEIQBaID7gIfT9V8fP3RZYKMdAPMjnoKwgA5IvJzCSIF/Y0UCMABhgNQxlM8NJQEYgDBAbgewBiRAdAJ4vYYE0AGIBGAAAkEkADGGkgBEB5AAhAEYgOLqAI4kSYBk/QD9Kl3k0k7wdQAAAABJRU5ErkJggg==" alt="أيقونة نصل الرماد" width="64" height="64">
         <div class="own-txt">
           <h2 id="own-title">نصل الرماد <span class="own-en">ASHEN BLADE</span></h2>
           <p>عالم صيّادي شياطين أصلي بالكامل: سيف، ونَفَس، وشيطان، وسجل، وتدريب وترقّي. الفصل الأول «اختبار الجمر» بيتلعب من أوله لآخره.</p>
@@ -633,8 +633,8 @@
           </div>
         </div>
         <div class="own-act">
-          <a class="btn-primary" href="https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/v0.1.0/TFORGE_Ashen_Blade_v0.1.0.mcaddon" rel="noopener">⬇️ حمّل الإضافة · 14 KB</a>
-          <div class="own-note">ملف من صنع صاحب الموقع، مستضاف على مستودعه هو. باقي الكتالوج بيوصّل لصفحة المصدر الرسمية بس.</div>
+          <a class="btn-primary" href="https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/v0.1.0/TFORGE_Ashen_Blade_v0.1.0.mcaddon" rel="noopener">⬇️ حمّل الإضافة (.mcaddon)</a>
+          <div class="own-note">ملف من صنع صاحب الموقع ومستضاف على مستودعه هو · الحجم ١٤ كيلوبايت. باقي الكتالوج بيوصّل لصفحة المصدر الرسمية بس.</div>
         </div>
       </div>
       <details class="own-more">
