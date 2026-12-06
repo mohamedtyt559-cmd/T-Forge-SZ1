@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T FORGE | كتالوج مودات ماين كرافت جافا</title>
-<meta name="description" content="كتالوج عربي لمودات ماين كرافت جافا. بحث وتصنيفات وإصدارات مباشرة من Modrinth، والتحميل بيوصّل للمصدر الرسمي.">
+<title>T FORGE | كتالوج مودات ماين كرافت — جافا وبيدروك</title>
+<meta name="description" content="كتالوج عربي لمودات ماين كرافت: مودات جافا مباشرة من Modrinth، وإضافات بيدروك من CurseForge. بحث وتصنيفات، والتحميل بيوصّل للمصدر الرسمي.">
 <meta name="theme-color" content="#090b10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b10'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='%2310b981'%3ETF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,6 +208,11 @@
     white-space: nowrap;
   }
   .dl:hover { filter: brightness(1.1); }
+  .foot .src { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #cbd5e1; }
+  .foot .src svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .foot .chev { display: inline-flex; align-items: center; color: #64748b; transition: color .15s ease, transform .15s ease; }
+  .card:hover .foot .chev, .card:focus-visible .foot .chev { color: var(--accent); transform: translateX(-3px); }
+  .card:active { transform: translateY(0) scale(.995); }
 
   /* حالات التحميل والخطأ */
   .msg { grid-column: 1 / -1; text-align: center; padding: 45px 15px; color: var(--muted); }
@@ -433,13 +438,27 @@
     </div>
   </div>
 
-  <div class="wrap hide" id="bedrock-note">
-    <div class="state-box">
-      <span class="em">📱</span>
-      <b>قسم بيدروك مش في النسخة دي</b>
-      إضافات وباكات بيدروك مش موجودة على Modrinth، فالقسم ده لسه بياخد بياناته من مستودع تاني.<br>
-      النسخة الجديدة دي كلها مودات جافا، ببيانات حية من Modrinth ومن غير أي ملفات كتالوج مخزّنة.
+  <div class="wrap hide" id="bedrock-main">
+    <div class="bar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="bq" class="search" type="search" placeholder="ابحث باسم الإضافة أو بوصفها..." autocomplete="off" aria-label="بحث في إضافات بيدروك">
+      </div>
     </div>
+
+    <div class="meta">
+      <span id="bcount-label">جاري التحميل...</span>
+      <span id="bsource-label">المصدر: كتالوج TForge — التحميل من CurseForge</span>
+    </div>
+
+    <main id="bgrid" class="grid" aria-live="polite">
+      <div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+      <div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+    </main>
   </div>
 </div>
 
@@ -456,9 +475,10 @@
 
 <footer>
   <div class="wrap">
-    البيانات والصور من <a href="https://modrinth.com" target="_blank" rel="noopener noreferrer">Modrinth</a>.
-    كل مود ملك صاحبه، والترخيص معروض في صفحة كل مود.
-    T FORGE كتالوج عربي بيعرض البيانات ويوصّل للتحميل من الصفحة الرسمية — مفيش أي ملفات مودات مستضافة هنا.
+    بيانات وصور مودات جافا من <a href="https://modrinth.com" target="_blank" rel="noopener noreferrer">Modrinth</a>،
+    وإضافات بيدروك من <a href="https://www.curseforge.com/minecraft-bedrock" target="_blank" rel="noopener noreferrer">CurseForge</a>.
+    كل مود أو إضافة ملك صاحبه، والترخيص معروض في صفحة المصدر.
+    T FORGE كتالوج عربي بيعرض البيانات ويوصّل للتحميل من الصفحة الرسمية — مفيش أي ملفات مودات أو إضافات مستضافة هنا.
   </div>
 </footer>
 
@@ -691,6 +711,12 @@ function skeleton() {
   return box;
 }
 
+function chevron() {
+  const s = el('span', 'chev');
+  s.appendChild(svgIcon('M15 6l-6 6 6 6'));
+  return s;
+}
+
 /* ---------------------------- الفلاتر والوسوم ---------------------------- */
 
 function buildFilterOptions(data) {
@@ -782,13 +808,7 @@ function card(h) {
   stat.appendChild(svgIcon('M12 4v12m0 0l-4-4m4 4l4-4M5 20h14'));
   stat.appendChild(document.createTextNode(fmt(h.downloads) + ' تحميل'));
   foot.appendChild(stat);
-
-  const link = el('a', 'dl', 'تحميل');
-  link.href = modPage(h.slug);
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.addEventListener('click', (ev) => ev.stopPropagation());
-  foot.appendChild(link);
+  foot.appendChild(chevron());
   c.appendChild(foot);
 
   const open = () => { location.hash = '#/mod/' + encodeURIComponent(h.slug); };
@@ -899,6 +919,10 @@ function wireControls() {
   $('more').addEventListener('click', () => search(false));
   $('tab-java').addEventListener('click', () => setMode('java'));
   $('tab-bedrock').addEventListener('click', () => setMode('bedrock'));
+  $('bq').addEventListener('input', (ev) => {
+    bstate.q = ev.target.value;
+    if (bstate.loaded) renderBedrock();
+  });
 }
 
 function setMode(mode) {
@@ -909,10 +933,11 @@ function setMode(mode) {
   $('tab-bedrock').classList.toggle('active', !java);
   $('sub').innerHTML = java
     ? 'مودات ماين كرافت جافا — مباشر من <b>Modrinth</b>'
-    : 'قسم بيدروك — لسه في المستودع التاني';
+    : 'إضافات وباكات ماين كرافت بيدروك — التحميل من <b>CurseForge</b>';
   showHome();
   $('home-main').classList.toggle('hide', !java);
-  $('bedrock-note').classList.toggle('hide', java);
+  $('bedrock-main').classList.toggle('hide', java);
+  if (!java) loadBedrock();
 }
 
 /* ---------------------------- صفحة المود ---------------------------- */
@@ -1138,6 +1163,132 @@ async function renderDetail(slug) {
   window.scrollTo(0, 0);
 }
 
+/* ---------------------------- قسم بيدروك ---------------------------- */
+
+/* كتالوج بيدروك مخزّن في مستودع TForge_addon على GitHub. الملف بسيط
+   (مصفوفة عناصر: id, title, tag, desc, source, url, icon) وبيتحمّل مرة واحدة،
+   والبحث بيتم في المتصفح. كل تحميل بيروح لصفحة CurseForge الرسمية. */
+const BEDROCK_URL = 'https://raw.githubusercontent.com/mohamedtyt559-cmd/TForge_addon/main/bedrock.json';
+
+const bstate = { items: [], loaded: false, loading: false, error: null, q: '' };
+
+function bedrockCard(it) {
+  const c = el('div', 'card');
+  c.tabIndex = 0;
+  c.setAttribute('role', 'link');
+  c.setAttribute('aria-label', 'صفحة الإضافة على CurseForge: ' + (it.title || ''));
+
+  const body = el('div');
+  const top = el('div', 'top');
+  top.appendChild(modIcon(it.icon, 'icon'));
+  const head = el('div');
+  head.appendChild(el('div', 'title', it.title || ''));
+  if (it.tag) head.appendChild(el('span', 'tag', it.tag));
+  top.appendChild(head);
+  body.appendChild(top);
+
+  const desc = el('p', 'desc', it.desc || '');
+  desc.dir = 'auto';
+  body.appendChild(desc);
+  c.appendChild(body);
+
+  const foot = el('div', 'foot');
+  const src = el('span', 'src');
+  src.appendChild(svgIcon('M4 7h16M4 12h16M4 17h10'));
+  src.appendChild(document.createTextNode(it.source || 'CurseForge'));
+  foot.appendChild(src);
+  foot.appendChild(chevron());
+  c.appendChild(foot);
+
+  const url = safeUrl(it.url);
+  const open = () => { if (url) window.open(url, '_blank', 'noopener,noreferrer'); };
+  c.addEventListener('click', open);
+  c.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
+  });
+  return c;
+}
+
+function bedrockMatches() {
+  const q = bstate.q.trim().toLowerCase();
+  if (!q) return bstate.items;
+  return bstate.items.filter((it) =>
+    (String(it.title || '') + ' ' + String(it.desc || '')).toLowerCase().indexOf(q) >= 0
+  );
+}
+
+function renderBedrock() {
+  const grid = $('bgrid');
+  const list = bedrockMatches();
+  grid.replaceChildren();
+
+  if (!list.length) {
+    const box = el('div', 'state-box');
+    box.appendChild(iconSvg('search'));
+    box.appendChild(el('b', null, 'مفيش نتايج مطابقة'));
+    box.appendChild(document.createTextNode('جرّب كلمة تانية، أو امسح البحث وشوف كل الإضافات.'));
+    const btn = el('button', 'retry', 'امسح البحث');
+    btn.type = 'button';
+    btn.addEventListener('click', () => { $('bq').value = ''; bstate.q = ''; renderBedrock(); });
+    box.appendChild(document.createElement('br'));
+    box.appendChild(btn);
+    grid.appendChild(box);
+  } else {
+    const frag = document.createDocumentFragment();
+    list.forEach((it) => frag.appendChild(bedrockCard(it)));
+    grid.appendChild(frag);
+  }
+
+  $('bcount-label').textContent = bstate.q.trim()
+    ? list.length + ' نتيجة من ' + bstate.items.length + ' إضافة'
+    : bstate.items.length + ' إضافة بيدروك';
+}
+
+function bedrockErrorBox() {
+  const box = el('div', 'state-box');
+  box.appendChild(iconSvg('wifi'));
+  box.appendChild(el('b', null, 'تعذّر تحميل كتالوج بيدروك'));
+  box.appendChild(document.createTextNode('ملف الكتالوج ما وصلش. اتأكد من النت وجرّب تاني.'));
+  const btn = el('button', 'retry', 'إعادة المحاولة');
+  btn.type = 'button';
+  btn.addEventListener('click', () => loadBedrock(true));
+  box.appendChild(document.createElement('br'));
+  box.appendChild(btn);
+  return box;
+}
+
+async function loadBedrock(force) {
+  if (bstate.loading) return;
+  if (bstate.loaded && !force) return;
+  bstate.loading = true;
+  bstate.error = null;
+
+  const grid = $('bgrid');
+  grid.replaceChildren();
+  for (let i = 0; i < 6; i++) grid.appendChild(skeleton());
+  $('bcount-label').textContent = 'جاري التحميل...';
+  $('bsource-label').textContent = 'المصدر: كتالوج TForge — التحميل من CurseForge';
+
+  try {
+    const res = await fetch(BEDROCK_URL, { mode: 'cors', credentials: 'omit' });
+    if (!res.ok) throw new Error('http ' + res.status);
+    const data = await res.json();
+    const items = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
+    if (!items.length) throw new Error('empty');
+    bstate.items = items.filter((it) => it && it.title);
+    bstate.loaded = true;
+    renderBedrock();
+  } catch (e) {
+    bstate.error = e;
+    bstate.loaded = false;
+    bstate.items = [];
+    grid.replaceChildren(bedrockErrorBox());
+    $('bcount-label').textContent = 'حصل خطأ';
+  } finally {
+    bstate.loading = false;
+  }
+}
+
 /* ---------------------------- التنقل ---------------------------- */
 
 function showHome() {
@@ -1159,9 +1310,10 @@ function route() {
     return;
   }
   showHome();
-  document.title = 'T FORGE | كتالوج مودات ماين كرافت جافا';
+  document.title = 'T FORGE | كتالوج مودات ماين كرافت — جافا وبيدروك';
   $('home-main').classList.toggle('hide', state.mode !== 'java');
-  $('bedrock-note').classList.toggle('hide', state.mode === 'java');
+  $('bedrock-main').classList.toggle('hide', state.mode === 'java');
+  if (state.mode !== 'java') loadBedrock();
   if (!state.hits.length && !state.loading && !state.error) search(true);
 }
 
