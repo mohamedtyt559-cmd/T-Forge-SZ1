@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamedtyt559-cmd.github.io/T-Forge-SZ1/sitemap.xml
