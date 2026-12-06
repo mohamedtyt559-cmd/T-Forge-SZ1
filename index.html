@@ -2522,9 +2522,27 @@ function renderOwnDetail(slug) {
   const bigArt = o.cover || o.illus;
   if (bigArt) {
     const art = el('div');
-    art.style.cssText = 'width:100%;aspect-ratio:16/9;margin:14px auto 0;max-width:720px;border:1px solid var(--border);border-radius:14px;background-repeat:no-repeat;background-size:cover;background-image:url(' + JSON.stringify(bigArt) + ')';
+    const artCss = 'width:100%;aspect-ratio:16/9;margin:14px auto 0;max-width:720px;border:1px solid var(--border);border-radius:14px;background-repeat:no-repeat;background-size:cover;';
+    const paintArt = function (src) { art.style.cssText = artCss + 'background-image:url(' + JSON.stringify(src) + ')'; };
+    paintArt(bigArt);
     art.setAttribute('role', 'img');
     art.setAttribute('aria-label', 'صورة توضيحية لـ' + o.ar);
+    const artChain = [];
+    if (o.cover && o.illus) artChain.push(o.illus);
+    const artSprite = function () {
+      if (!ip) return;
+      art.style.cssText = 'width:100%;aspect-ratio:16/9;margin:14px auto 0;max-width:720px;border:1px solid var(--border);border-radius:14px;background-repeat:no-repeat;background-size:300% 500%;background-image:url(' + JSON.stringify(ILLUS) + ')';
+      art.style.backgroundPosition = (ip[0] * 50) + '% ' + (ip[1] * 25) + '%';
+    };
+    const artNext = function () {
+      if (!artChain.length) { artSprite(); return; }
+      const nxt = artChain.shift();
+      const pr = new Image();
+      pr.onload = function () { paintArt(nxt); };
+      pr.onerror = artNext;
+      pr.src = nxt;
+    };
+    if (o.cover) { const pr = new Image(); pr.onerror = artNext; pr.src = o.cover; }
     frag.appendChild(art);
   } else if (ip) {
     const art = el('div');
