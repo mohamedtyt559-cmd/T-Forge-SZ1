@@ -689,6 +689,26 @@
   .sb-rej li { color: var(--muted); font-size: .89rem; line-height: 1.8; padding-inline-start: 20px; position: relative; }
   .sb-rej li::before { content: "\2715"; position: absolute; inset-inline-start: 0; color: var(--accent); font-weight: 900; font-size: .8rem; top: 3px; }
   @media (max-width: 560px) { .sb-head h1 { font-size: 1.25rem; } .sb-form { padding: 16px; } }
+
+  /* --- زرار إضافة مود عايم --- */
+  .fab {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%); z-index: 900;
+    width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; background: var(--accent);
+    box-shadow: 0 12px 28px var(--glow), inset 0 1px 0 rgba(255,255,255,.22);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .fab:hover { transform: translateX(-50%) scale(1.06); }
+  .fab:active { transform: translateX(-50%) scale(.95); }
+  .fab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .fab.hide { display: none; }
+  .site-foot { padding-bottom: 104px; }
+  @media (max-width: 560px) {
+    .fab { width: 54px; height: 54px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+    .site-foot { padding-bottom: 96px; }
+  }
 </style>
 </head>
 <body>
@@ -956,6 +976,10 @@
     </div>
   </div>
 </div>
+
+<button class="fab" id="fab-add" type="button" aria-label="أضف مودك" title="أضف مودك">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
 
 <footer class="site-foot">
   <div class="wrap foot-own">
@@ -2665,6 +2689,8 @@ document.addEventListener('click', function (ev) {
   if (!view || !form) return;
   var msg = document.getElementById('sb-msg');
   var btn = document.getElementById('sb-send');
+  var fab = document.getElementById('fab-add');
+  if (fab) fab.addEventListener('click', function () { location.hash = '#/submit'; });
   var HOME_TITLE = document.title;
   var SUB_TITLE = 'أرسل مودك | T Forge — T Forge Minecraft Bedrock Addons';
 
@@ -2677,10 +2703,12 @@ document.addEventListener('click', function (ev) {
       show(document.getElementById('view-detail'), false);
       show(document.getElementById('view-bdetail'), false);
       show(view, true);
+      if (fab) fab.classList.add('hide');      show(view, true);
       document.title = SUB_TITLE;
       window.scrollTo(0, 0);
     } else {
       show(view, false);
+      if (fab) fab.classList.remove('hide');      show(view, false);
       if (document.title === SUB_TITLE) document.title = HOME_TITLE;
     }
   }
