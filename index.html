@@ -607,6 +607,8 @@
   @media (max-width: 760px) { .own-list { grid-template-columns: 1fr; } .support-card { max-width: none; } }
 
 
+  /* ---------- صورة المطوّر ---------- */
+  .dev-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); background: #1e293b; vertical-align: -8px; margin-inline-end: 7px; }
   /* ---------- شريط التطبيق ---------- */
   .appband { padding: 24px 0 2px; }
   .appband-in { display: flex; align-items: center; gap: 18px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(180deg, rgba(196,150,60,.10), rgba(255,255,255,.02)); }
@@ -733,7 +735,7 @@
   <div class="wrap hide" id="bedrock-main">
     <!-- ===== إضافة صاحب الموقع: من صنعه هو، والملف مستضاف على مستودعه ===== -->
     <section class="own" id="own-mod" aria-labelledby="own-title">
-      <div class="own-tag">✍️ من صناعة صاحب الموقع · مش من الكتالوج</div>
+      <div class="own-tag">✍️ من صناعة タンゴカマド · مش من الكتالوج</div>
       <div class="own-in">
         <img class="own-art" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACI0lEQVR42u2du0oDQRiFZ0MKkQhCwCbaaGchAX2HIKiFpYqFoD6Il6dQK2uroOYdFEK8VIkKpnSToMbGaz2bxbhudmd2/+90S1Yxczzf+SdjojM0PPqtkDFlWAIMwABkTlmHNSABohOgFBkAQSAIYQAGIDqABCDGUAN6vbvVrnOT0ySADhCsONeEBFDC4ktYll48heunWrGoXc9UqxF2gEML9O2ECNcIBNEBdECq9dy46XvP/fKKdn1Sb7IPkLIvAEHmEUQGTGYgdQjqNK4D8d6P+TvdFghiDEUYIKKEk94B7YDM95vxd2NkPlNQ7JM+CKIDUIo6oNW4CsX8vW7bIgCRABAEgoSdiNn2fK0/D3DrtVDM33/rgCCEAYyh8va4f/z58rkxq94p36zMhfr68dIFCEKBpqC0QShZzyfL8gveBzxWZkN/j4nSJWMowgD2ATBf7BTkJN2A+LR9vqRdT62We+7ZOF7Qro/W9Hven75AEL/vlDAGoAR0wJaH+V6ee3nvd89Hypjf2wGWH0mm/cgUBGEAHTAwbZ4tBmK+93GllPp0ZX2SsnX7AGl/KgyCMEB8B/w/9Jl8sPsP5stAyGQH8FYQEIQBaID7gIfT9V8fP3RZYKMdAPMjnoKwgA5IvJzCSIF/Y0UCMABhgNQxlM8NJQEYgDBAbgewBiRAdAJ4vYYE0AGIBGAAAkEkADGGkgBEB5AAhAEYgOLqAI4kSYBk/QD9Kl3k0k7wdQAAAABJRU5ErkJggg==" alt="أيقونة نصل الرماد" width="64" height="64">
         <div class="own-txt">
@@ -748,7 +750,7 @@
         </div>
         <div class="own-act">
           <a class="btn-primary" href="https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/v0.1.0/TFORGE_Ashen_Blade_v0.1.0.mcaddon" rel="noopener">⬇️ حمّل الإضافة <span class="ltr">.mcaddon</span></a>
-          <div class="own-note">ملف من صنع صاحب الموقع ومستضاف على مستودعه هو · الحجم ١٤ كيلوبايت. باقي الكتالوج بيوصّل لصفحة المصدر الرسمية بس.</div>
+          <div class="own-note">ملف من صنع タンゴカマド ومستضاف على مستودعه هو · الحجم ١٤ كيلوبايت. باقي الكتالوج بيوصّل لصفحة المصدر الرسمية بس.</div>
         </div>
       </div>
       <details class="own-more">
@@ -862,7 +864,7 @@
         <li>أكتر من ١٥٠ إضافة بيدروك جاهزة</li>
         <li>مودات جافا مباشرة من Modrinth</li>
         <li>أقسام واضحة: إضافات، باكات ملمس، عوالم، سكنز</li>
-        <li>إضافات أصلية من تصميم تنجرو، تنزيلها من الموقع على طول</li>
+        <li>إضافات أصلية من تصميم タンゴカマド، تنزيلها من الموقع على طول</li>
         <li>كل تحميل بيوصل للمصدر الرسمي، وحقوق كل صاحب مود محفوظة</li>
       </ul>
       <a class="rn-link" href="https://mohamedtyt559-cmd.github.io/T-Forge-SZ1/">mohamedtyt559-cmd.github.io/T-Forge-SZ1</a>
@@ -1703,6 +1705,7 @@ const bstate = { items: [], loaded: false, loading: false, error: null, q: '', s
    والمفتاح مش موجود هنا ولا في أي ملف في المستودع. لو الملف ما وصلش،
    الكروت بتفضل زي ما هي من غير بيانات إضافية. */
 const CF_URL = 'cf-mods.json';
+const DEV_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%23121622'/><text x='50%25' y='57%25' dominant-baseline='middle' text-anchor='middle' font-size='30' font-family='sans-serif' fill='%23c4963c'>T</text></svg>";
 
 const CF_CAT_AR = {
   'Survival': 'بقاء', 'Adventure': 'مغامرات', 'Minigame': 'ميني جيم', 'Parkour': 'باركور',
@@ -2067,7 +2070,7 @@ function ownCard(o) {
   const foot = el('div', 'foot');
   const src = el('span', 'src');
   src.appendChild(svgIcon('M4 7h16M4 12h16M4 17h10'));
-  src.appendChild(document.createTextNode('من صنع صاحب الموقع'));
+  src.appendChild(document.createTextNode('من صنع タンゴカマド'));
   foot.appendChild(src);
   foot.appendChild(chevron());
   c.appendChild(foot);
@@ -2123,8 +2126,13 @@ function renderOwnDetail(slug) {
   h1.appendChild(el('span', 'en', o.ar));
   info.appendChild(h1);
   const by = el('div', 'byline');
+  const devAv = el('img', 'dev-av');
+  devAv.id = 'dev-avatar';
+  devAv.alt = '';
+  devAv.src = DEV_AVATAR;
+  by.appendChild(devAv);
   by.appendChild(document.createTextNode('تصميم '));
-  by.appendChild(el('b', null, 'تنجرو، صاحب الموقع'));
+  by.appendChild(el('b', null, 'タンゴカマド'));
   info.appendChild(by);
   const badges = el('div', 'badges');
   badges.appendChild(el('span', 'badge acc', 'مودي'));
@@ -2196,7 +2204,7 @@ function renderOwnDetail(slug) {
 
   const p5 = el('div', 'panel');
   p5.appendChild(el('h2', null, 'الحقوق'));
-  const cp = el('p', null, 'الإضافة دي من تصميم تنجرو، صاحب الموقع. الملف مستضاف على مستودعه هو، ومفيش أي حاجة فيه منقولة من إضافة حد تاني.');
+  const cp = el('p', null, 'الإضافة دي من تصميم タンゴカマド. الملف مستضاف على مستودعه هو، ومفيش أي حاجة فيه منقولة من إضافة حد تاني.');
   cp.dir = 'auto';
   p5.appendChild(cp);
   frag.appendChild(p5);
@@ -2208,7 +2216,7 @@ function renderOwnDetail(slug) {
 }
 
 /* نص الإعلان للنسخ */
-const ANNOUNCE = "رسميًا: النسخة الأولى المستقرة من T FORGE SZ1\n\nكتالوج عربي لمودات وإضافات ماين كرافت، بيدروك وجافا، في مكان واحد:\n- أكتر من ١٥٠ إضافة بيدروك جاهزة\n- مودات جافا مباشرة من Modrinth\n- أقسام واضحة: إضافات، باكات ملمس، عوالم، سكنز\n- إضافات أصلية من تصميم تنجرو، تنزيلها من الموقع على طول\n- كل تحميل بيوصل للمصدر الرسمي، وحقوق كل صاحب مود محفوظة\n\nhttps://mohamedtyt559-cmd.github.io/T-Forge-SZ1/\n\n#ماين_كرافت #Minecraft #Bedrock #مودات #T_FORGE";
+const ANNOUNCE = "رسميًا: النسخة الأولى المستقرة من T FORGE SZ1\n\nكتالوج عربي لمودات وإضافات ماين كرافت، بيدروك وجافا، في مكان واحد:\n- أكتر من ١٥٠ إضافة بيدروك جاهزة\n- مودات جافا مباشرة من Modrinth\n- أقسام واضحة: إضافات، باكات ملمس، عوالم، سكنز\n- إضافات أصلية من تصميم タンゴカマド، تنزيلها من الموقع على طول\n- كل تحميل بيوصل للمصدر الرسمي، وحقوق كل صاحب مود محفوظة\n\nhttps://mohamedtyt559-cmd.github.io/T-Forge-SZ1/\n\n#ماين_كرافت #Minecraft #Bedrock #مودات #T_FORGE";
 
 document.addEventListener('click', (ev) => {
   const t = ev.target;
