@@ -1949,7 +1949,7 @@ function renderOwnDetail(slug) {
   if (ip) {
     const art = el('div');
     art.style.cssText = 'width:100%;aspect-ratio:16/9;margin:14px auto 0;max-width:720px;border:1px solid var(--border);border-radius:14px;background-repeat:no-repeat;background-size:300% 500%;background-image:url(' + JSON.stringify(ILLUS) + ')';
-    art.style.backgroundPosition = (ip[0] * 50) + '% ' + (ip[1] * 100 / 3) + '%';
+    art.style.backgroundPosition = (ip[0] * 50) + '% ' + (ip[1] * 25) + '%';
     art.setAttribute('role', 'img');
     art.setAttribute('aria-label', 'صورة توضيحية لـ' + o.ar);
     frag.appendChild(art);
