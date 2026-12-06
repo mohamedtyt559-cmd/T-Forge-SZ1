@@ -473,6 +473,17 @@
   <div id="detail-body"></div>
 </div>
 
+<div id="view-bdetail" class="wrap hide">
+  <a class="back" href="#/" id="bback-link">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    رجوع للكتالوج
+  </a>
+  <div class="crumbs">
+    <a href="#/">الرئيسية</a><span>/</span><a href="#/">إضافات بيدروك</a><span>/</span><span id="bcrumb-name">...</span>
+  </div>
+  <div id="bdetail-body"></div>
+</div>
+
 <footer>
   <div class="wrap">
     بيانات وصور مودات جافا من <a href="https://modrinth.com" target="_blank" rel="noopener noreferrer">Modrinth</a>،
@@ -1176,7 +1187,7 @@ function bedrockCard(it) {
   const c = el('div', 'card');
   c.tabIndex = 0;
   c.setAttribute('role', 'link');
-  c.setAttribute('aria-label', 'صفحة الإضافة على CurseForge: ' + (it.title || ''));
+  c.setAttribute('aria-label', 'تفاصيل الإضافة: ' + (it.title || ''));
 
   const body = el('div');
   const top = el('div', 'top');
@@ -1200,8 +1211,7 @@ function bedrockCard(it) {
   foot.appendChild(chevron());
   c.appendChild(foot);
 
-  const url = safeUrl(it.url);
-  const open = () => { if (url) window.open(url, '_blank', 'noopener,noreferrer'); };
+  const open = () => { location.hash = '#/bedrock/' + encodeURIComponent(it.id); };
   c.addEventListener('click', open);
   c.addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
@@ -1289,20 +1299,105 @@ async function loadBedrock(force) {
   }
 }
 
+function bedrockDetailView(it) {
+  const frag = document.createDocumentFragment();
+  const hero = el('div', 'hero');
+  hero.appendChild(modIcon(it.icon, 'big-icon'));
+  const info = el('div', 'info');
+  const h1 = el('h1', null, it.title || '');
+  h1.dir = 'auto';
+  info.appendChild(h1);
+  const by = el('div', 'byline');
+  by.appendChild(document.createTextNode('المصدر '));
+  by.appendChild(el('b', null, it.source || 'CurseForge'));
+  info.appendChild(by);
+  const badges = el('div', 'badges');
+  if (it.tag) badges.appendChild(el('span', 'badge acc', it.tag));
+  badges.appendChild(el('span', 'badge', 'بيدروك'));
+  info.appendChild(badges);
+  hero.appendChild(info);
+
+  const actions = el('div', 'actions');
+  const url = safeUrl(it.url);
+  if (url) {
+    const dl = el('a', 'btn-primary', 'تحميل من CurseForge');
+    dl.href = url;
+    dl.target = '_blank';
+    dl.rel = 'noopener noreferrer';
+    actions.appendChild(dl);
+  }
+  actions.appendChild(el('div', 'note', 'التحميل بيحصل على صفحة CurseForge الرسمية — مفيش ملفات مستضافة هنا'));
+  hero.appendChild(actions);
+  frag.appendChild(hero);
+
+  const blurb = el('div', 'panel');
+  blurb.appendChild(el('h2', null, 'الوصف'));
+  const p = el('p', null, it.desc || 'مفيش وصف متاح لهذه الإضافة.');
+  p.dir = 'auto';
+  p.style.whiteSpace = 'pre-wrap';
+  p.style.overflowWrap = 'anywhere';
+  blurb.appendChild(p);
+  frag.appendChild(blurb);
+
+  const cr = el('div', 'panel');
+  cr.appendChild(el('h2', null, 'الحقوق'));
+  const cp = el('p');
+  cp.appendChild(document.createTextNode('الإضافة من تأليف صانعيها على '));
+  cp.appendChild(el('b', null, it.source || 'CurseForge'));
+  cp.appendChild(document.createTextNode('. كل الحقوق محفوظة لأصحابها، وT FORGE بيعرض البيانات بس.'));
+  cr.appendChild(cp);
+  frag.appendChild(cr);
+  return frag;
+}
+
+async function renderBedrockDetail(id) {
+  const body = $('bdetail-body');
+  const loading = el('div', 'state-box');
+  loading.appendChild(el('div', 'spinner'));
+  loading.appendChild(el('b', null, 'بيحمّل بيانات الإضافة...'));
+  body.replaceChildren(loading);
+  $('bcrumb-name').textContent = '...';
+  await loadBedrock();
+  while (bstate.loading) await new Promise((r) => setTimeout(r, 50));
+  if (!bstate.loaded) { body.replaceChildren(bedrockErrorBox()); return; }
+  const it = bstate.items.find((x) => String(x.id) === String(id));
+  if (!it) {
+    const nf = el('div', 'state-box');
+    nf.appendChild(el('b', null, 'الإضافة دي مش موجودة'));
+    body.replaceChildren(nf);
+    return;
+  }
+  body.replaceChildren(bedrockDetailView(it));
+  $('bcrumb-name').textContent = it.title || id;
+  document.title = (it.title || 'T FORGE') + ' | T FORGE';
+  window.scrollTo(0, 0);
+}
+
 /* ---------------------------- التنقل ---------------------------- */
 
 function showHome() {
+  $('view-bdetail').classList.add('hide');
   $('view-detail').classList.add('hide');
   $('view-home').classList.remove('hide');
 }
 
 function showDetailView() {
+  $('view-bdetail').classList.add('hide');
   $('view-home').classList.add('hide');
   $('view-detail').classList.remove('hide');
 }
 
 function route() {
   const hash = location.hash.replace(/^#/, '');
+  const bm = hash.match(/^\/bedrock\/(.+)$/);
+  if (bm) {
+    if (state.mode !== 'bedrock') setMode('bedrock');
+    $('view-home').classList.add('hide');
+    $('view-detail').classList.add('hide');
+    $('view-bdetail').classList.remove('hide');
+    renderBedrockDetail(decodeURIComponent(bm[1]));
+    return;
+  }
   const m = hash.match(/^\/mod\/(.+)$/);
   if (m) {
     showDetailView();
