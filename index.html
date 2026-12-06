@@ -528,34 +528,6 @@
     .own-art { width: 52px; height: 52px; font-size: 1.5rem; }
   }
 
-  /* ---------- إضافاتي (T FORGE Originals) ---------- */
-  .orig { margin: 6px 0 26px; }
-  .ogrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .ocard {
-    display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 12px; transition: transform .15s ease, border-color .15s ease;
-  }
-  .ocard:hover, .ocard:focus-visible { border-color: var(--glow); transform: translateY(-2px); outline: none; }
-  .oicon { width: 54px; height: 54px; border-radius: 12px; flex: 0 0 auto; background: var(--card-2); border: 1px solid var(--border-2); }
-  .obody { min-width: 0; }
-  .obody h3 { font-size: .95rem; font-weight: 900; }
-  .oen { font-family: 'Orbitron', sans-serif; font-size: .56rem; letter-spacing: .08em; color: var(--dim); margin-top: 3px; }
-  .oline { color: var(--muted); font-size: .8rem; line-height: 1.7; margin-top: 6px; }
-  .otags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
-  .obadge { font-size: .64rem; font-weight: 800; color: var(--accent); border: 1px solid var(--glow); background: var(--wash); padding: 2px 8px; border-radius: 999px; }
-  .osize { font-size: .64rem; font-weight: 700; color: var(--dim); }
-  .ocredit { color: var(--dim); font-size: .74rem; margin-top: 10px; }
-  .poster { margin: 0; border-radius: 14px; border: 1px solid var(--border-2); padding: 26px 18px; text-align: center;
-    background: radial-gradient(circle at 50% 30%, var(--wash), #0b0e16 72%); }
-  .poster img { width: 148px; height: 148px; filter: drop-shadow(0 12px 26px rgba(0, 0, 0, .55)); }
-  .poster figcaption { color: var(--dim); font-size: .74rem; margin-top: 12px; }
-  .olist { margin: 10px 0 0; padding-inline-start: 18px; color: var(--muted); font-size: .86rem; line-height: 1.95; }
-  .olist li::marker { color: var(--accent); }
-  .ocredit-line { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--dim); font-size: .78rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .ocredit-line .sig { font-family: 'Great Vibes', cursive; font-size: 1.15rem; color: var(--text); }
-  @media (max-width: 860px) { .ogrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .ogrid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -679,8 +651,7 @@
       </details>
     </section>
 
-    <section class="orig" id="originals">
-      <div class="sec-head">
+    <div class="sec-head">
         <h2>🧰 إضافاتي — خمسة من دماغنا</h2>
         <span>تصميم تنجرو، صاحب الموقع · ملكك انت</span>
       </div>
@@ -726,17 +697,6 @@
     <a href="#/">الرئيسية</a><span>/</span><a href="#/">مودات جافا</a><span>/</span><span id="crumb-name">...</span>
   </div>
   <div id="detail-body"></div>
-</div>
-
-<div id="view-own" class="wrap hide">
-  <a class="back" href="#/" id="oback-link">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
-    رجوع للكتالوج
-  </a>
-  <div class="crumbs">
-    <a href="#/">الرئيسية</a><span>/</span><a href="#/">إضافاتي</a><span>/</span><span id="ocrumb-name">...</span>
-  </div>
-  <div id="odetail-body"></div>
 </div>
 
 <div id="view-bdetail" class="wrap hide">
@@ -1788,247 +1748,16 @@ async function renderBedrockDetail(id) {
 }
 
 
-/* ---------------------- إضافاتي: T FORGE Originals ---------------------- */
-
-const ORIGINALS_BASE = 'https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v1.0.0/';
-const ORIGINALS_CREDIT = 'تصميم تنجرو، صاحب الموقع';
-
-const ORIGINALS = [
- {
-  "slug": "deepglow-lantern",
-  "ar": "فانوس الأعماق",
-  "en": "Deepglow Lantern",
-  "tag": "أداة",
-  "color": "#ffb040",
-  "line": "نور في إيدك، من غير مشاعل.",
-  "what": "فانوس صغير بتحمله في إيدك. لما تستخدمه عنيك تشوف في الضلمة ٤٥ ثانية، وبتطلع شرارات نور بتلف حواليك. الكولداون ٩٠ ثانية عشان يفضل حاجة تستاهل.",
-  "bullets": [
-   "نور ليلي ٤٥ ثانية",
-   "كولداون ٩٠ ثانية",
-   "شرارات نور حواليك",
-   "اسم عربي وإنجليزي"
-  ],
-  "look": "فانوس نحاسي بإطار غامق وقلب منوّر برتقالي، مرسوم بكسل 16×16 بنفس مقاس أيتمات فانيلا.",
-  "size": "7.9 KB",
-  "file": "TFORGE_Deepglow_Lantern_v1.0.0.mcaddon",
-  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEX/1378vlH2pUCyfjOici6NYypzUiRkSCFhRiFgRSFfRCBdQyBcQyBcQiBbQSBaQR9YQCFZQB9YPyFXPx9VPh9UPR5TPB5ROx5POh1NOR1NOB1LNx1KNhxINRxHNBxGMxxEMhxBMRtALxo/Lho9LRo7LBo7Kxk5Kxk6Kho3KRk2KRk6KBo1KBgzJxgyJhgyJRgwJRcwJBcuJBctIhcsIhcrIRYqIRYqIBYpIBYpHxYnHxYmHhUlHRUiGxUWExISERKiuEcGAAAEAUlEQVR42q3ZaVf6OBSA8WhuE6Ci9k+hhdK97Iusyhb4/t9qElCHGW/rzGmeNxzb3B85BexRCP+sWi9V9cshtwfLZEapmGndgbUa0NJBrXYFKxVuckqZ2SiVySiVUKVClPdoOCYvmekYj0qUO3yiRkvSZeMtgz6pHTaBtnlVQ7xNoSnBBmXP1ZqGqs+MNirEYtSqacqizCJNgzpVU0tVhxpN0mISfNKSBFlLgW6trqWaq0BHguazlkwJOgpsmy9aMtsKdBnt1C0t1TuUuQr0isH7j2wx6CmwzWj3pfBzn4f/6KVLWftX0PKz9LvMt34FPUb9Vzu/RjSdfDeNGgVLX33KPAlC0GjmZdtWeA+Glm3nLm4EIMFuEWgHSRJ4d8mf41YR2CU+g9Bu5dRMR9PAvn8CuV0nb7UdAvNJwCCyHSy5EzueTPy7p7P9yWQoj7fQATsCFlzBJuq5URRlk0ka3ZXKCykfXFRsXsFQgi0Xyemol2E4nPyj4fVAx8EmWhIMFRjjoCfH35Ak6OFgrMBIguhpV4Kjzuuff/X6R27RQwccCUYKTJw2ktud9Nf04WfhdNh1sQkn+QLdDlK7CGxjE+4VjBmkrofU8fNBv4NNuCmwWIFZuxB8vKsQbGcKTCTY6SJ5QT4YeNhER4KJAnso2C0C0YFOT4GpBD0fK5z0tzfwgVx7+AZDdMCTYPp/QPKfwIzBoBtgRflghA50B8Ay0pOgH2IVgeiAL8GeAke6wJECBwzGQYRWAKIFY2ADBU5D9HycD8boQDhV4IjBLIzRvsEf70N8fTgDNtIPjjnMI/R8kg8m6EA0Bz4mUw5vUYKVfoLIb5sUHYjegE8VuIj1gPFCgTMOyzjFyib9DwwMpsMMHYiXwGcKXMUZmrxHGcjfdMlkiK+PVwqcc1gn6PmevOut9z+Td70eOpCsgc/JgsMm7WH11W3455g63EcH0g3wxS9gTkXgksM262sp2wJfkhWH92ygpewd+IqsOex6esDeDviabDjshyMtDffAN2TL4TAYa2lwAL4lHxU4DqZaGhyh8qEf3FfhNJ5paXyC6p4cFDjXkgIP5FgFMdUDTgVUj+RUAzF709JMQO10AxdauoHCBDFfamkuwBREPElwpSUJPkmwbojFWksLYdRv4FIPuPwb3GjpE3wxzqutllZn4+UGrt+1tL6BlnHe7LS0ORvW9RpqBNU1jKjYHfYaOuwEjQTZC0jE4XAs3eEgEhB7sjszuGxO5cHT5gLsvCOno4DWZXs8ley4vbRAHE8KXFLnIk6HUp3ExaFLBQpxFCuAnriUSvQAVpKSr7IQJyEY0HLfBVBgV+gKyi7ntJn7D57fc5rp+XKTPkEhzpdziS7nL+cveFn4WpMGYDwAAAAASUVORK5CYII="
- },
- {
-  "slug": "wayfarer-compass",
-  "ar": "بوصلة المسافر",
-  "en": "Wayfarer Compass",
-  "tag": "أداة",
-  "color": "#d4a850",
-  "line": "بتقولك انت فين، على طول.",
-  "what": "بوصلة نحاسية قديمة. لما تستخدمها بتكتبلك في الشات إحداثياتك، والعالم اللي انت فيه، والوقت، وبعدك عن نقطة البداية، وصحتك.",
-  "bullets": [
-   "إحداثياتك x / y / z",
-   "اسم العالم اللي انت فيه",
-   "الوقت ونهار ولا ليل",
-   "بعدك عن نقطة البداية",
-   "صحتك الحالية"
-  ],
-  "look": "بوصلة نحاسية بإبرة حمرا في نص دايرة فاتحة، مرسومة 16×16.",
-  "size": "8.8 KB",
-  "file": "TFORGE_Wayfarer_Compass_v1.0.0.mcaddon",
-  "icon": "data:image/png;base64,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"
- },
- {
-  "slug": "prospector-pouch",
-  "ar": "جراب المنقّب",
-  "en": "Prospector's Pouch",
-  "tag": "أداة",
-  "color": "#c68c4a",
-  "line": "حظك في جيبك.",
-  "what": "جراب جلد. بتفتحه يطلعلك من ١ لـ ٣ حاجات على حسب حظك: فحم، حديد، دهب، نحاس، عيش، وساعات زمردة. الكولداون دقيقتين.",
-  "bullets": [
-   "من ١ لـ ٣ حاجات كل مرة",
-   "فحم · حديد · دهب · نحاس · عيش",
-   "زمردة نادرة",
-   "كولداون ١٢٠ ثانية"
-  ],
-  "look": "شنطة جلد بني بإيد دهبية وحليات، مرسومة 16×16.",
-  "size": "8.4 KB",
-  "file": "TFORGE_Prospectors_Pouch_v1.0.0.mcaddon",
-  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEXEllCNZDqCXTWAVS91VTF9Ui58Ui54UjB7US5qTC1kRytkQSRYPydbPCJSOiRWOCFMOCRLNyRKNyRJNiNINiNHNSNHNCJGNCNFMyJEMyJDMiJCMiFCMSFBMSFAMSFCMCA/LyA+LyA9LiA7LR87Kx45LB84Kx43Kh41KR40Jx0zJx0xJhwvJRwuJBsrIhoqIRooIBknHxkmHhklHhklHRgkHRgjHRgjHBgiHBghGxcgGhceGRYdGRYbFxUSERIQDxLMxrMLAAAEwklEQVR42rXYa3eaShSA4Zlx0sYJpSAaLxUiUC5yES/xGMXR//+vulFjGUDJqpz3S1aQ/cigYdYKki+pXe2Buuqng84/+hprPxTT+hdQURRZVQl+OKKqMmAAyh0JY0kbDob/3GCoZUZHPoEdGTOjo8gPpXQMhuXOCdQwG2cX+2DymGEtA0cUm7L6OKjKJqYjAAdY6qqN1JXwQEF9CffVTiOpfSz10biNjaZAA7fHCG6loWqNBCAbI53hSafbSJ0JZjoyGDG1XiNpJmFGBlpNgVYGThixe/1G6tmETZCZgYM7iUP3zsxA8wS+3jttNM41unfm6wm0GHH6t58jfZPmn1HUvHeuQ5iFbAAHo1sNexZBGF3CiFi92ycPALRrwIk5JSgXmU6sX7WgO/xV3ShbL2W54HfS12+cPnQvoCfc99wnMLRgte3Qsi9ZYRvW3dFvne9loJOBelWGa4cAUvu6gKFNATQ816gcyEAHuYz4Y6OcbmqEEtqmkqVfj1kSbbcpIZqpV4yMfcJc5ErE1yelDN2W4UNgkWPlZyzPM+CqZVs3yjO6TyQXedWgaTkKxoh5hiU0sfoYYcWxzGrQy8CpYRazRtoINkbM3nqvYgN4HyzBy1ZpyJhmoC+RYCJeBby7+9J6/nan59aLC6soXH1AJL8StCZOPeiUp66gaYs5TiDVgVLgOIUx8wQGEvn7zb14Upt9f/p2t6fvrC0VRCskUlAFeu1W69N7LncRW622dwOMLCef7bHremGs1HXVzLOFQSvKwBBA8bjtX8Gn9ksp9vz0CfqFQQDDDIzF404OfPlZ6kcOFOfs+Aq6+QTwR7k8KAyewUgiM8fL5wb5K/xRuL48GLjCoDMjUlQPDnw4dMrz/EE9GAPo+vm8Ahh4fnAKXimAnjDoAhhnYFIAQwF8C3z3vGHZfvAmgGEBTDJwBqB43C+A01i+bHpLvwCKcx6Aswyce9N8flS4wli6gO8FMPKFQW/+Cfr3wdkXQf8TXFxu+qVpLILhFdwU7mE8FQb9RQYmchEMSqB8CwyKoJyguUyWQZgvmIlgvPgE00gEZ4XBJZHn9aD6NrmA9PebWg8u5NZ7EOULRTDr9Ff3+vOl8Lc8C4XB4L0lLwCka/F4mJTAGw+HpDC4pgAuZboJ43xR8tWnTRIJg+GGyku0ugdW7QDPf5/YFeAKrWW6FY/H89we+lTu7046F+eiLZXXdeDdrbkS3Ch0F8/Epr+/si//nhbG4h1VNuhDoWkRTJIPAO/Wkj6SpAimVPmoBGfxSiKtuxFpVZ46gVsA4ZLEZouxVNN4UZ4CcFsNJsnyv5qW5ZkzuFPofjYvl9RUMTLbU2WHUpXyqlf/oYRTNUVpB8BFIwHY+R/APYDzZSPNAdyjvQbgqpEA1PaIA7h4b6QFgBzxLoDrRgKwewZrv8Vfa3kGewBuGgnAHoB9elh9NNLqQPsADuhhvW2k9YEOTktuEMyW7GO+3TXSlmOfoy0nAW8G5AHh8Dw8MHrcpA20OVJ22KI05VRvQtwcdcpTeDikfIn1I08fW27Kjzpe8hQeDvsdX1Ia8eND8YjSJd/tM5CnnDOC6UNhwjhAAHJoz4+HsPqfN19sFB6OwEAnEMj94cH2+7P0B9lZ+cRTmoRbAAAAAElFTkSuQmCC"
- },
- {
-  "slug": "hollow-wisp",
-  "ar": "طيف الجَوْف",
-  "en": "Hollow Wisp",
-  "tag": "موب",
-  "color": "#78d6ff",
-  "line": "نور هادي بيلف حواليك.",
-  "what": "مخلوق صغير بيطير ومش بيأذيك. لو قعدت جنبه (٦ بلوك) بيرجّعلك صحتك بالراحة. بيطلع من بيضة الموب.",
-  "bullets": [
-   "موب محايد — مش بيهجم",
-   "صحة ١٤",
-   "بيدي تجديد صحة وانت جنبه",
-   "بيطلع من البيضة بتاعته"
-  ],
-  "look": "كورة نور زرقة فاتحة بلمعة في نصها، على موديل طاير صغير.",
-  "size": "23.6 KB",
-  "file": "TFORGE_Hollow_Wisp_v1.0.0.mcaddon",
-  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEW91eGZu8qGqrpyn7JslKVUlLFgiZpPh6FWfpBJfJRMc4ZDcohDa34/Z3o7YnQ4XXA1WWsyVmkyVWcyVGUwU2YvU2QxUWEvUWMuUWMuUGMuUGIuUGEuT2AtTl8sTV4sTF0sS1wrSlsqSFkpSFgpRlcoRVUnRFMmQVElP04jPEoiOUcgN0QfNEEdMT4cLzwbLjoaLDgaKzcZKjYZKTQYKTUYKDMYJzIXJzIXJjEXJTAWJC4WIy4VIi0THigOFR4MExrBokfzAAAF2klEQVR42rXYeXuiOhQH4Nw6mYyjIDutgiyyiOA+7dRW9Pt/q3uSoLI50/vI/f3TpzXnnZMAIQ6SWSRJGz8UTZK4hPgP50UYPBThxSlARVFk3SS4hx9KDxNTlwEDUDZHGIum+1BMEeORCSLSlLH0NAieFfmhKM/B4EkaKxrStDEe+LL2cGR/gMeahhSf4EjWHwd1OcLEhyk7WLT1TmKL2NHQVOw5utlJdKcnThHMPNDHnUQP4Gogf9glOPTRbIhD0+okZoiHMxQMcTS2O8k4wsMAhd2CIQOtaSexGBgNcWw7ncSO8TDi4B+fexhpTZ6fJxb8u38cWIACjqfevbiOPTY1DbYk2Eg0zRzbjnt38DTGQoRiAc+de0Mc21QV2M6lEQR+yIpq2vdHz7EQM9D1W+PZpiYzTGRhqKyZttc+3r2C7QNci3EgCUUoSkmrvQOPgXMBJ62gM1FlygE0LMLMEYgTpxVMsDDn4KyewHfGKkxWZNpg8BMyGDATZi6pY8cPGkU30A/qmTkThbUH2s9SwGRNKhNn1ijyr2DzM28C/VFuCMqPa+AX2iWI6sRrdsHARMCLWViLZ2sy8wruO8uVBFHWbK9eNVtgIWFgEFUTTE1ZAm/AuO+lMJKKkmxOG2UcFBtg6MICXjzKfCvCyUJUJm7YAMUELUSS1j7wbR0WkM6XeZTqQQqSi7CMuu3XGkmJuOBgXE7k8Qa5V2g8jGQia9GLKoU3sPr3wDFpgxcPnKcijCxEaNF0gmon7WDkW2rRIPeeSilE3qJq+VETTEWSxfNSIs+U2QpCg4X3T5GLCC3SVZRNLypXxhkR0yYYujDjS4MV7yIWLcKc3fALYOCoDLw2yCiECvHaIoCqEzTBTCTLKjjlS0jBi4dYriJtkS3itAouiZihbESW8+SW+cxW+TWmDfIJI3QV6aSLOYsj1Z5VSpdk1ATjmQ134Q0seYV4BSXFnsUNcDkiqwoY2MroL+C3okPFDirgioyWDEzKf/1vYLmX5AKuk8Ut/KJ8CWQXpVSarFvB0KFX+e9rSK+yEzbB1YhsymASuQa/beh9fR+kt43hRpXSDRmt0Eoim0UF9A15VL0Pq17vcmPLhl8BFxsirdBaIttFessiDqz6Vane2LdrYgVxpXRLpDUFd+W/prCI+m3OvfKjXHtQdFjCcuViR8FNHUxi31CaD3PzUVYMP07q4IaCv9KslEXlaS7vN+Xdq3iSF+XK9BcFtxJ5rYBpEnnGZRVrO+xtf4UVNLwoqVa+EmnbBGmLjnFpsXinXF8A/A3A7hmn1mAB7mTyuwrSVbSuky69pq5vvWL/j5Na4W8i79BeJu/ZspJ0Xky6/CItv0QFPuF5Wq3L3om8R68yOdTAJTx/IF5epT/qBwfuwVNXK8sORH6l4EcdhGUMXdqjwJssn5b4qcGAt8miUfZBwTeFfNY/WWYJE6XLgYmq7Edx9KJe0qz6JMobetfIcbmqh4r0yvAjIjf5SY56lke9RtHySLT3dnC9glnDGccoTrHXQzY9vRqOH8F8YVAreKDguhkQ48CzgLx8DWBfAlTD8oIYvJYSCh7Qp0by1brt4zSZR4FnG4aqKvAdRVJU1TBsL4jmSdrWwnqVE+0THXUANy2h0wYy9D3XtgyIZbueHwJHp9tWAaB+vA8CuaTkPI7CgH5rCMIITgTALduHX0Czn6+3dwJdpguK8sD2nEJ3d0fnfRPAFwB397KlbWZ0r6N7ZpYt15vt3cEAvhxRPu7nm7tjdvs9U9m9RC36+71s8v44R7kF4L6TAGhxcPvaSbb/E2j3891bJ9nlfZuBp/17J9mfGOj0T6+HTvJ66jtsDTsE6RomOD98dJJDjpMcHXKS5h+fHeQjT0l+QIeTQM5vxw7ydibC6YCOx5zMuhDfzjOSH48U3PWCc358bP2O+Tno7SiY5yASkuXnh5JnhICXw1WmYi4Q3H8omAgMYiDkfEpb/iPmywn89HTmUgEe89P59EDOJ9Ye5F+TShO9ow7MmgAAAABJRU5ErkJggg=="
- },
- {
-  "slug": "ash-mite",
-  "ar": "حشرة الرماد",
-  "en": "Ash Mite",
-  "tag": "موب",
-  "color": "#e26e30",
-  "line": "صغيرة، سريعة، وبتهجم.",
-  "what": "حشرة طالعة من الرماد. بتشم اللاعب من ١٦ بلوك وبتهجم عليه. ضربتها خفيفة (٢) بس بتيجي في مجموعات، وبتسقط فحم لما تموت.",
-  "bullets": [
-   "موب معادي — بيهجم عليك",
-   "صحة ١٠ · ضرر ٢",
-   "بيدور عليك من ١٦ بلوك",
-   "بيسقط فحم"
-  ],
-  "look": "جسم رمادي غامق مقطّع بشرارات برتقالية وعنيه مولّعة.",
-  "size": "9.5 KB",
-  "file": "TFORGE_Ash_Mite_v1.0.0.mcaddon",
-  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEV4WkSUTytyTTiNRyRRRz59PyFoNh5ZLxtFODBWLhtVLRtULRtTLBtSLBtSLBpRKxo6LCZPKhpOKhpNKhlNKRpMKRpLKRlLKBlKKBlJKBlJJxlIJxlHJxlGJhlFJhhDKBxEJRhCJRguKSZCJBhAIxg/Ixg9Ihc7IRc6IRc4IBc3HhU0IBg1HhYyHRYxHBUvHBUvGxUtGxUrGhUqGhUqGRUpGRQoGBQnGBQmFxQjFxUkFhQjFhQiFRMdFBMUDxERDhErbimaAAAEyklEQVR42rWZi3KqOhRAkwkEVNpiT1/WqlR5KxE4vqYl+v9/dXcSrVXR3jmmazqYZGcvdwKkMy2ytjRvrqK58yD10XaoeRXUaX8TtpoEXw1ptpSwYTkWxtR5uAqHYgyihoWkz+w61pU4XVMaUaPhYPPJalyN9WRipwHCZ4J7VvN6YdPqYfIMwntMb5pauKH4voHaFLebLS0025i20bOJu01HC80uNp/RC8Xd1o0WWl1MX4TwrXWrhdabEL5S3HPutOD0MH1FXYr7t3qEt31Mu6hHsXfX1sKdh2nvl4T3WlDCPsWj9oMW2iNM+8gD4f2jFu5B6Amh/+dJC398IRyB8OFZCw8gHAlh8PiihcdACH2Kw6eOFp5CTH0UgPClq4UXEAa/Iow6bz/R9zyv/9OkTiSEIcVxt/cDnm0Yxr33w6xujGkIQvKTsN8Dn/gZ/SQkSpi89S8C9dnD4RCu3sV5b4kQRiDseRfpGwiBECPD61+a1wNhhGJK0ovTvJGNMEZruMCiL35xSmgshJP++yWUcCOF/qWJ/YkQJkI4OsH3/XfVevcNA+Hh0IUl2/tB3z/JEcJECr3j0HtoG6NQJb8HtuG64qbYxmAr9MMBtI+zvC+hqOcQ8ZAMgm0nNIyhwDDC7chgAM/lV3zHSAonlGSj4BgXEgw7Ek0/iKDtDsWQGghDEQXhEaOM0MkZYTiwZU4ITVi+7MDVDkVM9mwROyNk8J1HBGGkjGkgtnAoOnBfwBhGAxWAOUf47LwQiOTCbNh+e7jDMFJZuh3VZShhRsk0CGuNshRV2lboqsXbYa0wmBKaocwieRjVEcZRoISuuS8RdEEc1SfkxLokBOQC9ysWB4Rhx2d8e2ERxvVEUZxun8GvEu0URusJCyGcWqSMkmPkhCQFdkJq7oTANn5EVBJrekYostLABU4qFIMq/v+FqWt841D4DTetExYWmcXpAQlTbwa8DbsKXffruZFjKsySg7x4RqxCCOfJ5ICEuQMmW2zCVImE7gp085SlqYjZLjtMTOZCWFpkcST8BnMP1wy9IDs3OVkQq0Szi0J16mxtVL7SRnJJOBPCZVobH7Ox2itsbTdwe0vsvF6YLoVwYZHVJKthwmKRPc7irxINI5Z7YNcmZJMVsRbnhbmsL2OZKNRW+8eYGrbz88KlRT4mZ31jkZlvnxN7zKAnC7ezGuXkg1hLtBJCdgTopITlmeixuTi3xqXqlXLVbn6cxIRwJYSf2UksF/fTHX8l5WVR7INjecieGLNPKWyQKpseoXzzbyMwf98pVLxgh1lZRRor9AFClh8zFT42zeuZTufwC+tkmIHw44ywHLvlOZ2kcPOiXvjZJJwVJ5Tz4jKz0yHGSfMTVS3C8/KUorxMTTznpFWdFf4De2HxVwuFEjognGkBhE6F+C3h5VwLJSe3HPE7ncI7JZwttDDbCk0+W2phxk0hbJvrxUoLi7XZ/g3hnblefmhhuZZLjjBf6RGuOI44WnGS8I9PDXzwhHA4YNeUbBaVBhYbQtcrVFWcvG6W1/uWm1fCq0oIS9zZ8Oq6/av4poNLJaz4X0ImfHMVfELIX/DB4cB5xTkl+Lr/BWBCpYgLITQ26+Sx8+9/Auo8JuuN9CkhKKv1Zn0Fm3VVKdN/t2Qh1AUnPpUAAAAASUVORK5CYII="
- }
-];
-
-function originalBySlug(slug) {
-  return ORIGINALS.filter((o) => o.slug === slug)[0];
-}
-function originalUrl(o) { return ORIGINALS_BASE + o.file; }
-
-function originalCard(o) {
-  const c = el('div', 'ocard');
-  c.tabIndex = 0;
-  c.setAttribute('role', 'link');
-  c.setAttribute('aria-label', 'تفاصيل: ' + o.ar);
-  const ic = el('img', 'oicon');
-  ic.src = o.icon; ic.alt = ''; ic.width = 54; ic.height = 54;
-  c.appendChild(ic);
-  const box = el('div', 'obody');
-  box.appendChild(el('h3', null, o.ar));
-  box.appendChild(el('div', 'oen', o.en));
-  box.appendChild(el('p', 'oline', o.line));
-  const tags = el('div', 'otags');
-  tags.appendChild(el('span', 'obadge', o.tag));
-  tags.appendChild(el('span', 'osize ltr', o.size));
-  box.appendChild(tags);
-  c.appendChild(box);
-  const open = () => { location.hash = '#/own/' + o.slug; };
-  c.addEventListener('click', open);
-  c.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
-  });
-  return c;
-}
-
-function renderOriginals() {
-  const host = $('ogrid');
-  if (!host) return;
-  host.replaceChildren();
-  ORIGINALS.forEach((o) => host.appendChild(originalCard(o)));
-}
-
-function ownPoster(o) {
-  const fig = el('figure', 'poster');
-  const img = el('img');
-  img.src = o.icon; img.alt = 'شكل ' + o.ar; img.width = 148; img.height = 148;
-  fig.appendChild(img);
-  fig.appendChild(el('figcaption', null, 'أيقونة الباك — من صور الملف نفسه'));
-  return fig;
-}
-
-function renderOwnDetail(slug) {
-  const body = $('odetail-body');
-  const o = originalBySlug(slug);
-  if (!o) {
-    const nf = el('div', 'state-box');
-    nf.appendChild(el('b', null, 'الإضافة دي مش موجودة'));
-    body.replaceChildren(nf);
-    return;
-  }
-  const frag = document.createDocumentFragment();
-
-  const hero = el('div', 'hero');
-  const big = el('img', 'big-icon');
-  big.src = o.icon; big.alt = '';
-  hero.appendChild(big);
-  const info = el('div', 'info');
-  info.appendChild(el('h1', null, o.ar));
-  const by = el('div', 'byline');
-  by.appendChild(document.createTextNode('إضافة أصلية من '));
-  by.appendChild(el('b', null, ORIGINALS_CREDIT));
-  info.appendChild(by);
-  const badges = el('div', 'badges');
-  badges.appendChild(el('span', 'badge acc', o.tag));
-  badges.appendChild(el('span', 'badge', 'v1.0.0'));
-  badges.appendChild(el('span', 'badge ltr', o.size));
-  badges.appendChild(el('span', 'badge', 'بيدروك'));
-  badges.appendChild(el('span', 'badge ltr', '1.21+'));
-  info.appendChild(badges);
-  hero.appendChild(info);
-
-  const actions = el('div', 'actions');
-  const dl = el('a', 'btn-primary');
-  dl.href = originalUrl(o);
-  dl.target = '_blank';
-  dl.rel = 'noopener noreferrer';
-  dl.appendChild(document.createTextNode('⬇️ حمّل الإضافة '));
-  const ext = el('span', 'ltr', '.mcaddon');
-  dl.appendChild(ext);
-  actions.appendChild(dl);
-  const noteEl = el('div', 'note');
-  noteEl.appendChild(document.createTextNode('الحجم '));
-  noteEl.appendChild(el('span', 'ltr', o.size));
-  noteEl.appendChild(document.createTextNode(' · مستضاف على مستودع الموقع'));
-  actions.appendChild(noteEl);
-  hero.appendChild(actions);
-  frag.appendChild(hero);
-
-  const p1 = el('div', 'panel');
-  p1.appendChild(el('h2', null, 'بيعمل إيه'));
-  p1.appendChild(el('p', null, o.what));
-  const ul = el('ul', 'olist');
-  o.bullets.forEach((b) => ul.appendChild(el('li', null, b)));
-  p1.appendChild(ul);
-  frag.appendChild(p1);
-
-  const p2 = el('div', 'panel');
-  p2.appendChild(el('h2', null, 'شكله'));
-  p2.appendChild(ownPoster(o));
-  const look = el('p', null, o.look);
-  look.style.marginTop = '12px';
-  p2.appendChild(look);
-  frag.appendChild(p2);
-
-  const p3 = el('div', 'panel');
-  p3.appendChild(el('h2', null, 'التركيب'));
-  p3.appendChild(el('p', null, 'نزّل ملف الإضافة وافتحه بماين كرافت (ويندوز / أندرويد / iOS)، وبعدها فعّل الباكتين على العالم: باك السلوك وباك الموارد.'));
-  frag.appendChild(p3);
-
-  const cl = el('div', 'ocredit-line');
-  cl.appendChild(el('span', 'sig', 'Tanjiro Kamado'));
-  cl.appendChild(document.createTextNode('— ' + ORIGINALS_CREDIT));
-  frag.appendChild(cl);
-
-  body.replaceChildren(frag);
-  $('ocrumb-name').textContent = o.ar;
-  document.title = o.ar + ' | T FORGE';
-  window.scrollTo(0, 0);
-}
-
 /* ---------------------------- التنقل ---------------------------- */
 
 function showHome() {
   $('view-bdetail').classList.add('hide');
   $('view-detail').classList.add('hide');
-  $('view-own').classList.add('hide');
   $('view-home').classList.remove('hide');
 }
 
 function showDetailView() {
   $('view-bdetail').classList.add('hide');
-  $('view-own').classList.add('hide');
   $('view-home').classList.add('hide');
   $('view-detail').classList.remove('hide');
 }
@@ -2040,19 +1769,8 @@ function route() {
     if (state.mode !== 'bedrock') setMode('bedrock');
     $('view-home').classList.add('hide');
     $('view-detail').classList.add('hide');
-    $('view-own').classList.add('hide');
-    $('view-bdetail').classList.remove('hide');
+      $('view-bdetail').classList.remove('hide');
     renderBedrockDetail(decodeURIComponent(bm[1]));
-    return;
-  }
-  const om = hash.match(/^\/own\/(.+)$/);
-  if (om) {
-    if (state.mode !== 'bedrock') setMode('bedrock');
-    $('view-home').classList.add('hide');
-    $('view-detail').classList.add('hide');
-    $('view-bdetail').classList.add('hide');
-    $('view-own').classList.remove('hide');
-    renderOwnDetail(decodeURIComponent(om[1]));
     return;
   }
   const m = hash.match(/^\/mod\/(.+)$/);
@@ -2074,7 +1792,6 @@ function route() {
 
 wireControls();
 renderJavaSecs();
-renderOriginals();
 loadTags();
 route();
 window.addEventListener('hashchange', route);
