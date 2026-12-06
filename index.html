@@ -3,30 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T FORGE | كتالوج مودات ماين كرافت — جافا وبيدروك</title>
-<meta name="description" content="كتالوج عربي لمودات ماين كرافت: مودات جافا مباشرة من Modrinth، وإضافات بيدروك من CurseForge. بحث وتصنيفات، والتحميل بيوصّل للمصدر الرسمي.">
-<meta name="theme-color" content="#090b10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b10'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='%2310b981'%3ETF%3C/text%3E%3C/svg%3E">
+<title>T FORGE | كتالوج مودات وإضافات ماين كرافت — جافا وبيدروك</title>
+<meta name="description" content="كتالوج عربي لمودات ماين كرافت: أقسام للكائنات والبلوكات والعوالم والإضافات والسكنز. مودات جافا مباشرة من Modrinth، وإضافات بيدروك من CurseForge، والتحميل بيوصّل للمصدر الرسمي.">
+<meta name="theme-color" content="#080a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a10'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='%23ff2a5f'%3ETF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #090b10;
+    --bg: #080a10;
+    --bg-2: #0b0e16;
     --card: #121622;
     --card-2: #0d111a;
     --border: rgba(255, 255, 255, 0.08);
+    --border-2: rgba(255, 255, 255, 0.16);
     --text: #f1f5f9;
     --muted: #94a3b8;
+    --dim: #64748b;
     --accent: #ff2a5f;
     --glow: rgba(255, 42, 95, 0.32);
     --wash: rgba(255, 42, 95, 0.13);
-    --radius: 15px;
+    --radius: 16px;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
   }
   body.java {
     --accent: #10b981;
     --glow: rgba(16, 185, 129, 0.32);
-    --wash: rgba(16, 185, 129, 0.15);
+    --wash: rgba(16, 185, 129, 0.14);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
   html { scroll-behavior: smooth; }
@@ -34,94 +38,170 @@
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    background-image: radial-gradient(circle at 20% 0%, var(--wash), transparent 38%);
+    display: flex;
+    flex-direction: column;
+    background-image: radial-gradient(circle at 50% -10%, var(--wash), transparent 42%);
     background-repeat: no-repeat;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  button { font-family: inherit; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
   .ltr { direction: ltr; unicode-bidi: isolate; }
+  .hide { display: none !important; }
 
-  /* شريط التبديل بين الأقسام */
-  .switcher {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  /* ---------- الشريط العلوي ---------- */
+  .topbar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: #06080c;
+    background: rgba(8, 10, 16, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }
-  .tab-btn {
-    padding: 15px;
-    border: none;
-    background: #0d111a;
-    color: var(--muted);
-    font-size: 1rem;
-    font-weight: 900;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    transition: color .15s ease, background .15s ease;
+  .topbar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 62px;
+  }
+  .brand {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
-  }
-  .tab-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .tab-btn:hover { color: #e2e8f0; }
-  .tab-btn.active {
+    gap: 9px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.02rem;
+    letter-spacing: .06em;
     color: #fff;
-    background: rgba(255, 255, 255, 0.04);
-    border-bottom-color: var(--accent);
+    white-space: nowrap;
   }
+  .brand .dot {
+    width: 9px; height: 9px; border-radius: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--glow);
+    display: inline-block;
+  }
+  .ver {
+    font-family: 'Cairo', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--accent);
+    border: 1px solid var(--glow);
+    background: var(--wash);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tabs { display: inline-flex; gap: 6px; background: #06080c; padding: 5px; border-radius: 999px; border: 1px solid var(--border); }
+  .tab-btn {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 900;
+    cursor: pointer;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: #e2e8f0; }
+  .tab-btn.active { color: #fff; background: var(--wash); box-shadow: inset 0 0 0 1px var(--glow); }
 
-  header { padding: 26px 20px 14px; text-align: center; }
+  /* ---------- الهيدر ---------- */
+  .hero-band { padding: 40px 0 24px; text-align: center; }
   .logo {
     font-family: 'Orbitron', sans-serif;
-    font-size: 2.2rem;
+    font-size: 2.6rem;
     font-weight: 900;
-    letter-spacing: .04em;
-    background: linear-gradient(90deg, #fff, var(--accent));
+    letter-spacing: .05em;
+    background: linear-gradient(100deg, #fff 20%, var(--accent));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
   }
-  .sub { color: var(--muted); font-size: .92rem; margin-top: 6px; }
-  .sub b { color: #cbd5e1; font-weight: 700; }
+  .sub { color: var(--muted); font-size: .96rem; margin-top: 8px; }
+  .sub b { color: #e2e8f0; font-weight: 700; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .8rem; font-weight: 700; color: var(--muted);
+    background: var(--card-2); border: 1px solid var(--border);
+    padding: 7px 13px; border-radius: 999px;
+  }
+  .pill b { color: var(--text); }
 
-  /* البحث والفرز */
-  .bar { display: flex; gap: 10px; margin: 16px 0 12px; }
+  /* ---------- الأقسام ---------- */
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 12px; }
+  .sec-head h2 { font-size: 1.02rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+  .sec-head span { color: var(--dim); font-size: .8rem; font-weight: 600; }
+  .secs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .sec {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: start;
+    transition: border-color .15s ease, background .15s ease, color .15s ease, transform .15s ease;
+  }
+  .sec:hover { color: #fff; border-color: var(--border-2); transform: translateY(-1px); }
+  .sec .ico { font-size: 1.15rem; line-height: 1; }
+  .sec .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sec .n { font-size: .74rem; font-weight: 700; color: var(--dim); }
+  .sec.on { color: #fff; border-color: var(--glow); background: var(--wash); }
+  .sec.on .n { color: var(--accent); }
+
+  /* ---------- البحث والفرز ---------- */
+  .bar { display: flex; gap: 10px; margin-bottom: 12px; }
   .search-box { position: relative; flex: 1; }
   .search-box svg { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--muted); fill: none; stroke-width: 2; pointer-events: none; }
   .search {
     width: 100%;
     padding: 13px 44px 13px 15px;
-    border-radius: 12px;
+    border-radius: 13px;
     border: 1px solid var(--border);
     background: var(--card);
     color: #fff;
-    font-size: 1rem;
+    font-size: .98rem;
     outline: none;
     transition: border-color .15s ease, box-shadow .15s ease;
   }
-  .search::placeholder { color: #64748b; }
+  .search::placeholder { color: var(--dim); }
   .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
   select {
     padding: 12px 14px;
-    border-radius: 12px;
+    border-radius: 13px;
     border: 1px solid var(--border);
     background: var(--card);
     color: #e2e8f0;
-    font-size: .92rem;
+    font-size: .9rem;
     font-weight: 600;
     outline: none;
     cursor: pointer;
   }
   select:focus { border-color: var(--accent); }
 
-  /* الفلاتر */
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  /* ---------- الفلاتر ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .chip {
     padding: 7px 14px;
@@ -129,36 +209,32 @@
     border: 1px solid var(--border);
     background: var(--card-2);
     color: var(--muted);
-    font-size: .85rem;
+    font-size: .84rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     transition: all .15s ease;
   }
-  .chip:hover { color: #fff; border-color: rgba(255,255,255,.2); }
+  .chip:hover { color: #fff; border-color: var(--border-2); }
   .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
   .filters .spacer { flex: 1; }
-  .filters select { padding: 7px 10px; font-size: .85rem; border-radius: 999px; }
+  .filters select { padding: 7px 10px; font-size: .84rem; border-radius: 999px; }
   .clear-btn {
     padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-    background: transparent; color: var(--muted); font-size: .85rem; font-weight: 700; cursor: pointer;
+    background: transparent; color: var(--muted); font-size: .84rem; font-weight: 700; cursor: pointer;
   }
   .clear-btn:hover { color: #fff; }
 
   .meta {
     display: flex; justify-content: space-between; align-items: center;
-    color: var(--muted); font-size: .9rem; margin-bottom: 14px; gap: 10px; flex-wrap: wrap;
+    color: var(--muted); font-size: .88rem; margin-bottom: 14px; gap: 10px; flex-wrap: wrap;
   }
   .meta b { color: var(--text); font-weight: 700; }
 
-  /* شبكة المودات */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
-  }
+  /* ---------- الشبكة والكروت ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 15px; }
   .card {
-    background: var(--card);
+    background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 55%), var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 16px;
@@ -168,16 +244,16 @@
     cursor: pointer;
     transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
   }
-  .card:hover { border-color: rgba(255,255,255,.2); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+  .card:hover { border-color: var(--border-2); transform: translateY(-2px); box-shadow: var(--shadow); }
   .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .top { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
-  .icon { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; background: #1e293b; flex-shrink: 0; }
-  .title { font-weight: 700; font-size: 1.04rem; color: #fff; line-height: 1.3; }
-  .tag { font-size: .75rem; color: var(--accent); margin-top: 3px; display: block; font-weight: 700; }
+  .top { display: flex; gap: 12px; align-items: center; margin-bottom: 11px; }
+  .icon { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; background: #1e293b; flex-shrink: 0; }
+  .title { font-weight: 700; font-size: 1.02rem; color: #fff; line-height: 1.35; }
+  .tag { font-size: .74rem; color: var(--accent); margin-top: 3px; display: block; font-weight: 700; }
   .desc {
     color: var(--muted);
-    font-size: .87rem;
-    line-height: 1.5;
+    font-size: .86rem;
+    line-height: 1.55;
     margin-bottom: 14px;
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -197,25 +273,13 @@
   }
   .foot .stat { display: inline-flex; align-items: center; gap: 5px; }
   .foot .stat svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
-  .dl {
-    padding: 7px 14px;
-    border-radius: 9px;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: .85rem;
-    white-space: nowrap;
-  }
-  .dl:hover { filter: brightness(1.1); }
   .foot .src { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #cbd5e1; }
   .foot .src svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .foot .chev { display: inline-flex; align-items: center; color: #64748b; transition: color .15s ease, transform .15s ease; }
+  .foot .chev { display: inline-flex; align-items: center; color: var(--dim); transition: color .15s ease, transform .15s ease; }
   .card:hover .foot .chev, .card:focus-visible .foot .chev { color: var(--accent); transform: translateX(-3px); }
   .card:active { transform: translateY(0) scale(.995); }
 
-  /* حالات التحميل والخطأ */
-  .msg { grid-column: 1 / -1; text-align: center; padding: 45px 15px; color: var(--muted); }
+  /* ---------- الحالات ---------- */
   .state-box {
     grid-column: 1 / -1;
     background: var(--card);
@@ -237,27 +301,28 @@
   .state-box .retry:hover { background: var(--glow); }
   .skel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
   .skel i { display: block; background: linear-gradient(90deg, #1a2030, #232a3b, #1a2030); background-size: 200% 100%; border-radius: 8px; animation: sh 1.3s infinite linear; }
-  .skel .a { width: 52px; height: 52px; border-radius: 11px; margin-bottom: 12px; }
+  .skel .a { width: 52px; height: 52px; border-radius: 12px; margin-bottom: 12px; }
   .skel .b { height: 14px; width: 60%; margin-bottom: 8px; }
   .skel .c { height: 11px; width: 100%; margin-bottom: 6px; }
   .skel .d { height: 11px; width: 80%; }
   @keyframes sh { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-  .more-wrap { text-align: center; margin: 26px 0 60px; }
+  .more-wrap { text-align: center; margin: 26px 0 50px; }
   .more {
     padding: 12px 34px; border-radius: 12px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-weight: 700; font-size: .95rem; cursor: pointer;
+    background: var(--card); color: var(--text); font-weight: 700; font-size: .94rem; cursor: pointer;
   }
   .more:hover { border-color: var(--accent); color: var(--accent); }
   .more[disabled] { opacity: .55; cursor: default; }
 
-  /* صفحة المود */
+  /* ---------- صفحة المود ---------- */
+  #view-home { flex: 1 0 auto; }
   .back {
     display: inline-flex; align-items: center; gap: 7px; color: var(--muted); text-decoration: none;
-    font-size: .9rem; font-weight: 700; margin: 20px 0 12px;
+    font-size: .9rem; font-weight: 700; margin: 22px 0 12px;
   }
   .back:hover { color: var(--text); }
-  .crumbs { color: #64748b; font-size: .82rem; margin-bottom: 16px; }
+  .crumbs { color: var(--dim); font-size: .82rem; margin-bottom: 16px; }
   .crumbs a { color: var(--muted); text-decoration: none; }
   .crumbs a:hover { color: var(--text); }
   .crumbs span { margin: 0 6px; }
@@ -274,31 +339,31 @@
   }
   .hero .big-icon { width: 108px; height: 108px; border-radius: 20px; object-fit: cover; background: #1e293b; flex-shrink: 0; }
   .hero .info { flex: 1; min-width: 260px; }
-  .hero h1 { font-size: 1.85rem; font-weight: 900; line-height: 1.25; }
+  .hero h1 { font-size: 1.8rem; font-weight: 900; line-height: 1.3; }
   .hero .byline { color: var(--muted); font-size: .92rem; margin-top: 6px; }
   .hero .byline b { color: #e2e8f0; }
   .hero .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .badge {
-    font-size: .78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+    font-size: .77rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
     border: 1px solid var(--border); color: var(--muted); background: var(--card-2);
   }
   .badge.acc { color: var(--accent); border-color: var(--glow); background: var(--glow); }
   .hero .stats { display: flex; gap: 22px; margin-top: 16px; flex-wrap: wrap; }
-  .hero .stats div { font-size: .8rem; color: var(--muted); }
-  .hero .stats b { display: block; font-size: 1.12rem; color: var(--text); font-weight: 900; }
+  .hero .stats div { font-size: .79rem; color: var(--muted); }
+  .hero .stats b { display: block; font-size: 1.1rem; color: var(--text); font-weight: 900; }
   .hero .actions { display: flex; flex-direction: column; gap: 8px; flex: 0 0 236px; }
   .btn-primary {
-    display: block; text-align: center; text-decoration: none; padding: 13px 22px; border-radius: 11px;
-    background: var(--accent); color: #fff; font-weight: 900; font-size: .98rem;
+    display: block; text-align: center; text-decoration: none; padding: 13px 22px; border-radius: 12px;
+    background: var(--accent); color: #fff; font-weight: 900; font-size: .97rem;
     box-shadow: 0 6px 18px var(--glow);
   }
   .btn-primary:hover { filter: brightness(1.08); }
   .btn-ghost {
-    display: block; text-align: center; text-decoration: none; padding: 11px 22px; border-radius: 11px;
-    border: 1px solid var(--border); color: var(--text); font-weight: 700; font-size: .88rem;
+    display: block; text-align: center; text-decoration: none; padding: 11px 22px; border-radius: 12px;
+    border: 1px solid var(--border); color: var(--text); font-weight: 700; font-size: .87rem;
   }
-  .btn-ghost:hover { border-color: rgba(255,255,255,.25); }
-  .note { font-size: .76rem; color: #64748b; text-align: center; margin-top: 2px; line-height: 1.5; max-width: 236px; }
+  .btn-ghost:hover { border-color: var(--border-2); }
+  .note { font-size: .75rem; color: var(--dim); text-align: center; margin-top: 2px; line-height: 1.5; max-width: 236px; }
 
   .panel {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -306,32 +371,29 @@
   }
   .panel h2 { font-size: 1rem; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
   .panel h2::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--accent); display: inline-block; }
-  .panel p { color: var(--muted); font-size: .9rem; line-height: 1.8; }
+  .panel p { color: var(--muted); font-size: .89rem; line-height: 1.8; }
   .panel p.placeholder { color: #7c8899; font-style: italic; border-inline-start: 2px solid var(--border); padding-inline-start: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips span {
-    font-size: .78rem; padding: 3px 9px; border-radius: 7px; background: var(--card-2);
+    font-size: .77rem; padding: 3px 9px; border-radius: 7px; background: var(--card-2);
     border: 1px solid var(--border); color: #cbd5e1; font-weight: 600;
   }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .87rem; }
   .kv:last-child { border-bottom: none; }
   .kv span:first-child { color: var(--muted); }
   .kv span:last-child { color: var(--text); font-weight: 700; }
   .kv a { color: var(--accent); text-decoration: none; }
 
-  .vrow {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 11px 0; border-bottom: 1px solid var(--border);
-  }
+  .vrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 11px 0; border-bottom: 1px solid var(--border); }
   .vrow:last-child { border-bottom: none; }
-  .vrow .vname { font-weight: 700; font-size: .92rem; min-width: 150px; }
-  .vrow .vcode { font-family: 'Orbitron', sans-serif; font-size: .74rem; color: var(--muted); }
+  .vrow .vname { font-weight: 700; font-size: .91rem; min-width: 150px; }
+  .vrow .vcode { font-family: 'Orbitron', sans-serif; font-size: .73rem; color: var(--muted); }
   .vrow .vgrow { flex: 1; }
-  .vrow .vdate { color: var(--muted); font-size: .8rem; }
+  .vrow .vdate { color: var(--muted); font-size: .79rem; }
   .vrow .vdl {
     padding: 6px 13px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--border);
-    color: var(--accent); text-decoration: none; font-size: .8rem; font-weight: 700; white-space: nowrap;
+    color: var(--accent); text-decoration: none; font-size: .79rem; font-weight: 700; white-space: nowrap;
   }
   .vrow .vdl:hover { border-color: var(--accent); }
   .vtype { font-size: .7rem; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
@@ -339,58 +401,135 @@
   .vtype.beta { color: #f59e0b; background: rgba(245,158,11,.12); }
   .vtype.alpha { color: #ef4444; background: rgba(239,68,68,.12); }
 
-  footer {
-    border-top: 1px solid var(--border); margin-top: 40px; padding: 24px 20px 40px;
-    color: #64748b; font-size: .8rem; line-height: 1.9; text-align: center;
+  /* ---------- الفوتر ---------- */
+  .site-foot {
+    margin-top: 48px;
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 60%), var(--bg-2);
   }
-  footer a { color: var(--muted); }
-  .hide { display: none !important; }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 26px;
+    padding-top: 34px;
+    padding-bottom: 26px;
+  }
+  .foot-brand .logo-sm {
+    font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.05rem;
+    letter-spacing: .06em; color: #fff; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .foot-brand .logo-sm .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); display: inline-block; }
+  .foot-brand p { color: var(--muted); font-size: .85rem; line-height: 1.9; margin-top: 10px; max-width: 34ch; }
+  .foot-brand .ver-line { color: var(--dim); font-size: .78rem; margin-top: 10px; }
+  .sign {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 16px; padding: 8px 16px;
+    border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,.02);
+  }
+  .sign .mark { color: var(--accent); font-size: .8rem; }
+  .sign .sig {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #fff;
+    direction: ltr;
+    padding-top: 4px;
+  }
+  .fnav h4 { font-size: .84rem; font-weight: 900; color: #e2e8f0; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .fnav ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .fnav a, .fnav button {
+    background: none; border: none; padding: 0; text-align: start;
+    color: var(--muted); font-size: .84rem; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .fnav a:hover, .fnav button:hover { color: var(--accent); }
+  .foot-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 16px; padding-bottom: 22px;
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    color: var(--dim); font-size: .78rem; line-height: 1.8;
+  }
+  .foot-bottom .r { text-align: end; }
 
+  @media (max-width: 860px) {
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
+    .foot-brand { grid-column: 1 / -1; }
+    .foot-brand p { max-width: none; }
+  }
   @media (max-width: 720px) {
-    .logo { font-size: 1.7rem; }
+    .logo { font-size: 2rem; }
+    .topbar-in { min-height: 56px; gap: 8px; }
+    .brand { font-size: .9rem; gap: 7px; }
+    .brand .ver { display: none; }
+    .tab-btn { padding: 7px 11px; font-size: .82rem; }
+    .hero-band { padding: 26px 0 16px; }
+    .sub { font-size: .88rem; }
+    .hero-pills { gap: 6px; }
+    .pill { font-size: .74rem; padding: 6px 10px; }
     .bar { flex-wrap: wrap; }
     .bar .search-box { flex: 1 1 100%; }
     .bar select { flex: 1 1 100%; }
+    .secs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .sec { padding: 10px 11px; font-size: .82rem; }
     .grid { grid-template-columns: 1fr; }
     .hero { padding: 16px; gap: 14px; }
     .hero .big-icon { width: 84px; height: 84px; border-radius: 16px; }
-    .hero h1 { font-size: 1.4rem; }
+    .hero h1 { font-size: 1.35rem; }
     .hero .actions { width: 100%; min-width: 0; flex: 1 1 100%; }
     .hero .actions .note { max-width: none; }
     .cols { grid-template-columns: 1fr; }
     .vrow .vname { min-width: 0; }
     .filters .spacer { display: none; }
-    .chip-row {
-      flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    }
+    .chip-row { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .chip-row::-webkit-scrollbar { display: none; }
     .chip-row .chip { flex: 0 0 auto; }
     .filters select { flex: 1 1 40%; min-width: 0; }
     .clear-btn { flex: 1 1 100%; }
+    .foot-grid { grid-template-columns: 1fr; gap: 20px; }
+    .foot-bottom { flex-direction: column; }
+    .foot-bottom .r { text-align: start; }
   }
 </style>
 </head>
 <body>
 
-<div class="switcher">
-  <button id="tab-bedrock" class="tab-btn active" type="button">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>
-    بيدروك (Bedrock)
-  </button>
-  <button id="tab-java" class="tab-btn" type="button">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
-    جافا (Java)
-  </button>
-</div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/" aria-label="T FORGE — الرئيسية">
+      <span class="dot" aria-hidden="true"></span>
+      T FORGE
+      <span class="ver" title="إصدار الموقع">v2.0</span>
+    </a>
+    <nav class="tabs" aria-label="تبديل بين بيدروك وجافا">
+      <button id="tab-bedrock" class="tab-btn active" type="button">
+        <span aria-hidden="true">🟥</span> بيدروك
+      </button>
+      <button id="tab-java" class="tab-btn" type="button">
+        <span aria-hidden="true">🟩</span> جافا
+      </button>
+    </nav>
+  </div>
+</header>
 
 <div id="view-home">
-  <header class="wrap">
-    <div class="logo">T FORGE</div>
-    <p class="sub" id="sub">إضافات وباكات ماين كرافت بيدروك — التحميل من <b>CurseForge</b></p>
-  </header>
+  <section class="hero-band">
+    <div class="wrap">
+      <div class="logo">T FORGE</div>
+      <p class="sub" id="sub">إضافات وباكات ماين كرافت بيدروك — التحميل من <b>CurseForge</b></p>
+      <div class="hero-pills">
+        <span class="pill">📦 <b id="hero-count">…</b> إضافة بيدروك</span>
+        <span class="pill">⚡ مودات جافا من Modrinth</span>
+        <span class="pill">🔗 التحميل من المصدر الرسمي</span>
+      </div>
+    </div>
+  </section>
 
   <div class="wrap" id="home-main">
+    <div class="sec-head">
+      <h2>🧭 الأقسام</h2>
+      <span>اختار قسم وشوف موداته</span>
+    </div>
+    <div class="secs" id="jsecs" role="group" aria-label="أقسام مودات جافا"></div>
+
     <div class="bar">
       <div class="search-box">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
@@ -439,6 +578,12 @@
   </div>
 
   <div class="wrap hide" id="bedrock-main">
+    <div class="sec-head">
+      <h2>🧭 الأقسام</h2>
+      <span>إضافات، باكات ملمس، عوالم، سكنز</span>
+    </div>
+    <div class="secs" id="bsecs" role="group" aria-label="أقسام إضافات بيدروك"></div>
+
     <div class="bar">
       <div class="search-box">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
@@ -484,16 +629,55 @@
   <div id="bdetail-body"></div>
 </div>
 
-<footer>
-  <div class="wrap">
-    بيانات وصور مودات جافا من <a href="https://modrinth.com" target="_blank" rel="noopener noreferrer">Modrinth</a>،
-    وإضافات بيدروك من <a href="https://www.curseforge.com/minecraft-bedrock" target="_blank" rel="noopener noreferrer">CurseForge</a>.
-    كل مود أو إضافة ملك صاحبه، والترخيص معروض في صفحة المصدر.
-    T FORGE كتالوج عربي بيعرض البيانات ويوصّل للتحميل من الصفحة الرسمية — مفيش أي ملفات مودات أو إضافات مستضافة هنا.
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="logo-sm"><span class="dot" aria-hidden="true"></span> T FORGE</div>
+      <p>كتالوج عربي لمودات ماين كرافت وإضافات بيدروك. بنعرض البيانات بس، وكل تحميل بيوصّل لصفحة المصدر الرسمية — مفيش أي ملفات مودات أو إضافات مستضافة هنا.</p>
+      <div class="ver-line">الإصدار <b>v2.0</b> · ديسمبر 2026</div>
+      <div class="sign" title="صاحب الموقع">
+        <span class="mark" aria-hidden="true">✦</span>
+        <span class="sig">Tanjiro Kamado</span>
+        <span class="mark" aria-hidden="true">✦</span>
+      </div>
+    </div>
+    <div class="fnav">
+      <h4>🧭 الأقسام</h4>
+      <ul>
+        <li><button type="button" data-go="bedrock:addons">📦 إضافات بيدروك</button></li>
+        <li><button type="button" data-go="bedrock:texture-packs">🎨 باكات ملمس</button></li>
+        <li><button type="button" data-go="bedrock:maps">🌍 عوالم وخرايط</button></li>
+        <li><button type="button" data-go="bedrock:skins">👕 سكنز</button></li>
+        <li><button type="button" data-go="java:mobs">🧟 كائنات (جافا)</button></li>
+        <li><button type="button" data-go="java:decoration">🧱 بلوكات وديكور</button></li>
+      </ul>
+    </div>
+    <div class="fnav">
+      <h4>🔗 المصادر</h4>
+      <ul>
+        <li><a href="https://modrinth.com" target="_blank" rel="noopener noreferrer">Modrinth — مودات جافا</a></li>
+        <li><a href="https://www.curseforge.com/minecraft-bedrock" target="_blank" rel="noopener noreferrer">CurseForge — إضافات بيدروك</a></li>
+        <li><a href="https://www.minecraft.net" target="_blank" rel="noopener noreferrer">Minecraft — اللعبة الرسمية</a></li>
+      </ul>
+    </div>
+    <div class="fnav">
+      <h4>📄 الموقع</h4>
+      <ul>
+        <li>الإصدار الحالي: v2.0</li>
+        <li>كل مود أو إضافة ملك صاحبه</li>
+        <li>الترخيص معروض في صفحة المصدر</li>
+        <li>كتالوج غير رسمي وغير تابع لـ Mojang</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 T FORGE · كتالوج عربي لمجتمع ماين كرافت ⛏️</span>
+    <span class="r">بيانات وصور من Modrinth و CurseForge · T FORGE بيعرض البيانات ويوصّل للتحميل الرسمي بس</span>
   </div>
 </footer>
 
 <script>
+
 'use strict';
 
 /* ------------------------------------------------------------------
@@ -904,6 +1088,7 @@ function clearFilters() {
   state.q = ''; state.cat = ''; state.ver = ''; state.sort = 'relevance';
   $('q').value = ''; $('cat').value = ''; $('ver').value = ''; $('sort').value = 'relevance';
   setLoader('');
+  renderJavaSecs();
   search(true);
 }
 
@@ -921,13 +1106,19 @@ function wireControls() {
     }
   });
   $('sort').addEventListener('change', (ev) => { state.sort = ev.target.value; search(true); });
-  $('cat').addEventListener('change', (ev) => { state.cat = ev.target.value; search(true); });
+  $('cat').addEventListener('change', (ev) => { state.cat = ev.target.value; renderJavaSecs(); search(true); });
   $('ver').addEventListener('change', (ev) => { state.ver = ev.target.value; search(true); });
   document.querySelectorAll('#filters .chip').forEach((btn) => {
     btn.addEventListener('click', () => { setLoader(btn.dataset.loader || ''); search(true); });
   });
   $('clear').addEventListener('click', clearFilters);
   $('more').addEventListener('click', () => search(false));
+  document.querySelectorAll('[data-go]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const parts = String(b.dataset.go || '').split(':');
+      goSection(parts[0] || 'bedrock', parts[1] || '');
+    });
+  });
   $('tab-java').addEventListener('click', () => setMode('java'));
   $('tab-bedrock').addEventListener('click', () => setMode('bedrock'));
   $('bq').addEventListener('input', (ev) => {
@@ -1174,6 +1365,103 @@ async function renderDetail(slug) {
   window.scrollTo(0, 0);
 }
 
+/* ---------------------------- الأقسام ---------------------------- */
+
+/* أقسام بيدروك مبنية على نوع المحتوى الحقيقي في كتالوج CurseForge
+   (addons / texture-packs / maps / skins / scripts) — مفيش تخمين. */
+const BEDROCK_SECS = [
+  { k: '',              ico: '🗂️', ar: 'كل الإضافات' },
+  { k: 'addons',        ico: '📦', ar: 'إضافات وأدونز' },
+  { k: 'texture-packs', ico: '🎨', ar: 'باكات ملمس' },
+  { k: 'maps',          ico: '🌍', ar: 'عوالم وخرايط' },
+  { k: 'skins',         ico: '👕', ar: 'سكنز' },
+  { k: 'scripts',       ico: '⚙️', ar: 'سكربتات' }
+];
+
+/* أقسام جافا هي تصنيفات Modrinth نفسها (categories) وبتتفلتر من الـ API. */
+const JAVA_SECS = [
+  { k: '',             ico: '🗂️', ar: 'كل المودات' },
+  { k: 'mobs',         ico: '🧟', ar: 'كائنات' },
+  { k: 'decoration',   ico: '🧱', ar: 'بلوكات وديكور' },
+  { k: 'worldgen',     ico: '🌍', ar: 'عوالم' },
+  { k: 'adventure',    ico: '🗺️', ar: 'مغامرات' },
+  { k: 'magic',        ico: '✨', ar: 'سحر' },
+  { k: 'equipment',    ico: '⚔️', ar: 'عتاد وأسلحة' },
+  { k: 'technology',   ico: '🔧', ar: 'تكنولوجيا' },
+  { k: 'optimization', ico: '⚡', ar: 'تحسين الأداء' },
+  { k: 'utility',      ico: '🧰', ar: 'أدوات' },
+  { k: 'storage',      ico: '📚', ar: 'تخزين' },
+  { k: 'food',         ico: '🍗', ar: 'أكل' }
+];
+
+function bedrockCat(it) {
+  const m = String((it && it.url) || '').match(/minecraft-bedrock\/([^/]+)\//);
+  return m ? m[1] : '';
+}
+
+function secTile(ico, name, count, on, pick) {
+  const b = el('button', 'sec' + (on ? ' on' : ''));
+  b.type = 'button';
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.appendChild(el('span', 'ico', ico));
+  b.appendChild(el('span', 'nm', name));
+  if (count != null) b.appendChild(el('span', 'n', String(count)));
+  b.addEventListener('click', pick);
+  return b;
+}
+
+function renderJavaSecs() {
+  const host = $('jsecs');
+  if (!host) return;
+  host.replaceChildren();
+  JAVA_SECS.forEach((s) => {
+    host.appendChild(secTile(s.ico, s.ar, null, state.cat === s.k, () => {
+      state.cat = s.k;
+      const sel = $('cat');
+      if (sel && Array.prototype.some.call(sel.options, (o) => o.value === s.k)) sel.value = s.k;
+      renderJavaSecs();
+      search(true);
+    }));
+  });
+}
+
+function renderBedrockSecs() {
+  const host = $('bsecs');
+  if (!host) return;
+  const counts = {};
+  bstate.items.forEach((it) => {
+    const c = bedrockCat(it);
+    counts[c] = (counts[c] || 0) + 1;
+  });
+  host.replaceChildren();
+  BEDROCK_SECS.forEach((s) => {
+    const n = s.k ? (counts[s.k] || 0) : bstate.items.length;
+    host.appendChild(secTile(s.ico, s.ar, n, bstate.sec === s.k, () => {
+      bstate.sec = s.k;
+      renderBedrockSecs();
+      renderBedrock();
+    }));
+  });
+}
+
+function goSection(tab, key) {
+  if (location.hash && location.hash !== '#/' && location.hash !== '') location.hash = '#/';
+  if (tab === 'java') {
+    state.cat = key;
+    setMode('java');
+    const sel = $('cat');
+    if (sel && Array.prototype.some.call(sel.options, (o) => o.value === key)) sel.value = key;
+    renderJavaSecs();
+    search(true);
+  } else {
+    bstate.sec = key;
+    setMode('bedrock');
+    renderBedrockSecs();
+    renderBedrock();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 /* ---------------------------- قسم بيدروك ---------------------------- */
 
 /* كتالوج بيدروك مخزّن في مستودع TForge_addon على GitHub. الملف بسيط
@@ -1181,7 +1469,7 @@ async function renderDetail(slug) {
    والبحث بيتم في المتصفح. كل تحميل بيروح لصفحة CurseForge الرسمية. */
 const BEDROCK_URL = 'https://raw.githubusercontent.com/mohamedtyt559-cmd/TForge_addon/main/bedrock.json';
 
-const bstate = { items: [], loaded: false, loading: false, error: null, q: '' };
+const bstate = { items: [], loaded: false, loading: false, error: null, q: '', sec: '' };
 
 function bedrockCard(it) {
   const c = el('div', 'card');
@@ -1220,9 +1508,11 @@ function bedrockCard(it) {
 }
 
 function bedrockMatches() {
+  let list = bstate.items;
+  if (bstate.sec) list = list.filter((it) => bedrockCat(it) === bstate.sec);
   const q = bstate.q.trim().toLowerCase();
-  if (!q) return bstate.items;
-  return bstate.items.filter((it) =>
+  if (!q) return list;
+  return list.filter((it) =>
     (String(it.title || '') + ' ' + String(it.desc || '')).toLowerCase().indexOf(q) >= 0
   );
 }
@@ -1230,6 +1520,7 @@ function bedrockMatches() {
 function renderBedrock() {
   const grid = $('bgrid');
   const list = bedrockMatches();
+  renderBedrockSecs();
   grid.replaceChildren();
 
   if (!list.length) {
@@ -1239,7 +1530,7 @@ function renderBedrock() {
     box.appendChild(document.createTextNode('جرّب كلمة تانية، أو امسح البحث وشوف كل الإضافات.'));
     const btn = el('button', 'retry', 'امسح البحث');
     btn.type = 'button';
-    btn.addEventListener('click', () => { $('bq').value = ''; bstate.q = ''; renderBedrock(); });
+    btn.addEventListener('click', () => { $('bq').value = ''; bstate.q = ''; bstate.sec = ''; renderBedrock(); });
     box.appendChild(document.createElement('br'));
     box.appendChild(btn);
     grid.appendChild(box);
@@ -1249,9 +1540,9 @@ function renderBedrock() {
     grid.appendChild(frag);
   }
 
-  $('bcount-label').textContent = bstate.q.trim()
-    ? list.length + ' نتيجة من ' + bstate.items.length + ' إضافة'
-    : bstate.items.length + ' إضافة بيدروك';
+  const secName = (BEDROCK_SECS.find((s) => s.k === bstate.sec) || {}).ar || '';
+  $('bcount-label').textContent =
+    (bstate.sec ? secName + ' · ' : '') + list.length + ' من ' + bstate.items.length + ' إضافة';
 }
 
 function bedrockErrorBox() {
@@ -1287,6 +1578,8 @@ async function loadBedrock(force) {
     if (!items.length) throw new Error('empty');
     bstate.items = items.filter((it) => it && it.title);
     bstate.loaded = true;
+    const hc = $('hero-count');
+    if (hc) hc.textContent = String(bstate.items.length);
     renderBedrock();
   } catch (e) {
     bstate.error = e;
@@ -1416,6 +1709,7 @@ function route() {
 /* ---------------------------- التشغيل ---------------------------- */
 
 wireControls();
+renderJavaSecs();
 loadTags();
 route();
 window.addEventListener('hashchange', route);
