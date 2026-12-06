@@ -284,6 +284,29 @@
   .card:hover .foot .chev, .card:focus-visible .foot .chev { color: var(--accent); transform: translateX(-3px); }
   .card:active { transform: translateY(0) scale(.995); }
 
+  /* ---------- سطر الحقوق: المؤلف + التصنيف + التحميلات ---------- */
+  .credit {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 0 0 12px; font-size: .79rem; color: var(--muted); line-height: 1.45;
+  }
+  .credit .av { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; background: #1e293b; flex-shrink: 0; border: 1px solid var(--border); }
+  .credit .who { font-weight: 600; color: #94a3b8; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .credit .who b { color: #e2e8f0; font-weight: 800; }
+  .credit .cfcat {
+    font-size: .71rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card-2); color: #cbd5e1; white-space: nowrap;
+  }
+  .foot .fleft { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+  .foot .dl { display: inline-flex; align-items: center; gap: 5px; color: #cbd5e1; font-weight: 700; white-space: nowrap; }
+  .foot .dl svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero .byline .av { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; vertical-align: -5px; margin-inline-end: 7px; border: 1px solid var(--border); background: #1e293b; }
+  .rights-row { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+  .rights-row .av { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); background: #1e293b; flex-shrink: 0; }
+  .rights-row .rt { font-size: .84rem; color: var(--muted); line-height: 1.6; }
+  .rights-row .rt b { color: #e2e8f0; font-weight: 800; }
+  .rights-row .rt a { color: var(--accent); text-decoration: none; }
+  .rights-row .rt a:hover { text-decoration: underline; }
+
   /* ---------- الحالات ---------- */
   .state-box {
     grid-column: 1 / -1;
@@ -1637,7 +1660,84 @@ function goSection(tab, key) {
    والبحث بيتم في المتصفح. كل تحميل بيروح لصفحة CurseForge الرسمية. */
 const BEDROCK_URL = 'https://raw.githubusercontent.com/mohamedtyt559-cmd/TForge_addon/main/bedrock.json';
 
-const bstate = { items: [], loaded: false, loading: false, error: null, q: '', sec: '' };
+const bstate = { items: [], loaded: false, loading: false, error: null, q: '', sec: '', cf: {}, cfLoaded: false };
+
+/* بيانات CurseForge (المؤلف + الأفاتار + التصنيف + التحميلات) بتتحمّل من ملف
+   ثابت جوه المستودع نفسه (cf-mods.json). الصفحة عمرها ما بتنادي الـ API،
+   والمفتاح مش موجود هنا ولا في أي ملف في المستودع. لو الملف ما وصلش،
+   الكروت بتفضل زي ما هي من غير بيانات إضافية. */
+const CF_URL = 'cf-mods.json';
+
+const CF_CAT_AR = {
+  'Survival': 'بقاء', 'Adventure': 'مغامرات', 'Minigame': 'ميني جيم', 'Parkour': 'باركور',
+  'Horror': 'رعب', 'Utility': 'أدوات', 'Miscellaneous': 'متنوع', 'Realistic': 'واقعي',
+  'Simplistic': 'بسيط', 'Themed': 'ثيمات', 'Vanilla+': 'فانيلا+', 'Fantasy': 'فانتازيا',
+  'Technology': 'تكنولوجيا', 'Mobs': 'كائنات', 'Food': 'أكل', 'Performance': 'أداء',
+  'PvP': 'PvP', 'Roleplay': 'رول بلاي', 'Data Packs': 'داتا باك', 'Shaders': 'شيدرز',
+  'Texture Packs': 'باكات ملمس', 'Skin Packs': 'سكنز', 'Scripts': 'سكربتات',
+  'Armor, Tools, and Weapons': 'عتاد وأسلحة', 'Worlds': 'عوالم'
+};
+
+function cfKey(it) {
+  const m = String((it && it.id) || '').match(/(\d+)\s*$/);
+  return m ? m[1] : '';
+}
+
+function cfOf(it) { return (it && it.cf) || null; }
+
+function cfAuthor(m) {
+  if (!m || !m.a) return '';
+  return m.ac > 1 ? (m.a + ' +' + (m.ac - 1)) : m.a;
+}
+
+function cfCat(m) {
+  if (!m || !m.c) return '';
+  return CF_CAT_AR[m.c] || m.c;
+}
+
+function authorInitials(name) {
+  const ch = String(name || '?').trim().charAt(0).toUpperCase() || '?';
+  return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%23202a3d'/><text x='50%25' y='57%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-size='26' font-family='sans-serif'>" + encodeURIComponent(ch) + "</text></svg>";
+}
+
+function cfAvatar(m, cls) {
+  const img = el('img', cls);
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.referrerPolicy = 'no-referrer';
+  const fb = authorInitials(m && m.a);
+  const url = safeUrl(m && m.av);
+  img.src = url || fb;
+  img.addEventListener('error', () => { if (img.src !== fb) img.src = fb; });
+  return img;
+}
+
+async function loadCf() {
+  if (bstate.cfLoaded) return;
+  try {
+    const res = await fetch(CF_URL, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('http ' + res.status);
+    const data = await res.json();
+    bstate.cf = (data && data.items) || {};
+    bstate.cfLoaded = true;
+  } catch (e) {
+    bstate.cf = {};
+  }
+  bstate.items.forEach((it) => { it.cf = bstate.cf[cfKey(it)] || null; });
+}
+
+function cfCredit(m) {
+  const row = el('div', 'credit');
+  row.appendChild(cfAvatar(m, 'av'));
+  const who = el('span', 'who');
+  who.appendChild(document.createTextNode('بواسطة '));
+  who.appendChild(el('b', null, cfAuthor(m)));
+  who.title = cfAuthor(m);
+  row.appendChild(who);
+  if (m.c) row.appendChild(el('span', 'cfcat', cfCat(m)));
+  return row;
+}
 
 function bedrockCard(it) {
   const c = el('div', 'card');
@@ -1657,13 +1757,24 @@ function bedrockCard(it) {
   const desc = el('p', 'desc', it.desc || '');
   desc.dir = 'auto';
   body.appendChild(desc);
+  const m = cfOf(it);
+  if (m && m.a) body.appendChild(cfCredit(m));
   c.appendChild(body);
 
   const foot = el('div', 'foot');
+  const fl = el('div', 'fleft');
   const src = el('span', 'src');
   src.appendChild(svgIcon('M4 7h16M4 12h16M4 17h10'));
   src.appendChild(document.createTextNode(it.source || 'CurseForge'));
-  foot.appendChild(src);
+  fl.appendChild(src);
+  if (m && m.d) {
+    const dl = el('span', 'dl');
+    dl.appendChild(svgIcon('M12 4v11m0 0l-4-4m4 4l4-4M5 20h14'));
+    dl.appendChild(document.createTextNode(fmt(m.d) + ' تحميل'));
+    dl.title = Number(m.d).toLocaleString('en-US') + ' تحميل على CurseForge';
+    fl.appendChild(dl);
+  }
+  foot.appendChild(fl);
   foot.appendChild(chevron());
   c.appendChild(foot);
 
@@ -1745,6 +1856,7 @@ async function loadBedrock(force) {
     const items = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
     if (!items.length) throw new Error('empty');
     bstate.items = items.filter((it) => it && it.title);
+    await loadCf();
     bstate.loaded = true;
     const hc = $('hero-count');
     if (hc) hc.textContent = String(bstate.items.length);
@@ -1768,14 +1880,29 @@ function bedrockDetailView(it) {
   const h1 = el('h1', null, it.title || '');
   h1.dir = 'auto';
   info.appendChild(h1);
+  const m = cfOf(it);
   const by = el('div', 'byline');
+  if (m && m.a) by.appendChild(cfAvatar(m, 'av'));
   by.appendChild(document.createTextNode('المصدر '));
   by.appendChild(el('b', null, it.source || 'CurseForge'));
+  if (m && m.a) {
+    by.appendChild(document.createTextNode(' · بواسطة '));
+    by.appendChild(el('b', null, cfAuthor(m)));
+  }
   info.appendChild(by);
   const badges = el('div', 'badges');
   if (it.tag) badges.appendChild(el('span', 'badge acc', it.tag));
   badges.appendChild(el('span', 'badge', 'بيدروك'));
+  if (m && m.c) badges.appendChild(el('span', 'badge', cfCat(m)));
   info.appendChild(badges);
+  if (m && m.d) {
+    const st = el('div', 'stats');
+    const s1 = el('div');
+    s1.appendChild(el('b', null, fmt(m.d)));
+    s1.appendChild(document.createTextNode('تحميل على CurseForge'));
+    st.appendChild(s1);
+    info.appendChild(st);
+  }
   hero.appendChild(info);
 
   const actions = el('div', 'actions');
@@ -1802,6 +1929,24 @@ function bedrockDetailView(it) {
 
   const cr = el('div', 'panel');
   cr.appendChild(el('h2', null, 'الحقوق'));
+  if (m && m.a) {
+    const rr = el('div', 'rights-row');
+    rr.appendChild(cfAvatar(m, 'av'));
+    const rt = el('div', 'rt');
+    rt.appendChild(document.createTextNode('بواسطة '));
+    rt.appendChild(el('b', null, cfAuthor(m)));
+    if (m.c) rt.appendChild(document.createTextNode(' · ' + cfCat(m)));
+    const prof = safeUrl(m.ap);
+    if (prof) {
+      const a = el('a', null, ' · صفحة المؤلف');
+      a.href = prof;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      rt.appendChild(a);
+    }
+    rr.appendChild(rt);
+    cr.appendChild(rr);
+  }
   const cp = el('p');
   cp.appendChild(document.createTextNode('الإضافة من تأليف صانعيها على '));
   cp.appendChild(el('b', null, it.source || 'CurseForge'));
