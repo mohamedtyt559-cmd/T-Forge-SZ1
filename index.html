@@ -455,6 +455,7 @@
   .rel-note .rn-list li::before { content: "\2022"; position: absolute; inset-inline-start: 2px; color: var(--accent); font-weight: 900; }
   .rel-note .rn-link { display: inline-block; margin-top: 10px; color: var(--accent); font-size: .78rem; text-decoration: none; direction: ltr; unicode-bidi: isolate; }
   .rel-note .rn-link:hover { text-decoration: underline; }
+  .rel-note .rn-copy { margin-top: 12px; display: inline-block; }
   .foot-bottom {
     border-top: 1px solid var(--border);
     padding-top: 16px; padding-bottom: 22px;
@@ -802,6 +803,7 @@
         <li>كل تحميل بيوصل للمصدر الرسمي، وحقوق كل صاحب مود محفوظة</li>
       </ul>
       <a class="rn-link" href="https://mohamedtyt559-cmd.github.io/T-Forge-SZ1/">mohamedtyt559-cmd.github.io/T-Forge-SZ1</a>
+      <button class="copy-btn rn-copy" type="button">📋 نسخ الإعلان</button>
     </div>
     <div class="fnav">
       <h4>🧭 الأقسام</h4>
@@ -1985,6 +1987,34 @@ function renderOwnDetail(slug) {
   document.title = o.ar + ' | T FORGE';
   window.scrollTo(0, 0);
 }
+
+/* نص الإعلان للنسخ */
+const ANNOUNCE = "رسميًا: النسخة الأولى المستقرة من T FORGE SZ1\n\nكتالوج عربي لمودات وإضافات ماين كرافت، بيدروك وجافا، في مكان واحد:\n- أكتر من ١٥٠ إضافة بيدروك جاهزة\n- مودات جافا مباشرة من Modrinth\n- أقسام واضحة: إضافات، باكات ملمس، عوالم، سكنز\n- إضافات أصلية من تصميم تنجرو، تنزيلها من الموقع على طول\n- كل تحميل بيوصل للمصدر الرسمي، وحقوق كل صاحب مود محفوظة\n\nhttps://mohamedtyt559-cmd.github.io/T-Forge-SZ1/\n\n#ماين_كرافت #Minecraft #Bedrock #مودات #T_FORGE";
+
+document.addEventListener('click', (ev) => {
+  const t = ev.target;
+  const b = t && t.closest ? t.closest('.rn-copy') : null;
+  if (!b) return;
+  const done = () => {
+    b.textContent = 'اتنسخ ✓';
+    setTimeout(() => { b.textContent = '📋 نسخ الإعلان'; }, 1800);
+  };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = ANNOUNCE;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    done();
+  };
+  try {
+    navigator.clipboard.writeText(ANNOUNCE).then(done).catch(fallback);
+  } catch (_) { fallback(); }
+});
 
 /* نسخ رقم الدعم */
 document.addEventListener('click', (ev) => {
