@@ -527,6 +527,40 @@
     .own-act { grid-column: 1 / -1; }
     .own-art { width: 52px; height: 52px; font-size: 1.5rem; }
   }
+  /* ===== T FORGE Originals — كروت صاحب الموقع، زر المتجر، الفوتر ===== */
+  .card.mine { border-color: rgba(56,189,248,.30); background: linear-gradient(180deg, rgba(56,189,248,.07), transparent 55%), var(--card); }
+  .card.mine:hover { border-color: var(--accent); }
+  .mine-badge {
+    display: inline-block; margin-top: 5px; font-size: .68rem; font-weight: 900;
+    padding: 2px 9px; border-radius: 999px; letter-spacing: .02em;
+    color: #04121c; background: linear-gradient(180deg, #7dd3fc, var(--accent));
+    box-shadow: 0 2px 8px var(--glow);
+  }
+  .hero h1 .en { display: block; font-size: .8rem; font-weight: 700; color: var(--dim); letter-spacing: .05em; margin-top: 5px; direction: ltr; }
+  .own-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .own-bullets li { color: var(--muted); font-size: .89rem; line-height: 1.7; padding-inline-start: 22px; position: relative; }
+  .own-bullets li::before { content: "\25B9"; position: absolute; inset-inline-start: 0; color: var(--accent); font-weight: 900; }
+  .panel.warn { border-color: rgba(251,191,36,.28); background: linear-gradient(180deg, rgba(251,191,36,.05), transparent 60%), var(--card); }
+  .panel.warn h2::before { background: #fbbf24; }
+  .hero-cta { display: flex; justify-content: center; margin-top: 14px; }
+  .btn-play { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: .9rem; color: #fff; background: linear-gradient(180deg, #1f2937, #111827); border: 1px solid var(--border-2); }
+  .btn-play:hover { border-color: var(--accent); color: #fff; }
+  .btn-play .play-ico { width: 0; height: 0; border-left: 10px solid var(--accent); border-top: 6px solid transparent; border-bottom: 6px solid transparent; display: inline-block; }
+  .foot-own { padding-top: 28px; padding-bottom: 4px; }
+  .foot-own h4 { font-size: .9rem; font-weight: 900; color: #e2e8f0; margin-bottom: 4px; }
+  .foot-own .fhint { color: var(--dim); font-size: .78rem; margin-bottom: 14px; }
+  .own-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .own-list li { font-size: .82rem; color: var(--dim); line-height: 1.65; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .own-list li b { color: #e2e8f0; font-weight: 700; white-space: nowrap; }
+  .support-card { margin-top: 18px; display: inline-flex; flex-direction: column; gap: 7px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.02); max-width: 330px; }
+  .support-card .sc-t { font-size: .82rem; font-weight: 900; color: #e2e8f0; }
+  .support-card .sc-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .support-card .sc-num { font-family: 'Orbitron', sans-serif; font-size: .95rem; color: var(--accent); direction: ltr; letter-spacing: .06em; user-select: all; }
+  .support-card .sc-tag { font-size: .72rem; font-weight: 800; color: #f59e0b; }
+  .copy-btn { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); font-size: .74rem; font-weight: 800; padding: 4px 10px; border-radius: 8px; cursor: pointer; font-family: inherit; }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 760px) { .own-list { grid-template-columns: 1fr; } .support-card { max-width: none; } }
+
 </style>
 </head>
 <body>
@@ -558,6 +592,11 @@
         <span class="pill">📦 <b id="hero-count">…</b> إضافة بيدروك</span>
         <span class="pill">⚡ مودات جافا من Modrinth</span>
         <span class="pill">🔗 التحميل من المصدر الرسمي</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank" rel="noopener noreferrer">
+          <span class="play-ico" aria-hidden="true"></span> حمّل ماين كرت
+        </a>
       </div>
     </div>
   </section>
@@ -702,6 +741,30 @@
 </div>
 
 <footer class="site-foot">
+  <div class="wrap foot-own">
+    <h4>✍️ إضافاتي على الموقع</h4>
+    <div class="fhint">كل دي من صنعي أنا — ملفات مستضافة على مستودعي، ومفيش حاجة منها منقولة من حد.</div>
+    <ul class="own-list">
+        <li><b>نصل الرماد · ASHEN BLADE</b> <span>عالم صيّادي شياطين كامل: سيف، ونَفَس، وشيطان، وسجل، وتدريب.</span></li>
+        <li><b>أسلحة تي فورج</b> <span>٤ سيوف أصلية بتأثيرات مختلفة.</span></li>
+        <li><b>عدسة الليل</b> <span>نايت فيجن ١٠ دقايق بضغطة واحدة.</span></li>
+        <li><b>تكسير العروق</b> <span>اكسر بلوك واحد يطلع العرق كله، والشجرة تقع.</span></li>
+        <li><b>معادن تنوّر</b> <span>الخام بيلمع في الضلمة من غير تورتش.</span></li>
+        <li><b>بطاقة بنك</b> <span>حوّل عملاتك لرصيد واسحب زمرد في أي وقت.</span></li>
+        <li><b>تغيير شكل البلوكات</b> <span>٦ بلوكات أساسية بملمس جديد هادي.</span></li>
+        <li><b>جراب الموارد</b> <span>خزّن الستاك اللي في إيدك جوه جراب.</span></li>
+        <li><b>إكس راي</b> <span>عيلة الحجر شفافة، والخام بيبان.</span></li>
+        <li><b>دليل الطريق</b> <span>إحداثياتك و٣ نقاط على الشاشة.</span></li>
+    </ul>
+    <div class="support-card">
+      <span class="sc-t">لمساعدة المطور في تطوير الموقع</span>
+      <div class="sc-row">
+        <span class="sc-num">01093468758</span>
+        <span class="sc-tag">فودافون كاش</span>
+        <button class="copy-btn" type="button" data-copy="01093468758">نسخ الرقم</button>
+      </div>
+    </div>
+  </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <div class="logo-sm"><span class="dot" aria-hidden="true"></span> T FORGE</div>
@@ -1738,6 +1801,187 @@ async function renderBedrockDetail(id) {
   window.scrollTo(0, 0);
 }
 
+/* ---------------------- إضافات صاحب الموقع (T FORGE Originals) ---------------------- */
+const OWN = [ { "slug": "weapons", "ar": "أسلحة تي فورج", "en": "Weapons Pack", "tag": "أسلحة", "cat": "addons", "line": "٤ سيوف أصلية، كل واحد بيسيب أثره على اللي بيضربه.", "what": "أربع سيوف بملمس مرسوم إيدًا بإيد. الضرر ٩ لكل واحد والمتانة ١٤٠٠، وكل سيف بيه تأثير مختلف بيشتغل أول ما الضربة تنزل: نصل الجمر بيولّع الهدف ٥ ثواني، وحافة الصقيع بتبطّئ حركته، وساطور العاصفة بيطيّره لورا، وناب السم بيسمّمه ٦ ثواني.", "bullets": [ "نصل الجمر — النار ٥ ثواني على الهدف", "حافة الصقيع — بطء مستوى ١ لمدة ٤ ثواني", "ساطور العاصفة — دفع لورا بقوة ١.٢", "ناب السم — سم ٦ ثواني", "الضرر ٩ والمتانة ١٤٠٠ لكل سيف، والملمس 16×16 مرسوم مخصوص" ], "look": "الملمسات 16×16 بألوان النار والصقيع والبرق والسم، وكل سيف فيه لمعة خفيفة عشان يبان إنه حاجة نادرة.", "how": "محتاج تفعّل الباكتين: السلوك والموارد. الحاجات بتلاقيها في تاب الإبداع (equipment).", "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v2.0.0/TFORGE_Weapons_Pack_v1.0.0.mcaddon", "kb": 10, "size": 10397, "icon": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEX+6cvLymuZiWKZRTiiPDWFNy9uMipmKSZWJiNVJiNUJiJTJSJSJSNSJSJEJyFXJCJPJCFOJCJOIyFNIyBNIR9MIyFLIiBKIiBLIR9JIiBIIR9HIR9FIB9EIB5CHx46IB1aGx8/Hh09HR08HR09GRg7HBw5HBw4Gxs2Gxs1GhszGRoxGRovGRowGBovGBkuGBkvFhgrGxotFxkrFxgqFhgpFhgoFRcmFRclFBckFBckFBYfFRYiExYhEBUWDxMQDRKcCbagAAAE1ElEQVR42rXXC3OiOhiA4UhIAlgZ3a56UEERBEGtaBXtcvv//2o/QFfxfuG8nakzJTwQaDItEnaJtbcS9w7KP+pVSugbEVqtH4GSSPi3I6K0ByXG86z6+VbV1JByEDzakYQ3kzo0EwGs8rQllFCL8tUUbBG+J4jve6LQ40kLwAbPamIp1RjfEFCd8XVRKiWxzrM6alHcEaulJHYwbaE2gFKtlCQA2ynYfRqURPHCOVI3BRWKe9VnwY5p/v44+2m1h6mCOgDW6k9GMKa/z86qAdhBXYrVp0GEEGdKZ6CKafcFsLEDPy6DPYq1+q8n+ux01AxstE6O1DVMezn4+K7S+E9AWRXYsbrFE3NQBbDRfLTGR5MdQPVX8SCAKtIo1j9bD9ZUTbOZgwhArXjip46p9hTYMDlUqaS3x6U3SHqtK2Cz/VDNDwD3d8czwrqt4vEM1CkeNpVHaptmdAQSANuFAc0hpnoKGu3OAzVNjsu8SiWb74ANukphRNt4BlQaR/MljAz6qnoyZAcyPFK69zM1rzhf4E6GKCPMdDR8COwplAqVwh1qZ4NScJiBnd6dupp4+HUmhPxWL43qZKDBsNW9ByrqCahdvKyFmYFGDNtd9Xaa6fUO6yMHLwzr2piNMrCn3Uo1hUq2PlC2PvjBYNC9OLCXgRbD45tgTzbpYb6wPjRdvzJyjJl1F1RNLyo+wM7VS+9BR70BpuujcrQ+BgNNv3ZtJwVthl2YxJU02SvsB4N+v399sIuZjcaM3ABHxsl+0NduXN0lbHwbHEr08+QOdf0O6DAy0YYXgxFc5SjsXRm4S5sQ5qTgTL943LCG3lOgPktBl5Ev3biULjf0E/DywH8nfBHmogkjc310nuEKx1hFUmVtZIxupc8Jm2Tg8IKnO0VQdW1rdLvhHlxeAB3PlwqgbBuje+AyBacAGtZJfZfCAsGYwDPk4E8tSLdH1p0MAKdozshqZBez+unr5ZIkAVaGD9/3bcu+12hF2Pwi6HlRCsZBAh80XizgFdr2g+BSOANdGf4d5Dgqwxfc4c9iYT8UgMIyBdfW+DgrnS9MdAF/cMhJvIbLjR/KWqfgSiC+7RzlOh5sWDQO+vAhx8GicPRWtk+E1TnY74/hVdBgIadv5CVwc3yKlzJBAN+5BeRMXOdhcJOCa4FsHfeQl0005iocFwTB4vjQvZwtEdbIT8HJofwO/4Hu5PFS0Ecbgfz8AxdBNll4cn1ZlqfQ5BnwhwibU3CxAzee502eLAe3AgndWd5ks1tt8G7d6XT2ZG5IhG0GTr6ypisZdoHdavt6vskpOIlovlXRyP2avwr+AXA2z5oewOn8hWYA/kGhSKLZMmu+lbgsIfpavtAsImKIQokE+9PnfpTlz1/xll8BkXJw/r0vn/r3a80zMKqSYLkqpWVAqtH/ANZIvFyX0jImtQgFAH6XA34DGGR3uPJLaZXdYQZuSikH4zqJ1+WA65jU4wz0t6Xk5yBMefNTShuYcowCgw/KAgPeCBCwdvCnlAIbJou2MSWJH5aQnxAab1EYBkRJNu97m0QhQQi7TRh/80oShO89vzBIFP47TsEojFeEOHHyVrFDyCoGDMF+GsbwHDF5KwzPD7wINgcojJLYairtl1OaVpxEYWplIJDhu1MOw1z6C7k5BtTPhrOTAAAAAElFTkSuQmCC" }, { "slug": "night-vision", "ar": "عدسة الليل", "en": "Night Vision", "tag": "أدوات", "cat": "addons", "line": "عدسة تفتح عينك في الضلمة ١٠ دقايق، وتقفلها بنفس الاستخدام.", "what": "عدسة بتستخدمها مرة فتشتغل نايت فيجن ١٠ دقايق، وتستخدمها تاني فتقفل. من غير جزيئات على الشاشة، وفيه صوت خفيف وشريط صغير بيقولك العدسة فتحت ولا قفلت.", "bullets": [ "تشغيل وإيقاف بضغطة واحدة على العدسة", "١٠ دقايق كاملة في المرة (١٢٠٠٠ تِك)", "من غير جزيئات على الشاشة", "شغالة في أي عالم، بتحتاج باكت السلوك مفعّل" ], "look": "عدسة صغيرة بإطار نحاسي وعدسة زرقا في النص.", "how": "محتاج تفعّل الباكتين. العدسة بتلاقيها في تاب الأدوات في الإبداع.", "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v2.0.0/TFORGE_Night_Vision_v1.0.0.mcaddon", "kb": 9, "size": 8754, "icon": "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" }, { "slug": "vein-miner", "ar": "تكسير العروق", "en": "Vein Miner", "tag": "أدوات", "cat": "addons", "line": "بتكسر بلوك واحد فيطلع العرق كله، وكمان الشجرة بتقع لوحدها.", "what": "لما تكسر أي خام، السكربت بيدور على البلوكات المتصلة من نفس النوع ويكسرها كلها ويسيب الدروب مكانها. ونفس الحكاية مع الجذوع: تكسر جذع فتقع الشجرة كلها. الحد الأقصى ٢٤ بلوك خام أو ٤٨ جذع في المرة، عشان العالم ما يعلّقش.", "bullets": [ "كل الخامات العادية والديب سليت وخامات النيذر", "الجذوع والـstem وجذور المانجروف", "الدروب بتطلع صح: حديد خام، نحاس خام، دهب خام، لابيس، ريدستون...", "حد أقصى ٢٤ خام أو ٤٨ جذع في المرة", "مفيش بلوكات ولا ملمسات جديدة — بيشتغل على الخامات الأصلية" ], "look": "مفيش أي شكل جديد في اللعبة. السكربت شغال في الخلفية على البلوكات الأصلية.", "how": "محتاج باكت السلوك بس، من غير باكت موارد.", "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v2.0.0/TFORGE_Vein_Miner_v1.0.0.mcaddon", "kb": 4, "size": 4337, "icon": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEXAwcmaoKtuj6lRhqtKeJpAaId6Wz14WjxDXG5IVVwxUWkwTmYvTGQuTGMuS2MuS2IuS2EwR1stSWAtRFgsSF4sR10sRlwrRlwqRVoqRFgpQ1gpQlcoQVUoQFQnP1MnPlImPlMnPVAlO04kO04mOUkjOUsiN0ghNkghNEYgM0MfMUIeMkMeLz8dLT0bLj4bLDsbKzkbKjgaKTgZKjoZKDYZJzUWKTsYJjMYJTIYJDIXJDEXIzAWIi4VIS0UHyoNExzqO44TAAAEc0lEQVR42rXYa3eiOhSA4UjClAKtHdHTWsWKyiXcS71NreH//6vZAbSnQ7BnHTPvh2qAPN1eV1eR3mT0r8o4Oai+Gd6rV3Y//BdomgQr+KoUTEyzAg1Dv9Mx1u4fR//870aP9xrGABkGMvS+rqiTO/3K7iaqAhSARh+rY6CvTR+ruA8T6k8E27p5PWjqNiZP8ByOsDYwpTTQ8MhAQ00ZmpIaKtoQwSOfmH0pmRN4Nf4KODUfpGROOThRsd0fSKlvY3XCwZkscMbBqYrng6GUBnOsTpGtYmcwktLAwaotH5ypeDF8lNJwgdUZegFw9CSlEYAvHFzKApccdAB8HEvpEUCHg64s0OXgAsCnZyk9AbiowYmUatBVsfc8/aZ51XdXPXtYdZGrfQ9aN3XWt6BWgf7Evtjc+lFnzS9eN/E56Gk4mM4uBeBpwvnFC6cB1rxvQJs/FPsM1svLoA+gPRf3MnN93qoBV9VqOXsRX24D6KNAw3TmiJv5pFdVez/qBfE7rp9RrAWXQauHqhqwXvSmL9+A4XwhbLZVGuILiJRoJrx+HnKQAugIzzu+1gz4dULUs1zhDgdAysG4A4yaAf8EkeaLwZiDEYCLpaBFZKAOEP30RVsWAEYo5KAraOFqnaDmCncAGKJQx8lSdDayUCeIbF+wZZlgPURxB+g752fwz1cZUtOFGIw5mLleKze6RRcm7Hlue5ObXQJTBbUm7H0eUtIuMNFxXn9iv+Z5P/nnzFmtVq5z+iy7sLD5YWvltbe4OdYTlHaBkcV3ejQIovOXQxBFdFH9nqgDTPmEhRe08xuQ3z+D6e1N6tSg397iFXzCDEDBSZhLMGHkONGqBkUzAJihXCfrgLYLYg4qfkTpJ0ijKKzBULAnWBM97wRpBfZWX0BYNGBMu8BCJxt4rlvRVAzGJ7C9JdgQveDgLgjb1aDCT51BCosGTGl7S7Dj4BpAKgSrN1wQ86Fa4EoEUgDXaKOTfRS3C7Pq/UHj7fYT3IZx2oBhe0u0J/oG7XTyLjgZxw24vbndnp/D2zROggrMRDO8E33HwYMQfOOgQre3q09wlcbZBfDAwb1OPuKkXQOGyXab0gaMt3HSgLlgT/xB9D36dRmMsyTJTiCF4w341gH+Qu8GOYrApDiDb+cJYZHTGhTNcCTGOzoAmGTtknX1csZ5lr3R+o8vALOsqMFCsCcB8MBBlgrALI8ty3IyAPOk+WzVCweOJ7lgR8o4+AFgkosqdlB9b1tX8MUrP1yINiQAfqCjSVj2Kqza/p8Pv75mjJjHGiyk9AnmcsC8AtkdgGspAXjHEOsTVmykVDDSB/BBJvgA4ICw9U5Ka0YGDbiX0t8Ch6TcvEtpU5IhgCNS7g5S2pVkxFA5kAkOSsRczA4fUjow7DIEPwMmB2QBzIYOpUrK/VFC+5Ko5QEdj4yMZYj7ckzYEb4cjmytPJfseN3DPbLyWVkDhhgXCQlZeVUsJIR7HOQ3GsHkqjDRKqgCobKk42v+ZTOmMGRVA7IrH/GJY+w3fjobVLvCNooAAAAASUVORK5CYII=" }, { "slug": "glowing-ores", "ar": "معادن تنوّر", "en": "Glowing Ores", "tag": "أدوات", "cat": "addons", "line": "الخامات حواليك بتلمع في الضلمة، من غير تورتش ولا شيدرز.", "what": "كل نص ثانية السكربت بيبص حوالين اللاعب في مدى ٧ بلوكات، وأول ما يلاقي خام بيطلّع فوقه وميض خفيف. يعني الكهف الضلمة تبان فيها العروق وانت ماشي، من غير ما تحط تورتش. مفيش RTX ولا شيدرز — بيشتغل على أي جهاز.", "bullets": [ "١٩ نوع خام: العادي والديب سليت وخامات النيذر و ancient debris", "مدى ٧ بلوكات حوالين اللاعب", "أقصى ٤٠ وميض في اللفة عشان الأداء يفضل ثابت", "مش محتاج شيدرز ولا RTX" ], "look": "وميض أبيض صغير فوق الخام. مش بلوك جديد ومش إضاءة حقيقية.", "how": "محتاج باكت السلوك بس.", "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v2.0.0/TFORGE_Glowing_Ores_v1.0.0.mcaddon", "kb": 5, "size": 4916, "icon": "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" }, { "slug": "bank-card", "ar": "بطاقة بنك", "en": "Bank Card", "tag": "اقتصاد", "cat": "addons", "line": "حوّل عملاتك لرصيد، واسحب زمرد في أي وقت — الرصيد بيتحفظ معاك.", "what": "بطاقة بتستخدمها فتسحب: كل ١٠ رصيد = زمردة. وتضغط sneak + استخدام فتودع كل العملات اللي في شنطتك. سعر الصرف: زمردة ١٠، دايموند ٢٥، سبيكة دهب ٥، سبيكة حديد ٢، شظية دهب ١. الرصيد بيتحفظ في سكوربورد العالم ومعاه نسخة على اللاعب، فمش بيضيع.", "bullets": [ "سحب: ١٠ رصيد = زمردة واحدة", "إيداع: sneak + استخدام يودّع كل العملات اللي معاك", "الأسعار: زمردة ١٠ · دايموند ٢٥ · دهب ٥ · حديد ٢ · شظية ١", "الرصيد في سكوربورد tforge_bank ونسخة على اللاعب كاحتياطي", "شريط وشات بيوريك رصيدك بعد كل عملية" ], "look": "بطاقة سودة بخطوط دهبي، بنفس ستايل بطاقات البنك الحقيقية.", "how": "محتاج تفعيل الباكتين.", "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v2.0.0/TFORGE_Bank_Card_v1.0.0.mcaddon", "kb": 8, "size": 8328, "icon": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEXc1rKNnKU1Y7sxXrQvXLMuXbYuXLUuXLQuXLMuW7ItW7QwV6MiVLYrTZEpRoAnQXgiOGYfM1weMVkeMFgdMFcdMFYdL1YdL1UcL1QcLlMcLVIbLVEcLE0aK04aKkwZKEkYJkUZJT8WJEEdIzEcIjAWIz4aIjQVIToUHzgbHykYIDITHjYSHTMSHDISHDESGzERGzASGi4RGi8RGi4QGi4QGSwQGCsQGCoQFyoPGCoPFykPFygPFycOFCMLDxkKDRaYREOhAAADuklEQVR42r3YbXOqOBiAYVZ091j6QAJai5UXqQgtaD0qdhWi//9fbQA9BtCiQ9z7S2dSnmugFcIo4GPq4KVBA/XkCPkPvY+URqG+zoCaBpIoNUqUQNNOYA9JEuq9NSo3UlDFfdRSzB5uWM9UWqiPVUFVXyTFwGrjsKFILyoFDZAsDh4VLQkMCr5J6FVVe41T1VckvamCjkSdA5eRuoh0YaRIptrnkmpKykigf0pTe+GSRkEjO0NtwCUtO0NTkaz+K5f6lqSYFARroHNpYMEjQIuC+pBLOgWth4C2/sYl3T6Bw8K6cU/s4DAHEQWvHVIfO0lBZAk2BQvL4+n4jkz2VChop6BTAKeTeyqAzgk0SuDHjVHQYkfPoMk0nXwg+ZaNTkYf7xOLmbwOQqvTqq3TgqvgqAx2ujfUKYOjDHQQuKZ1Lj/D7j+1dbMztJlZ0wXkPB60pu8p2BZrah9B6xJoVcD2c23tCmhloIvAq4LPf9X2XAU9QG4O2udOoFDTH5AZvQjad4J2GfQug626K27l4LgEehloV8Cb/yksaJ9Avwre/LEpgP4RDGzn3BG89YM9ZmbtIAX9EugcwXZNJ9Apgv418Km2n0CnCop1Ty8xB112NAMDBGEVvPlzWABDQEEOukz3gufJ/xV8qr9TnnLQLYMhhrlbAdtPtXdKvgV47OgccHgFZO6U03+V7bxJVcEZhqXrMRXvlF8dUOS07t/MXSLTtXwbZSfdJeBZHdhtoe8wDOdet/PrDNq/6drsk270VXCOYfUzGNKL8ewCaPjpFXplcAV4LiwwrH8G53TRdwqgGWSHlsE14EUKRp7PdAH0y6AV0BEvfa1iJ70oBZcYNgXwswwu6K+DEhhmR5bBDeClsKoFf9PFwL0CBiVwJawxbL2AiR42tv7sjnQXzN4Dp4X98vwOyU56W8BrIcKw80vgpPQSOCktfUwugv4OcCREKsQFkB71XiifvLBUAWNQL4Cfd1UFNyokfsglPwF1I2wpGPABAwpuhViTSTDjUkBkLeYPJhQM51wKKZgISV8mswWXZkTuPwAkA5l8Lbn0ReQBycEVlx4F6jJZRlxaEll/BDiUyWrDpRWRh9kZ7nmB++wMHYlE31yKiOQQYUPAJdsdh7bEBbIRoj2Cwzrm0PoAaB8JcUzA2EfNvWhvAInp0yYmX+LoQOLvfxv0HZPDSPwiMX04JDuyAPDIvlHEA1iQXUIfDoTEhCCQ5EZJgDKIpCBJyGHv3vedV/krMHd/oMwJpGTS9JKTJJf+A/6N+3LUukAaAAAAAElFTkSuQmCC" }, { "slug": "block-retexture", "ar": "تغيير شكل البلوكات", "en": "Block Retexture", "tag": "باكت ملمس", "cat": "texture-packs", "line": "٦ بلوكات أساسية بملمس جديد هادي، من غير ما تغيّر اللعبة.", "what": "باكت ملمس صغير بيغيّر شكل ٦ بلوكات بتشوفها كل دقيقة: حجر، كوبل، تراب، رمل، حصى، وبلانك البلوط. الستايل أنضف وأهدى من الأصلي، وبنفس مقاس 16×16 عشان يشتغل على أي جهاز.", "bullets": [ "حجر · كوبل · تراب · رمل · حصى · بلانك بلوط", "مقاس 16×16 زي الأصلي بالظبط", "ملفات صغيرة، مش بيثقل اللعبة", "بيدخل مع أي باكت تاني — التعارض في البلوكات دي بس" ], "look": "ألوان أهدى وتفاصيل أقل: الحجر فيه خطوط رمادية ناعمة، والرمل أنعم، والبلانك أوضح.", "how": "باكت موارد بس. لو عندك باكت ملمس تاني، حطّ الباكت ده فوقه في ترتيب العالم.", "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v2.0.0/TFORGE_Block_Retexture_v1.0.0.mcaddon", "kb": 5, "size": 5250, "icon": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEXNu5LEtIy8sYdjpXFhoG9goG5gnmxoi1dygHp5fo14foxffk+DdnJndFRYdktRa0WUaUeSaEZyYEFFXEA+UTc9Tjc6TjU6TTQ5TDQ5SzQ4SzMzSzY4SjM3STI5SDU2SDI3RzI1RjE3QzEzQzAxQy8xQS4vPy0tPCsrOSopOCkoNignNCcmMiYlMSUkLyQiLCIfKiEeKCAdJh8bJx4cJR4bJB4bIx4aIx0bIh0aIh0ZIh0ZIRwYIBwWHRoQFBYOEhSDIJ6KAAAD0UlEQVR42rXVaXOiShiGYRIn6cp0jc5MNyCOG7LvS1zGSOP//1fTaFK08FInHsj9JVVWnkuUspHoe+p81qO5+uFI1z8rjUx6RbTVOyjLMlVVjHqHVZVyjIN0ShEimt4rjSDEIQ4qskZHE2sq017JU2syopqsSIqioYlBld5RY4I0RZFkAyOLqv1BlVoIG/wjrxGZq4M0J2itSCuCVup0kNQVIiuJf3JT1QZJNfndqEBLnQ2San2A0/kgTS+gNUH2bDFIMxtNrK8B56tBml9BguzFepAWNiKWZBPkLG5/6Cvgn3UdNG52CwcRGwItIF03TKAO8OaNjCUBWpsqdMisDWG5hkGLvADJ9u+fQLLZAh2CXN2o023y8r2d7Pz++asVB8Wpi4jzOfClE7Qg0NOFr9noAgkI2sK90r0KdDloCLfTcEBw2QkKUw66LdDsAN0O0Ppy0CPIt+w6qwP0YNARtpaPiMdBHPQBxWmAe4PLNug3QNuV+4B+BYa2U2d7MOjDoCts7fBLwIDgSAQdGFwHMOiJ1xJhErRBHwQ3MLhpgyHBsTMM6MSYhFfQresCow5QnF7AqAG6wV2g3wAjGGwd2HeAMcGJ69W5oQyd2EZEAfAXB4VpgkncAvnrG6Od6zkboJvlO0ibYJAA+W70mrYLGiB9B/06LzChx6gT0R9Am9Crp1cwoTj1RDCmIyDz9YcERGJh66WYJlcwqPNjZfTc7OnZ4uDjQ6PHB5r49bQG/Sb41OjbBXxodwP6H2AmgkFyHyheS1aBKQeDsC5I/kCg3QGmwjbgYNoTlEEwD6K6sAM8dIBhPQ3yCsyGBbMK3IVxXZTC4FsXWE/DXQXmHIz+G3QKGMyEbcTBvAIPIhj3AA8VuKX4KHpxBoMMBl/F6RHTrbST8SkWjpW7QWF6wvJuePCg4EIEkxwEXRCU5FfxWgqsHHqCyzb4xsFEOIOT7V3gQdgmHHyTTipmnwC9z4AMqyepmI5vwHTfCT62xeXbDTieFm3w75/Rt9YT4Olyhc0HAL9CGEwzoTy2gdKduwSKc2GZXkCmNcAs/wuUZbsCSPQqUGMSm3EwF8ugOl7OxCEHZxycN8H/HQfnHFyMWbYdpIyNF18BrsZlvhukvByvOLjm4H6QOLi+3JRyexikbXm5KR5i++Mg7RnymHRgOGDHtwE6sgCzg7QvCT5vTwO0PWNS7qXixLDBxaJn3DMwOxUVmD2bZ3bq9/2d2Nl8zi5gJWIcsnOvWIhx5fHThrETYwSjca8QJheIVSAr2LkMdLNHelCeOfMBcrIoz2WPzmVRXKV/qsj2sQpAxhIAAAAASUVORK5CYII=" }, { "slug": "resource-pouch", "ar": "جراب الموارد", "en": "Resource Pouch", "tag": "أدوات", "cat": "addons", "line": "خزّن الستاك اللي في إيدك جوه جراب صغير، وطلّعه وقت ما تحتاجه.", "what": "جراب بتحمله في الشنطة: امسك أي ستاك، اضغط sneak + استخدام، فيتدفن جوه الجراب (٩ أنواع كحد أقصى). الاستخدام العادي بيطلّع آخر حاجة خزّنتها. الجراب ما بياكلش حاجة: لو الشنطة مليانة بيرجّع الستاك زي ما هو.", "bullets": [ "٩ أنواع في الجراب", "تخزين: sneak + استخدام على الستاك اللي في إيدك", "إخراج: استخدام عادي، بيطلّع آخر حاجة اتخزنت", "مش بيضيّع أي حاجة — لو مفيش مكان في الشنطة بيرجّعها", "شريط بيوريك إيه اللي جوه الجراب" ], "look": "جراب جلد بني بحبل، مرسوم 16×16.", "how": "محتاج تفعيل الباكتين.", "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v2.0.0/TFORGE_Resource_Pouch_v1.0.0.mcaddon", "kb": 8, "size": 8555, "icon": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEXEllCNZDqCXTWAVS91VTF9Ui58Ui54UjB7US5qTC1kRytkQSRYPydbPCJSOiRWOCFMOCRLNyRKNyRJNiNINiNHNSNHNCJGNCNFMyJEMyJDMiJCMiFCMSFBMSFAMSFCMCA/LyA+LyA9LiA7LR87Kx45LB84Kx43Kh41KR40Jx0zJx0xJhwvJRwuJBsrIhoqIRooIBknHxkmHhklHhklHRgkHRgjHRgjHBgiHBghGxcgGhceGRYdGRYbFxUSERIQDxLMxrMLAAAEwklEQVR42rXYa3eaShSA4Zlx0sYJpSAaLxUiUC5yES/xGMXR//+vulFjGUDJqpz3S1aQ/cigYdYKki+pXe2Buuqng84/+hprPxTT+hdQURRZVQl+OKKqMmAAyh0JY0kbDob/3GCoZUZHPoEdGTOjo8gPpXQMhuXOCdQwG2cX+2DymGEtA0cUm7L6OKjKJqYjAAdY6qqN1JXwQEF9CffVTiOpfSz10biNjaZAA7fHCG6loWqNBCAbI53hSafbSJ0JZjoyGDG1XiNpJmFGBlpNgVYGThixe/1G6tmETZCZgYM7iUP3zsxA8wS+3jttNM41unfm6wm0GHH6t58jfZPmn1HUvHeuQ5iFbAAHo1sNexZBGF3CiFi92ycPALRrwIk5JSgXmU6sX7WgO/xV3ShbL2W54HfS12+cPnQvoCfc99wnMLRgte3Qsi9ZYRvW3dFvne9loJOBelWGa4cAUvu6gKFNATQ816gcyEAHuYz4Y6OcbmqEEtqmkqVfj1kSbbcpIZqpV4yMfcJc5ErE1yelDN2W4UNgkWPlZyzPM+CqZVs3yjO6TyQXedWgaTkKxoh5hiU0sfoYYcWxzGrQy8CpYRazRtoINkbM3nqvYgN4HyzBy1ZpyJhmoC+RYCJeBby7+9J6/nan59aLC6soXH1AJL8StCZOPeiUp66gaYs5TiDVgVLgOIUx8wQGEvn7zb14Upt9f/p2t6fvrC0VRCskUlAFeu1W69N7LncRW622dwOMLCef7bHremGs1HXVzLOFQSvKwBBA8bjtX8Gn9ksp9vz0CfqFQQDDDIzF404OfPlZ6kcOFOfs+Aq6+QTwR7k8KAyewUgiM8fL5wb5K/xRuL48GLjCoDMjUlQPDnw4dMrz/EE9GAPo+vm8Ahh4fnAKXimAnjDoAhhnYFIAQwF8C3z3vGHZfvAmgGEBTDJwBqB43C+A01i+bHpLvwCKcx6Aswyce9N8flS4wli6gO8FMPKFQW/+Cfr3wdkXQf8TXFxu+qVpLILhFdwU7mE8FQb9RQYmchEMSqB8CwyKoJyguUyWQZgvmIlgvPgE00gEZ4XBJZHn9aD6NrmA9PebWg8u5NZ7EOULRTDr9Ff3+vOl8Lc8C4XB4L0lLwCka/F4mJTAGw+HpDC4pgAuZboJ43xR8tWnTRIJg+GGyku0ugdW7QDPf5/YFeAKrWW6FY/H89we+lTu7046F+eiLZXXdeDdrbkS3Ch0F8/Epr+/si//nhbG4h1VNuhDoWkRTJIPAO/Wkj6SpAimVPmoBGfxSiKtuxFpVZ46gVsA4ZLEZouxVNN4UZ4CcFsNJsnyv5qW5ZkzuFPofjYvl9RUMTLbU2WHUpXyqlf/oYRTNUVpB8BFIwHY+R/APYDzZSPNAdyjvQbgqpEA1PaIA7h4b6QFgBzxLoDrRgKwewZrv8Vfa3kGewBuGgnAHoB9elh9NNLqQPsADuhhvW2k9YEOTktuEMyW7GO+3TXSlmOfoy0nAW8G5AHh8Dw8MHrcpA20OVJ22KI05VRvQtwcdcpTeDikfIn1I08fW27Kjzpe8hQeDvsdX1Ia8eND8YjSJd/tM5CnnDOC6UNhwjhAAHJoz4+HsPqfN19sFB6OwEAnEMj94cH2+7P0B9lZ+cRTmoRbAAAAAElFTkSuQmCC", "limit": "بيدروك مفيهاش أزرار مخصصة، واليد التانية بتقبل أنواع قليلة من اللعبة بس، فمكانش ينفع نعمل جراب في اليد التانية بزرار خاص. عشان كده التحكم sneak + استخدام، ولازم تحط الجراب في اليد الأساسية وقت الاستخدام." }, { "slug": "xray", "ar": "إكس راي", "en": "X-Ray", "tag": "باكت ملمس", "cat": "texture-packs", "line": "عيلة الحجر بس هي اللي بتبقى شفافة، فتشوف الخام من غير لاج.", "what": "باكت ملمس صغير بيخلّي بلوكات عيلة الحجر شفافة، فتقدر تشوف الخام اللي وراها وانت واقف في المنجم. مفيش بلوكات جديدة ومفيش سكربتات — ملمسات بس، والملفات صغيرة جدًا عشان اللعبة ما تتقلش.", "bullets": [ "حجر · كوبل · ديب سليت · جرانيت · ديوريت · أنديزيت · تاف · تراب · نيذراك", "الشفافية لعيلة الحجر بس، والبلوكات التانية زي ما هي", "مفيش سكربت ومفيش بلوكات جديدة", "حجم صغير وأداء ثابت" ], "look": "الحجر بيبقى شبكة خفيفة، والخام بيبان واضح وراها.", "how": "باكت موارد بس، وحطّه فوق باكات الملمس التانية في ترتيب العالم.", "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v2.0.0/TFORGE_XRay_v1.0.0.mcaddon", "kb": 6, "size": 6627, "icon": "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" }, { "slug": "waypoints", "ar": "دليل الطريق", "en": "Pathfinder", "tag": "أدوات", "cat": "addons", "line": "إحداثياتك واتجاهك و٣ نقاط بتحفظها بنفسك، كلهم على الشاشة.", "what": "شريط صغير فوق الشاشة بيوريك إحداثياتك بالظبط، الاتجاه اللي بتبص له، العالم اللي انت فيه، ووقت اللعبة. ومعاه ٣ خانات لنقاط بتحفظها بنفسك: استخدام بيحفظ النقطة مكان ما انت واقف، وsneak + استخدام بيغيّر الخانة. وبيوريك المسافة والاتجاه للنقطة الحالية.", "bullets": [ "إحداثيات + اتجاه + العالم + الساعة على الشريط", "٣ خانات نقاط بتحفظها بنفسك", "استخدام = احفظ النقطة مكانك", "sneak + استخدام = غيّر الخانة", "مسافة واتجاه للنقطة الحالية، ولو في عالم تاني بيقولك" ], "look": "مؤشر صغير أزرق، مرسوم 16×16.", "how": "محتاج تفعيل الباكتين.", "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v2.0.0/TFORGE_Pathfinder_v1.0.0.mcaddon", "kb": 9, "size": 8769, "icon": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAwFBMVEX5/f/w9Prt9Pru8vjO0tmapbODkaB2gpBtd4NZY29PWGNMVWBLVF9LU15KUl1JUlxJUVxTT1pHT1pGTllFTVdFTFdETFZDSlVBSVM/R1E+RU89RE47Qkw6QUo5QEo5P0k4P0jaPEC+Oj89PEU2PEY1O0Q0OkMzOUIyOEExN0AwNj8vNT4vNDwtMzssMTorMDkqLzcoLTYpLDQjLTUmKzMlKjIkKTEjJy8iJi4gJS0gJCwfIyseIyoeIioaHiURFBoIP9YZAAAEM0lEQVR42rXWi3KiOgCA4bhKYgAvlVYuAtIuCoKKHu96CO//VpsA9kAXrBzoP6OOGfiGEI0CPk0YDmo0FO4OSF6kPu7WCvelDCiKkONgrej5ongH+5jjcP+1VonBQIF5XbXH16yndpkoAEEYcF2ZF2rHy11uIAiAlxGn8mJ9UORVDsl0yhKHh2IjDTEnCUCiz2KvkUR6bRKQu1AR+40kKrArM1BtClQZqFCwN2ykHgUVBmr9ZsC+xkC1CyfDUSMNJ7Cr/hAo5UsPkCqWgBqG+ij/RZdkJa7qBjHSIdbABENDessmaVwnblxy4ltJkgHxJAHH2SSzA1id1+KZjctKQB1D81XO9krBdrsNOmZx8lgu7tWEWGfg9C03/sbAVqvV7hTGDZQS8W2aglb+gHEKtkBhLV6hq1YEji0GmhRMVzVNtlKwXVSrrTq2qhQlU9BkoP0FtFOwuDbHcbxWCNoMtCioqNmUxyC7E9jIn3I/EWLrf4A0bKqPwNkXcPZ4ynSleaMQnDHQxnCuatnU+QOQLspI14pT5xDbYIaho06yqc7jVR4Z2qQw1YF4xkA3D2rOw8/hA9Bl4BzDhaZn01wGtludkv9Fql6StoB4DhwMvUlufLKIQdDxFkW5Rhk48SB2HoF68cx04yHoYujrRjbdS0HTqJbuQ+yCBYZLPbc96X4KWma19CXEiwScZjM+wWm1EtDDcGVY2YwVl4IVM1YQe8DHcG3mxs07aFcEzTXEPlhScGpnm67vYMWmFFwyMLCKwVlF0AoYuPoLtIIa4AqsMdxYs2z2HZzPqmVtIF4zcGvPs9mbFHTm1bK3DAx4CjrZZtsUdJ1qUZAPmgc3PNzP3Gyf4MKt1mwP+Q3YUnCe25/me+7R9lXenIJbBh4cL5tzB32vWs4hBY/ul3EO/Gr9Ap2VH/c06B4ZuOfR0fWzuQcu/n2KF8V1Fv6zuUfE7xl4WixzBR/vcR/x4yVYPtnixMADj85eMZj0snsW9M6IP4AjBf1Vrt1XcPVcPgWPDLz4689WwcdHznun7z/WT+VfGHji0XWZA9//6klweUX8CZx5dFsFaZvdblcE0uHg+1Y3xJ/BWfgP3C5fXl6KQDq83jwDCmdwEVC43iTtfr+XttxuvmsdIuECrs2CV3ATURhsk3a/P0q7H/OgIETijYHk8+BdedsnQMLAsIfIZp/2T3n779sQ1AtB2M+A9aJgPwG3zYDbGCQDCh4aiYIDAsgQkf2xkfYEDX8CHCFyODXSgaDRT4ASio7nRjpGSIrvYXS8NBIF2T20ITlfm/CuZwJtAuizQ66NRBx6beAcYTrnWwPRGePoDMIbQUp0uoU1u50iBZFbyMA9p0TkdqlxI6+XG4kUbh+DTETII1GtiIcQ8xhI/iUEQ4hqBSEmFKIgoYVhFLljpUZjN4ropdFiMCHrlXCE/AHRphMYJT5QwgAAAABJRU5ErkJggg==" } ];
+
+function ownVisible(o) {
+  if (bstate.sec && o.cat !== bstate.sec) return false;
+  const q = bstate.q.trim().toLowerCase();
+  if (!q) return true;
+  return (o.ar + ' ' + o.en + ' ' + o.tag + ' ' + o.line + ' ' + o.what).toLowerCase().indexOf(q) >= 0;
+}
+
+function ownCard(o) {
+  const c = el('div', 'card mine');
+  c.tabIndex = 0;
+  c.setAttribute('role', 'link');
+  c.setAttribute('aria-label', 'تفاصيل إضافة صاحب الموقع: ' + o.ar);
+  const body = el('div');
+  const top = el('div', 'top');
+  top.appendChild(modIcon(o.icon, 'icon'));
+  const head = el('div');
+  head.appendChild(el('div', 'title', o.ar));
+  head.appendChild(el('span', 'mine-badge', 'مودي'));
+  head.appendChild(el('span', 'tag', o.tag));
+  top.appendChild(head);
+  body.appendChild(top);
+  const desc = el('p', 'desc', o.line);
+  desc.dir = 'auto';
+  body.appendChild(desc);
+  c.appendChild(body);
+  const foot = el('div', 'foot');
+  const src = el('span', 'src');
+  src.appendChild(svgIcon('M4 7h16M4 12h16M4 17h10'));
+  src.appendChild(document.createTextNode('من صنع صاحب الموقع'));
+  foot.appendChild(src);
+  foot.appendChild(chevron());
+  c.appendChild(foot);
+  const open = () => { location.hash = '#/own/' + encodeURIComponent(o.slug); };
+  c.addEventListener('click', open);
+  c.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
+  });
+  return c;
+}
+
+/* كروت إضافاتي بتتحقن في نفس جريد بيدروك، فوق كروت الكتالوج. */
+const __renderBedrockBase = renderBedrock;
+renderBedrock = function () {
+  __renderBedrockBase();
+  const grid = $('bgrid');
+  if (!grid) return;
+  const list = OWN.filter(ownVisible);
+  if (!list.length) return;
+  const stateBox = grid.querySelector('.state-box');
+  if (stateBox) stateBox.remove();
+  const frag = document.createDocumentFragment();
+  list.forEach((o) => frag.appendChild(ownCard(o)));
+  grid.insertBefore(frag, grid.firstChild);
+  const lab = $('bcount-label');
+  const m = lab ? /(\d+)\s+من\s+(\d+)/.exec(lab.textContent) : null;
+  if (m) {
+    lab.textContent = lab.textContent.replace(/(\d+)\s+من\s+(\d+)/,
+      (Number(m[1]) + list.length) + ' من ' + (Number(m[2]) + OWN.length));
+  }
+};
+
+function renderOwnDetail(slug) {
+  const body = $('bdetail-body');
+  const o = OWN.find((x) => x.slug === slug);
+  if (!o) {
+    const nf = el('div', 'state-box');
+    nf.appendChild(el('b', null, 'الإضافة دي مش موجودة'));
+    nf.appendChild(document.createTextNode('ارجع للكتالوج واختار إضافة تانية.'));
+    body.replaceChildren(nf);
+    $('bcrumb-name').textContent = '...';
+    return;
+  }
+  const frag = document.createDocumentFragment();
+
+  const hero = el('div', 'hero');
+  hero.appendChild(modIcon(o.icon, 'big-icon'));
+  const info = el('div', 'info');
+  const h1 = el('h1', null, o.ar);
+  h1.appendChild(el('span', 'en', o.en));
+  info.appendChild(h1);
+  const by = el('div', 'byline');
+  by.appendChild(document.createTextNode('تصميم '));
+  by.appendChild(el('b', null, 'تنجرو، صاحب الموقع'));
+  info.appendChild(by);
+  const badges = el('div', 'badges');
+  badges.appendChild(el('span', 'badge acc', 'مودي'));
+  badges.appendChild(el('span', 'badge', 'بيدروك'));
+  badges.appendChild(el('span', 'badge', o.tag));
+  badges.appendChild(el('span', 'badge', 'v1.0.0'));
+  badges.appendChild(el('span', 'badge', o.kb + ' كيلوبايت'));
+  info.appendChild(badges);
+  hero.appendChild(info);
+
+  const actions = el('div', 'actions');
+  const dl = el('a', 'btn-primary', '⬇️ حمّل الإضافة .mcaddon');
+  dl.href = o.url;
+  dl.rel = 'noopener';
+  actions.appendChild(dl);
+  const back = el('a', 'btn-ghost', 'شوف باقي إضافاتي');
+  back.href = '#/';
+  actions.appendChild(back);
+  actions.appendChild(el('div', 'note', 'الملف مستضاف على مستودع صاحب الموقع، والتحميل مباشر من غير صفحات وسيطة.'));
+  hero.appendChild(actions);
+  frag.appendChild(hero);
+
+  const p1 = el('div', 'panel');
+  p1.appendChild(el('h2', null, 'الوصف'));
+  const d = el('p', null, o.what);
+  d.dir = 'auto';
+  p1.appendChild(d);
+  frag.appendChild(p1);
+
+  const p2 = el('div', 'panel');
+  p2.appendChild(el('h2', null, 'إيه اللي جوه'));
+  const ul = el('ul', 'own-bullets');
+  o.bullets.forEach((b) => ul.appendChild(el('li', null, b)));
+  p2.appendChild(ul);
+  frag.appendChild(p2);
+
+  if (o.limit) {
+    const pw = el('div', 'panel warn');
+    pw.appendChild(el('h2', null, 'حاجة لازم تعرفها'));
+    const lp = el('p', null, o.limit);
+    lp.dir = 'auto';
+    pw.appendChild(lp);
+    frag.appendChild(pw);
+  }
+
+  const p3 = el('div', 'panel');
+  p3.appendChild(el('h2', null, 'شكله إيه'));
+  const lp3 = el('p', null, o.look);
+  lp3.dir = 'auto';
+  p3.appendChild(lp3);
+  frag.appendChild(p3);
+
+  const p4 = el('div', 'panel');
+  p4.appendChild(el('h2', null, 'إزاي تركّبه'));
+  const how = el('p', null, 'نزّل ملف الـ.mcaddon وافتحه بماين كرافت (ويندوز / أندرويد / iOS)، وبعدها فعّله على العالم من قايمة الباكات. ' + o.how + ' الملف حجمه ' + o.kb + ' كيلوبايت تقريبًا.');
+  how.dir = 'auto';
+  p4.appendChild(how);
+  frag.appendChild(p4);
+
+  const p5 = el('div', 'panel');
+  p5.appendChild(el('h2', null, 'الحقوق'));
+  const cp = el('p', null, 'الإضافة دي من تصميم تنجرو، صاحب الموقع. الملف مستضاف على مستودعه هو، ومفيش أي حاجة فيه منقولة من إضافة حد تاني.');
+  cp.dir = 'auto';
+  p5.appendChild(cp);
+  frag.appendChild(p5);
+
+  body.replaceChildren(frag);
+  $('bcrumb-name').textContent = o.ar;
+  document.title = o.ar + ' | T FORGE';
+  window.scrollTo(0, 0);
+}
+
+/* نسخ رقم الدعم */
+document.addEventListener('click', (ev) => {
+  const t = ev.target;
+  const b = t && t.closest ? t.closest('.copy-btn') : null;
+  if (!b) return;
+  const v = b.getAttribute('data-copy') || '';
+  const done = () => {
+    b.textContent = 'اتنسخ ✓';
+    setTimeout(() => { b.textContent = 'نسخ الرقم'; }, 1800);
+  };
+  try {
+    navigator.clipboard.writeText(v).then(done).catch(() => {
+      const i = document.createElement('input');
+      i.value = v;
+      document.body.appendChild(i);
+      i.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      i.remove();
+      done();
+    });
+  } catch (_) {}
+});
+
 /* ---------------------------- التنقل ---------------------------- */
 
 function showHome() {
@@ -1761,6 +2005,15 @@ function route() {
     $('view-detail').classList.add('hide');
     $('view-bdetail').classList.remove('hide');
     renderBedrockDetail(decodeURIComponent(bm[1]));
+    return;
+  }
+  const om = hash.match(/^\/own\/(.+)$/);
+  if (om) {
+    if (state.mode !== 'bedrock') setMode('bedrock');
+    $('view-home').classList.add('hide');
+    $('view-detail').classList.add('hide');
+    $('view-bdetail').classList.remove('hide');
+    renderOwnDetail(decodeURIComponent(om[1]));
     return;
   }
   const m = hash.match(/^\/mod\/(.+)$/);
