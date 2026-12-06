@@ -488,6 +488,45 @@
     .foot-bottom { flex-direction: column; }
     .foot-bottom .r { text-align: start; }
   }
+
+  /* ---------- إضافة صاحب الموقع ---------- */
+  .own {
+    border: 1px solid var(--glow);
+    background: linear-gradient(180deg, var(--wash), transparent 72%), var(--card);
+    border-radius: var(--radius);
+    padding: 16px 18px 14px;
+    margin: 4px 0 22px;
+    box-shadow: var(--shadow);
+  }
+  .own-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .72rem; font-weight: 800; color: var(--accent);
+    border: 1px solid var(--glow); background: var(--wash);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .own-in { display: grid; grid-template-columns: auto 1fr 260px; gap: 16px; align-items: center; }
+  .own-art {
+    width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center;
+    font-size: 1.9rem; background: var(--card-2); border: 1px solid var(--border-2);
+    box-shadow: inset 0 0 22px var(--wash);
+  }
+  .own-txt h2 { font-size: 1.16rem; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .own-en { font-family: 'Orbitron', sans-serif; font-size: .7rem; letter-spacing: .08em; color: var(--dim); }
+  .own-txt p { color: var(--muted); font-size: .88rem; line-height: 1.85; margin-top: 6px; max-width: 62ch; }
+  .own-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .own-act { display: flex; flex-direction: column; gap: 8px; }
+  .own-act .own-note { font-size: .72rem; color: var(--dim); line-height: 1.65; text-align: center; }
+  .own-more { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .own-more summary { cursor: pointer; font-size: .82rem; font-weight: 800; color: var(--muted); list-style-position: inside; }
+  .own-more summary:hover { color: var(--accent); }
+  .own-more ul { margin: 10px 0 0; padding-inline-start: 18px; color: var(--muted); font-size: .83rem; line-height: 1.95; }
+  .own-more li b { color: var(--text); }
+  .own-more .how { margin-top: 8px; color: var(--dim); font-size: .8rem; line-height: 1.8; }
+  @media (max-width: 720px) {
+    .own-in { grid-template-columns: auto 1fr; }
+    .own-act { grid-column: 1 / -1; }
+    .own-art { width: 52px; height: 52px; font-size: 1.5rem; }
+  }
 </style>
 </head>
 <body>
@@ -578,6 +617,39 @@
   </div>
 
   <div class="wrap hide" id="bedrock-main">
+    <!-- ===== إضافة صاحب الموقع: من صنعه هو، والملف مستضاف على مستودعه ===== -->
+    <section class="own" id="own-mod" aria-labelledby="own-title">
+      <div class="own-tag">✍️ من صناعة صاحب الموقع · مش من الكتالوج</div>
+      <div class="own-in">
+        <div class="own-art" aria-hidden="true">⚔️</div>
+        <div class="own-txt">
+          <h2 id="own-title">نصل الرماد <span class="own-en">ASHEN BLADE</span></h2>
+          <p>عالم صيّادي شياطين أصلي بالكامل: سيف، ونَفَس، وشيطان، وسجل، وتدريب وترقّي. الفصل الأول «اختبار الجمر» بيتلعب من أوله لآخره.</p>
+          <div class="own-badges">
+            <span class="badge acc">بيدروك</span>
+            <span class="badge">v0.1.0</span>
+            <span class="badge">الفصل الأول</span>
+            <span class="badge">عربي + إنجليزي</span>
+          </div>
+        </div>
+        <div class="own-act">
+          <a class="btn-primary" href="https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/v0.1.0/TFORGE_Ashen_Blade_v0.1.0.mcaddon" rel="noopener">⬇️ حمّل الإضافة · 14 KB</a>
+          <div class="own-note">ملف من صنع صاحب الموقع، مستضاف على مستودعه هو. باقي الكتالوج بيوصّل لصفحة المصدر الرسمية بس.</div>
+        </div>
+      </div>
+      <details class="own-more">
+        <summary>إيه اللي جوه، وإزاي تركّبها؟</summary>
+        <ul>
+          <li><b>كاتانا ناب الجمر</b> — سيف بملمس مرسوم 16×16، ضرر 9، ومتانة 900.</li>
+          <li><b>تنفّس الجمر</b> — قدرة بكولداون ١٠ ثواني، بتشتغل باستخدام السيف (كليك يمين أو وقت الضرب)، وبتديك سرعة وقوة ومقاومة نار.</li>
+          <li><b>شيطان الرماد</b> — موب معادي بـ٤٠ صحة ولوت خاص بيه.</li>
+          <li><b>سجل الصيّاد</b> — بتفتحه في أي وقت تشوف رتبتك ونقطك والتدريب والفصل.</li>
+          <li><b>إطار داتا</b> — السيوف والأنفاس والشياطين والرتب والتدريب والفصول كلها داتا، فالفصول الجاية تتنزّل من غير ما نلمس الكود.</li>
+        </ul>
+        <div class="how">التركيب: نزّل ملف الـ .mcaddon وافتحه بماين كرافت (ويندوز / أندرويد / iOS)، وبعدها فعّل الباكتين على العالم.</div>
+      </details>
+    </section>
+
     <div class="sec-head">
       <h2>🧭 الأقسام</h2>
       <span>إضافات، باكات ملمس، عوالم، سكنز</span>
