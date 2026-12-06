@@ -527,7 +527,6 @@
     .own-act { grid-column: 1 / -1; }
     .own-art { width: 52px; height: 52px; font-size: 1.5rem; }
   }
-
 </style>
 </head>
 <body>
@@ -649,14 +648,6 @@
         </ul>
         <div class="how">التركيب: نزّل ملف الـ<span class="ltr">.mcaddon</span> وافتحه بماين كرافت (ويندوز / أندرويد / iOS)، وبعدها فعّل الباكتين على العالم.</div>
       </details>
-    </section>
-
-    <div class="sec-head">
-        <h2>🧰 إضافاتي — خمسة من دماغنا</h2>
-        <span>تصميم تنجرو، صاحب الموقع · ملكك انت</span>
-      </div>
-      <div class="ogrid" id="ogrid"></div>
-      <div class="ocredit">إضافات أصلية من صنع صاحب الموقع، مش من الكتالوج — كل واحدة ليها صفحة تفاصيل وملف تحميل من هنا.</div>
     </section>
 
     <div class="sec-head">
@@ -1747,7 +1738,6 @@ async function renderBedrockDetail(id) {
   window.scrollTo(0, 0);
 }
 
-
 /* ---------------------------- التنقل ---------------------------- */
 
 function showHome() {
@@ -1769,7 +1759,7 @@ function route() {
     if (state.mode !== 'bedrock') setMode('bedrock');
     $('view-home').classList.add('hide');
     $('view-detail').classList.add('hide');
-      $('view-bdetail').classList.remove('hide');
+    $('view-bdetail').classList.remove('hide');
     renderBedrockDetail(decodeURIComponent(bm[1]));
     return;
   }
