@@ -1911,7 +1911,7 @@ function originalCard(o) {
   box.appendChild(el('p', 'oline', o.line));
   const tags = el('div', 'otags');
   tags.appendChild(el('span', 'obadge', o.tag));
-  tags.appendChild(el('span', 'osize', o.size));
+  tags.appendChild(el('span', 'osize ltr', o.size));
   box.appendChild(tags);
   c.appendChild(box);
   const open = () => { location.hash = '#/own/' + o.slug; };
@@ -1962,8 +1962,9 @@ function renderOwnDetail(slug) {
   const badges = el('div', 'badges');
   badges.appendChild(el('span', 'badge acc', o.tag));
   badges.appendChild(el('span', 'badge', 'v1.0.0'));
-  badges.appendChild(el('span', 'badge', o.size));
-  badges.appendChild(el('span', 'badge', 'بيدروك 1.21+'));
+  badges.appendChild(el('span', 'badge ltr', o.size));
+  badges.appendChild(el('span', 'badge', 'بيدروك'));
+  badges.appendChild(el('span', 'badge ltr', '1.21+'));
   info.appendChild(badges);
   hero.appendChild(info);
 
@@ -1976,7 +1977,11 @@ function renderOwnDetail(slug) {
   const ext = el('span', 'ltr', '.mcaddon');
   dl.appendChild(ext);
   actions.appendChild(dl);
-  actions.appendChild(el('div', 'note', 'الحجم ' + o.size + ' · مستضاف على مستودع الموقع'));
+  const noteEl = el('div', 'note');
+  noteEl.appendChild(document.createTextNode('الحجم '));
+  noteEl.appendChild(el('span', 'ltr', o.size));
+  noteEl.appendChild(document.createTextNode(' · مستضاف على مستودع الموقع'));
+  actions.appendChild(noteEl);
   hero.appendChild(actions);
   frag.appendChild(hero);
 
