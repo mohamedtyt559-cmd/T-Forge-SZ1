@@ -98,6 +98,11 @@
     '.oc-strip-row{display:grid;grid-auto-flow:column;grid-auto-columns:172px;gap:10px;overflow-x:auto;',
     'padding-bottom:8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}',
     '.oc-strip-row .oc-card{scroll-snap-align:start}',
+    '.oc-strip-row::-webkit-scrollbar{height:6px}',
+    '.oc-strip-row::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:999px}',
+    '.oc-strip-row::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:999px}',
+    '.oc-shot.oc-iconart{background:radial-gradient(circle at 50% 45%, rgba(255,42,95,.16), rgba(0,0,0,0) 68%), var(--card-2)}',
+    '.oc-shot.oc-iconart img{object-fit:contain;padding:6%}',
     '@media (max-width:720px){',
     '.oc-navlink{padding:7px 10px;font-size:.76rem;gap:5px}',
     '.oc-head h1{font-size:1.35rem}',
@@ -129,6 +134,8 @@
 
     var shot = document.createElement('span');
     shot.className = 'oc-shot';
+    var iconOnly = !o.cover && !o.illus;
+    if (iconOnly) shot.className += ' oc-iconart';
     var first = o.cover || o.illus || o.icon;
     var second = (o.cover && o.illus) ? o.illus : (o.icon || '');
     if (first) {
