@@ -112,7 +112,10 @@
     '@media (max-width:600px){',
     '.oc-navlink .oc-navlink-t{display:none}',
     '.oc-navlink{padding:8px 9px}',
-    '}'
+    '}',
+    'body.java #hero-bedrock-pill{display:none}',
+    '.oc-mod-comments{margin-top:18px}',
+    '.oc-mod-comments h2{font-size:1.15rem;margin:0 0 10px}'
   ].join('');
 
   function injectCss() {
@@ -353,54 +356,63 @@
   }
 
   /* ------------------------------ التعليقات ------------------------------ */
-  function mountComments() {
-    var box = $('oc-comments');
-    if (!box || !COMMENTS.enabled || !COMMENTS.repoId) return;
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'oc-navlink oc-comments-btn';
-    btn.textContent = 'تعليقات';
-    btn.setAttribute('aria-expanded', 'false');
+  function giscusScript(term) {
+    var s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.setAttribute('data-repo', COMMENTS.repo);
+    s.setAttribute('data-repo-id', COMMENTS.repoId);
+    s.setAttribute('data-category', COMMENTS.category);
+    s.setAttribute('data-category-id', COMMENTS.categoryId);
+    s.setAttribute('data-mapping', 'specific');
+    s.setAttribute('data-term', term);
+    s.setAttribute('data-strict', '0');
+    s.setAttribute('data-reactions-enabled', '1');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', 'bottom');
+    s.setAttribute('data-theme', 'dark');
+    s.setAttribute('data-lang', 'ar');
+    s.crossOrigin = 'anonymous';
+    s.async = true;
+    return s;
+  }
 
-    var host = document.createElement('div');
-    host.id = 'oc-giscus';
-    host.style.display = 'none';
-    host.style.marginTop = '16px';
+  /* تعليق لكل مود على حدة: giscus بياخد term ثابت لكل مود (own/<slug>)
+     فكل إضافة ليها نقاشها الخاص، مش نقاش واحد للكتالوج كله. */
+  function mountModComments(slug, host) {
+    var prev = document.getElementById('oc-mod-comments');
+    if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
+    if (!COMMENTS.enabled || !COMMENTS.repoId || !host) return;
+    var box = document.createElement('div');
+    box.id = 'oc-mod-comments';
+    box.className = 'panel oc-mod-comments';
+    var h = document.createElement('h2');
+    h.textContent = 'تعليقات';
+    box.appendChild(h);
+    var inner = document.createElement('div');
+    inner.className = 'giscus';
+    inner.appendChild(giscusScript('own/' + slug));
+    box.appendChild(inner);
+    host.appendChild(box);
+  }
 
-    var loaded = false;
-    btn.addEventListener('click', function () {
-      var open = host.style.display !== 'none';
-      if (open) {
-        host.style.display = 'none';
-        btn.setAttribute('aria-expanded', 'false');
-        return;
+  /* لو المود ليه نسخة قديمة مسجّلة في own-extra.json بنحط لينك ليها تحت زرار التحميل */
+  function decorateDetail(slug) {
+    var body = $('bdetail-body');
+    if (!body) return;
+    var o = null;
+    for (var i = 0; i < list.length; i++) if (list[i].slug === slug) { o = list[i]; break; }
+    if (o && o.old) {
+      var acts = body.querySelector('.actions');
+      if (acts && !acts.querySelector('.oc-oldlink')) {
+        var a = document.createElement('a');
+        a.className = 'btn-ghost oc-oldlink';
+        a.href = o.old;
+        a.rel = 'noopener';
+        a.textContent = 'النسخة القديمة ' + (o.oldLabel || '');
+        acts.appendChild(a);
       }
-      if (!loaded) {
-        var s = document.createElement('script');
-        s.src = 'https://giscus.app/client.js';
-        s.setAttribute('data-repo', COMMENTS.repo);
-        s.setAttribute('data-repo-id', COMMENTS.repoId);
-        s.setAttribute('data-category', COMMENTS.category);
-        s.setAttribute('data-category-id', COMMENTS.categoryId);
-        s.setAttribute('data-mapping', 'pathname');
-        s.setAttribute('data-strict', '0');
-        s.setAttribute('data-reactions-enabled', '1');
-        s.setAttribute('data-emit-metadata', '0');
-        s.setAttribute('data-input-position', 'bottom');
-        s.setAttribute('data-theme', 'dark');
-        s.setAttribute('data-lang', 'ar');
-        s.crossOrigin = 'anonymous';
-        s.async = true;
-        host.appendChild(s);
-        loaded = true;
-      }
-      host.style.display = 'block';
-      btn.setAttribute('aria-expanded', 'true');
-      try { host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-    });
-
-    box.appendChild(btn);
-    box.appendChild(host);
+    }
+    mountModComments(slug, body);
   }
 
   /* ------------------------------- التنقل ------------------------------- */
@@ -458,7 +470,29 @@
   addNav();
   buildView();
   buildStrip();
-  mountComments();
+
+  /* بيل بيدروك في الهيرو بياخد id عشان يتخفي في قسم جافا بالـ CSS */
+  (function tagBedrockPill() {
+    var hc = $('hero-count');
+    var pill = hc ? hc.parentNode : null;
+    if (pill && pill.className && String(pill.className).indexOf('pill') > -1) pill.id = 'hero-bedrock-pill';
+  })();
+
+  /* نلفّ رسم صفحة المود عشان نضيف تعليقات المود ولينك النسخة القديمة بعد الرسم */
+  (function hookDetail() {
+    if (typeof renderOwnDetail !== 'function') return;
+    var base = renderOwnDetail;
+    renderOwnDetail = function (slug) {
+      var r = base(slug);
+      try { decorateDetail(slug); } catch (e) {}
+      return r;
+    };
+    var m = /^#\/own\/(.+)$/.exec(location.hash || '');
+    if (m) {
+      var slug = decodeURIComponent(m[1]);
+      setTimeout(function () { try { decorateDetail(slug); } catch (e) {} }, 80);
+    }
+  })();
 
   /* التابات فوق: لو إحنا في الكتالوج واللاعب داس بيدروك/جافا، نرجع للرئيسية */
   ['tab-bedrock', 'tab-java'].forEach(function (id) {
