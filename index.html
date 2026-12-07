@@ -2501,7 +2501,8 @@ function renderOwnDetail(slug) {
   badges.appendChild(el('span', 'badge acc', 'مودي'));
   badges.appendChild(el('span', 'badge', 'بيدروك'));
   badges.appendChild(el('span', 'badge', o.tag));
-  badges.appendChild(el('span', 'badge', 'v1.0.0'));
+  const vm = (o.url || '').match(/_v(\d+\.\d+\.\d+)\.mcaddon$/);
+  badges.appendChild(el('span', 'badge', vm ? 'v' + vm[1] : 'v1.0.0'));
   badges.appendChild(el('span', 'badge', o.kb + ' كيلوبايت'));
   info.appendChild(badges);
   hero.appendChild(info);
