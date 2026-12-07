@@ -401,16 +401,32 @@
     if (!body) return;
     var o = null;
     for (var i = 0; i < list.length; i++) if (list[i].slug === slug) { o = list[i]; break; }
-    if (o && o.old) {
-      var acts = body.querySelector('.actions');
-      if (acts && !acts.querySelector('.oc-oldlink')) {
-        var a = document.createElement('a');
-        a.className = 'btn-ghost oc-oldlink';
-        a.href = o.old;
-        a.rel = 'noopener';
-        a.textContent = 'النسخة القديمة ' + (o.oldLabel || '');
-        acts.appendChild(a);
+    var acts = body.querySelector('.actions');
+    if (o && o.altUrl && acts && !acts.querySelector('.oc-altlink')) {
+      /* النسخة التانية (المحتوى الكامل) — بنسمّيها بمحتواها مش برقم إصدارها */
+      var wrap = document.createElement('div');
+      wrap.className = 'oc-alt';
+      var a2 = document.createElement('a');
+      a2.className = 'btn-ghost oc-altlink';
+      a2.href = o.altUrl;
+      a2.rel = 'noopener';
+      a2.textContent = '⬇️ ' + (o.altLabel || 'النسخة الكاملة') + (o.altKb ? ' · ' + o.altKb + ' كيلوبايت' : '');
+      wrap.appendChild(a2);
+      if (o.altNote) {
+        var nn = document.createElement('div');
+        nn.className = 'note';
+        nn.textContent = o.altNote;
+        wrap.appendChild(nn);
       }
+      acts.appendChild(wrap);
+    }
+    if (o && o.old && acts && !acts.querySelector('.oc-oldlink')) {
+      var a = document.createElement('a');
+      a.className = 'btn-ghost oc-oldlink';
+      a.href = o.old;
+      a.rel = 'noopener';
+      a.textContent = 'النسخة القديمة ' + (o.oldLabel || '');
+      acts.appendChild(a);
     }
     mountModComments(slug, body);
   }
