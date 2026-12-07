@@ -114,6 +114,9 @@
     '.oc-navlink{padding:8px 9px}',
     '}',
     'body.java #hero-bedrock-pill{display:none}',
+    '.oc-alt{display:flex;flex-direction:column;gap:8px}',
+    '.oc-altsub{font-size:.85rem;color:var(--muted);font-weight:700;margin-top:2px}',
+    '.oc-alt-bullets li{font-size:.82rem;line-height:1.6}',
     '.oc-mod-comments{margin-top:18px}',
     '.oc-mod-comments h2{font-size:1.15rem;margin:0 0 10px}'
   ].join('');
@@ -417,6 +420,20 @@
         nn.className = 'note';
         nn.textContent = o.altNote;
         wrap.appendChild(nn);
+      }
+      if (o.altBullets && o.altBullets.length) {
+        var sub = document.createElement('div');
+        sub.className = 'oc-altsub';
+        sub.textContent = 'النسخة الكاملة فيها:';
+        wrap.appendChild(sub);
+        var aul = document.createElement('ul');
+        aul.className = 'own-bullets oc-alt-bullets';
+        o.altBullets.forEach(function (b) {
+          var li = document.createElement('li');
+          li.textContent = b;
+          aul.appendChild(li);
+        });
+        wrap.appendChild(aul);
       }
       acts.appendChild(wrap);
     }
