@@ -2562,7 +2562,7 @@ function renderOwnDetail(slug) {
   const bigArt = o.cover || o.illus;
   if (bigArt) {
     const art = el('div');
-    const artCss = 'width:100%;aspect-ratio:16/9;margin:14px auto 0;max-width:720px;border:1px solid var(--border);border-radius:14px;background-repeat:no-repeat;background-size:cover;';
+    const artCss = 'width:100%;aspect-ratio:1280/600;margin:14px auto 0;max-width:720px;border:1px solid var(--border);border-radius:14px;background-repeat:no-repeat;background-size:contain;background-position:center;';
     const paintArt = function (src) { art.style.cssText = artCss + 'background-image:url(' + JSON.stringify(src) + ')'; };
     paintArt(bigArt);
     art.setAttribute('role', 'img');
