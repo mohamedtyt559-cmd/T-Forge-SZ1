@@ -1693,8 +1693,10 @@
   "how": "نزّل الملف وافتحه بماين كرافت، وفعّل الباكين (Behavior + Resources) على العالم. للعدة: /function space/give_kit بيديك الصاروخ والمكوك والخريطة. ولو التنقل علّق: /function space/tp_ice و tp_ocean و tp_fire و tp_crystal و tp_station و tp_earth، ونفس الشكل لكل كوكب.",
   "limit": "لسه ماتجرّبش عندي في اللعبة نفسها. الملف ١.٣ ميجا وفيه سكربتات، فلازم تفعّل الباكين على العالم. الأبعاد الحقيقية محتاجة نسخة حديثة من بيدروك؛ على نسخة أقدم الكوكب بيتبني كجزيرة عايمة بعيدة في عالمك. الباك بيضيف أبعاد وبلوكات ووحوش، فالأحسن تحطه على عالم جديد.",
   "kb": 1313,
-  "size": 1344168,
+  "size": 1345240,
   "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v1/1-ashfall-galaxy-icon.png",
-  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/ashfall-v1.2.0/ASHFALL_GALAXY_v1.2.0.mcaddon"
+  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v1/2-af-illus.png",
+  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/ashfall-v1.2.1/ASHFALL_GALAXY_v1.2.1.mcaddon",
+  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v1/1-af-cover.png"
  }
 ]
