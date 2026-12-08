@@ -2311,6 +2311,26 @@ const OWN = [ {"slug":"radar","ar":"رادار","en":"T FORGE RADAR","tag":"أد
 
 /* إضافات الدفعات الجديدة: بياناتها في own-extra.json جوه المستودع نفسه.
    لو الملف ما وصلش، الصفحة بتفضل زي ما هي. */
+function ownExtraMerge(list) {
+  if (!Array.isArray(list) || !list.length) return 0;
+  let added = 0;
+  list.forEach(function (e) {
+    if (!e || !e.slug) return;
+    if (OWN.some(function (o) { return o.slug === e.slug; })) return;
+    OWN.push(e);
+    added++;
+  });
+  return added;
+}
+function ownExtraRefresh() {
+  if (window.__ownExtraRefreshing) return window.__ownExtraRefreshing;
+  window.__ownExtraRefreshing = fetch('own-extra.json?ts=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (list) { if (ownExtraMerge(list)) updateTotals(); })
+    .catch(function () {})
+    .then(function () { window.__ownExtraReady = true; window.__ownExtraRefreshing = null; });
+  return window.__ownExtraRefreshing;
+}
 window.__ownExtraReady = false;
 setTimeout(function () {
   if (window.__ownExtraReady) return;
@@ -2318,7 +2338,7 @@ setTimeout(function () {
   const om = (location.hash || '').match(/^#\/own\/(.+)$/);
   if (om) renderOwnDetail(decodeURIComponent(om[1]));
 }, 8000);
-fetch('own-extra.json', { cache: 'no-store' })
+fetch('own-extra.json?ts=' + Date.now(), { cache: 'no-store' })
   .then(function (r) { return r.ok ? r.json() : null; })
   .then(function (list) {
     if (!Array.isArray(list) || !list.length) return;
@@ -2524,6 +2544,16 @@ function renderOwnDetail(slug) {
     ld.appendChild(el('b', null, 'بيحمّل بيانات الإضافة...'));
     body.replaceChildren(ld);
     $('bcrumb-name').textContent = '...';
+    return;
+  }
+  if (!o && window.__ownExtraRefreshFor !== slug) {
+    window.__ownExtraRefreshFor = slug;
+    const rl = el('div', 'state-box');
+    rl.appendChild(el('div', 'spinner'));
+    rl.appendChild(el('b', null, 'بيحمّل بيانات الإضافة...'));
+    body.replaceChildren(rl);
+    $('bcrumb-name').textContent = '...';
+    ownExtraRefresh().then(function () { renderOwnDetail(slug); });
     return;
   }
   if (!o) {
