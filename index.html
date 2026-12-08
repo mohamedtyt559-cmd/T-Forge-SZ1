@@ -2311,6 +2311,13 @@ const OWN = [ {"slug":"radar","ar":"رادار","en":"T FORGE RADAR","tag":"أد
 
 /* إضافات الدفعات الجديدة: بياناتها في own-extra.json جوه المستودع نفسه.
    لو الملف ما وصلش، الصفحة بتفضل زي ما هي. */
+window.__ownExtraReady = false;
+setTimeout(function () {
+  if (window.__ownExtraReady) return;
+  window.__ownExtraReady = true;
+  const om = (location.hash || '').match(/^#\/own\/(.+)$/);
+  if (om) renderOwnDetail(decodeURIComponent(om[1]));
+}, 8000);
 fetch('own-extra.json', { cache: 'no-store' })
   .then(function (r) { return r.ok ? r.json() : null; })
   .then(function (list) {
@@ -2324,15 +2331,15 @@ fetch('own-extra.json', { cache: 'no-store' })
     });
     if (!added) return;
     updateTotals();
+  })
+  .catch(function () {})
+  .then(function () {
+    window.__ownExtraReady = true;
     const om = (location.hash || '').match(/^#\/own\/(.+)$/);
-    if (om) {
-      const slug = decodeURIComponent(om[1]);
-      if (OWN.some(function (o) { return o.slug === slug; })) { renderOwnDetail(slug); return; }
-    }
+    if (om) { renderOwnDetail(decodeURIComponent(om[1])); return; }
     const g = document.getElementById('bgrid');
     if (g && g.offsetParent !== null) renderBedrock();
-  })
-  .catch(function () {});
+  });
 
 
 function ownVisible(o) {
@@ -2511,6 +2518,14 @@ const ILLUS_AT = {"weapons":[0,0],"night-vision":[1,0],"vein-miner":[2,0],"glowi
 function renderOwnDetail(slug) {
   const body = $('bdetail-body');
   const o = OWN.find((x) => x.slug === slug);
+  if (!o && !window.__ownExtraReady) {
+    const ld = el('div', 'state-box');
+    ld.appendChild(el('div', 'spinner'));
+    ld.appendChild(el('b', null, 'بيحمّل بيانات الإضافة...'));
+    body.replaceChildren(ld);
+    $('bcrumb-name').textContent = '...';
+    return;
+  }
   if (!o) {
     const nf = el('div', 'state-box');
     nf.appendChild(el('b', null, 'الإضافة دي مش موجودة'));
