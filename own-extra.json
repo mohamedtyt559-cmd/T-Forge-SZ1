@@ -24,6 +24,33 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v28/cave-in-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v54.0.0/TFORGE_CaveIn_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v28/cave-in-cover.jpg"
+},
+{
+ "slug": "blueprint-table",
+ "ar": "مخطط البناء",
+ "en": "T FORGE BLUEPRINT TABLE",
+ "tag": "بناء",
+ "cat": "addons",
+ "line": "سجّل البناء مرة، وارفعه تاني في أي مكان من صندوق فيه بلوكات.",
+ "what": "استخدم لوح المخطط على ركن من البناء، وبعدين على الركن المقابل، فالمخطط بيتسجل (لحد ١٦×١٦×١٦ بلوك، و٢٠٤٨ بلوك للمخطط). بعد كده حط صندوق فيه البلوكات، قف في المكان اللي عايز تبني فيه، وبص على الصندوق واستخدم اللوح: بيقولك التكلفة الأول، كام بلوك جاهز وكام ناقص، ولو فيه ناقص مابيبدأش، ولو تمام بيبدأ يرفع البناء عند رجلك بلوكة بلوكة لحد ما يخلص. القاعدة: مطابقة بالظبط، نفس البلوك بالظبط، وده الافتراضي. لو عايز أقرب عيلة (خشب مكان خشب، صوف مكان صوف) ده إعداد منفصل بتفتحه بنفسك بالـ sneak، ومابيتفتحش لوحده.",
+ "bullets": [
+  "مخطط لحد ١٦×١٦×١٦",
+  "بيتبني من صندوق البلوكات",
+  "بيقولك الناقص قبل ما يبدأ",
+  "مطابقة بالظبط هي الافتراضي",
+  "أقرب عيلة إعداد منفصل",
+  "بلوكة بلوكة عند رجلك"
+ ],
+ "look": "لوح أزرق عليه شبكة مخططات.",
+ "how": "اصنعه من ٨ ورق و١ حبر. علّم ركنين على البناء، حط صندوق فيه البلوكات، قف مكان البناء وبص على الصندوق واستخدم اللوح.",
+ "limit": "الحد ١٦×١٦×١٦ بلوك و٢٠٤٨ بلوك للمخطط، وأي حاجة أكبر مابتتسجّلش. مطابقة البلوكات بالظبط هي الافتراضي؛ أقرب عيلة (خشب مكان خشب، صوف مكان صوف، زجاج مكان زجاج) إعداد منفصل بتفتحه انت ومابيتفتحش لوحده. البناء بيمشي ٣٢ بلوك كل نص ثانية، ولو الصندوق خلص بيوقف ويقولك الناقص، وبيكمل من الناقص لما تزوّده. المخططات ٣ بس، والبناء بيبدأ من عند رجلك فقف مكان صح.",
+ "kb": 53,
+ "size": 54640,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v29/blueprint-table-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v29/blueprint-table-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v55.0.0/TFORGE_BlueprintTable_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v29/blueprint-table-cover.jpg"
 }]
+
 
 
