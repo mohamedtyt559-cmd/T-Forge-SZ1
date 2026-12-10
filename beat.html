@@ -488,7 +488,7 @@ function draw(now){
   lineGrad.addColorStop(0.5,"rgba(255,255,255,0.9)");
   lineGrad.addColorStop(1,"rgba(255,77,157,0)");
   ctx.fillStyle = lineGrad;
-  ctx.fillRect(0,hy-1.5,W,3);
+  ctx.fillRect(0,hy-2,W,4);
   ctx.save();
   ctx.shadowColor = "rgba(180,107,255,0.9)";
   ctx.shadowBlur = 16 + S.pulse*22;
@@ -545,9 +545,18 @@ function draw(now){
    ========================================================= */
 function clockNow(){
   if(S.mode==="local"){
-    return S.audioEl ? S.audioEl.currentTime : 0;
+    // ساعة مستقلة عن عنصر الصوت: اللعبة بتمشي حتى لو المتصفح منع التشغيل التلقائي
+    return (nowMs() - S.localT0) / 1000;
   }
   return AC ? AC.currentTime : 0;
+}
+function nowMs(){
+  return (window.performance && performance.now) ? performance.now() : Date.now();
+}
+function tryPlayLocal(){
+  if(!S.audioEl) return;
+  var pr = S.audioEl.play();
+  if(pr && pr.catch) pr.catch(function(){ S.audioBlocked = true; });
 }
 
 function barPattern(bar){
@@ -737,11 +746,12 @@ function startGame(){
 
   if(S.mode==="local"){
     if(!S.audioEl){ return; }
-    // الأغنية نفسها هي الساعة: أول مربع يوصل بعد lead من بداية التشغيل
-    S.audioEl.currentTime = 0;
-    S.startTime = S.lead + 0.35;
-    var pr = S.audioEl.play();
-    if(pr && pr.catch) pr.catch(function(){});
+    // الأغنية بتشتغل من أولها، والمربعات بتبدأ مع أول ٤ ضربات
+    try{ S.audioEl.currentTime = 0; }catch(e){}
+    S.localT0 = nowMs();
+    S.startTime = 4*beat;
+    S.audioBlocked = false;
+    tryPlayLocal();
   } else {
     var now = AC.currentTime;
     S.startTime = now + 4*beat;           // عدّ تنازلي 4 ضربات
@@ -883,6 +893,7 @@ $("#quitBtn").addEventListener("click", function(){ quitToMenu(); });
 cv.addEventListener("pointerdown", function(e){
   if(S.state!=="play") return;
   e.preventDefault();
+  if(S.mode==="local" && S.audioEl && S.audioEl.paused && !S.audioBlocked){ tryPlayLocal(); }
   var r = cv.getBoundingClientRect();
   var x = e.clientX - r.left;
   var lane = clamp(Math.floor(x / (r.width/LANES)), 0, LANES-1);
