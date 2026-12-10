@@ -553,10 +553,17 @@ function clockNow(){
 function nowMs(){
   return (window.performance && performance.now) ? performance.now() : Date.now();
 }
+function showAudioHint(){
+  var h = $("#hint");
+  if(!h) return;
+  h.textContent = "مفيش صوت؟ دوس على الشاشة مرة كمان";
+  h.style.opacity = "1";
+  setTimeout(function(){ h.style.opacity = "0"; }, 4000);
+}
 function tryPlayLocal(){
   if(!S.audioEl) return;
   var pr = S.audioEl.play();
-  if(pr && pr.catch) pr.catch(function(){ S.audioBlocked = true; });
+  if(pr && pr.catch) pr.catch(function(){ S.audioBlocked = true; showAudioHint(); });
 }
 
 function barPattern(bar){
@@ -923,7 +930,11 @@ fileInput.addEventListener("change", function(){
   S.localUrl = URL.createObjectURL(f);
   if(!S.audioEl){
     S.audioEl = new Audio();
+    S.audioEl.id = "localAudio";
     S.audioEl.preload = "auto";
+    S.audioEl.setAttribute("playsinline","");
+    S.audioEl.style.display = "none";
+    document.body.appendChild(S.audioEl);
     S.audioEl.addEventListener("ended", function(){ if(S.state==="play") gameOver(); });
   }
   S.audioEl.src = S.localUrl;
