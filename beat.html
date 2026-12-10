@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#08080f">
+<meta name="description" content="لعبة إيقاع: دوس على المربعات النازلة في وقتها وخلي الموسيقى تكمل.">
+<title>لمس النغمة — لعبة إيقاع</title>
+<style>
+  :root{
+    --bg:#08080f; --bg2:#100e1c; --line:#241f3a;
+    --neon:#b46bff; --pink:#ff4d9d; --cyan:#3ee8ff; --gold:#ffcf5c; --green:#4dffb8;
+    --txt:#f3f0ff; --dim:#9b93bd;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--txt);
+    font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    overscroll-behavior:none}
+  body{overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #app{position:fixed;inset:0;overflow:hidden}
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .hidden{display:none !important}
+
+  /* ---------- menu ---------- */
+  #scrMenu{background:radial-gradient(120% 70% at 50% 0%,#1b1430 0%,#08080f 60%)}
+  .brand{text-align:center;margin:6px 0 2px}
+  .brand h1{font-size:30px;margin:0;letter-spacing:1px;
+    background:linear-gradient(90deg,var(--cyan),var(--neon),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+  .brand p{margin:6px 0 0;color:var(--dim);font-size:14px;line-height:1.5}
+  .sec-title{font-size:13px;color:var(--dim);margin:16px 4px 8px;font-weight:700}
+  .tracks{display:flex;flex-direction:column;gap:10px}
+  .track{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;
+    background:linear-gradient(180deg,#171327,#120f1f);border:1.5px solid #241f3a;cursor:pointer;
+    transition:transform .12s,border-color .15s,box-shadow .15s}
+  .track:active{transform:scale(.985)}
+  .track.on{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 8px 24px -12px var(--neon)}
+  .dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+  .tinfo{flex:1;min-width:0}
+  .tname{font-size:16px;font-weight:700}
+  .tmeta{font-size:12px;color:var(--dim);margin-top:2px}
+  .tbest{font-size:11px;color:var(--gold);margin-top:3px}
+  .bars{display:flex;align-items:flex-end;gap:2px;height:18px}
+  .bars i{display:block;width:3px;border-radius:2px;background:currentColor;opacity:.8}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:800;
+    font-family:inherit;color:#0b0713;background:linear-gradient(90deg,var(--cyan),var(--neon) 55%,var(--pink));
+    box-shadow:0 10px 26px -14px var(--neon);cursor:pointer}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;color:var(--txt);border:1.5px solid #2b2545;box-shadow:none;font-weight:700}
+  .btn.small{padding:12px;font-size:15px}
+  .own{margin-top:14px;padding:14px;border-radius:16px;background:#0f0d19;border:1.5px dashed #2a2442}
+  .own h3{margin:0 0 4px;font-size:14px}
+  .own p{margin:0 0 10px;font-size:12px;color:var(--dim);line-height:1.5}
+  .filelabel{display:block;text-align:center;padding:13px;border-radius:13px;background:#1a1530;border:1.5px solid #2f2850;font-weight:700;font-size:14px;cursor:pointer}
+  #fileInput{display:none}
+
+  .filelabel.big{padding:16px;font-size:16px;background:linear-gradient(90deg,rgba(62,232,255,.16),rgba(180,107,255,.16));border-color:#4a3a7a}
+  .fname{font-size:13px;color:var(--gold);margin:10px 0 0;text-align:center;word-break:break-all}
+  .tip{font-size:12px;color:var(--dim);line-height:1.6;margin:8px 0 10px}
+
+  .tempobox{margin-top:12px}
+  .row{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .row .btn{flex:1}
+  .stepper{display:flex;align-items:center;gap:6px;background:#151126;border:1.5px solid #2a2442;border-radius:13px;padding:4px}
+  .stepper button{width:40px;height:40px;border-radius:10px;border:0;background:#221b3a;color:#fff;font-size:20px;font-weight:800;font-family:inherit}
+  .stepper span{min-width:74px;text-align:center;font-weight:800;font-size:15px}
+  .foot{margin-top:auto;padding-top:16px;text-align:center;color:#5d5680;font-size:11px;line-height:1.6}
+  .foot a{color:#7d75a8}
+
+  /* ---------- game ---------- */
+  #scrGame{padding:0}
+  #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .hud{position:absolute;inset:0;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) 14px 0;
+    display:flex;flex-direction:column;align-items:center}
+  .hudtop{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .score{font-size:26px;font-weight:900;letter-spacing:.5px;text-shadow:0 0 18px rgba(180,107,255,.7)}
+  .scorelbl{font-size:10px;color:var(--dim);text-align:center;margin-top:-2px}
+  .hearts{display:flex;gap:4px;font-size:19px;line-height:1}
+  .hearts .h{filter:drop-shadow(0 0 6px rgba(255,77,157,.8));transition:transform .2s,opacity .2s}
+  .hearts .h.gone{opacity:.22;transform:scale(.8)}
+  .combo{position:absolute;top:22%;left:50%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .18s}
+  .combo.on{opacity:1}
+  .combo b{display:block;font-size:44px;font-weight:900;line-height:1;
+    background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 26px rgba(255,207,92,.55)}
+  .combo span{font-size:12px;color:var(--gold);letter-spacing:2px}
+  .pausedbtn{pointer-events:auto;width:38px;height:38px;border-radius:11px;border:1.5px solid #2b2545;background:rgba(15,13,25,.7);
+    color:#fff;font-size:15px;font-family:inherit;display:flex;align-items:center;justify-content:center}
+  .hint{position:absolute;bottom:22%;left:0;right:0;text-align:center;color:#cfc7ee;font-size:14px;
+    text-shadow:0 2px 10px #000;transition:opacity .5s}
+
+  /* ---------- overlays ---------- */
+  .overlay{position:absolute;inset:0;background:rgba(6,5,12,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:flex;flex-direction:column;justify-content:center;padding:26px 20px;z-index:20}
+  .overlay h2{margin:0 0 4px;font-size:26px;text-align:center}
+  .overlay .sub{text-align:center;color:var(--dim);font-size:13px;margin:0 0 18px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+  .stat{background:#141122;border:1.5px solid #241f3a;border-radius:14px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:22px;font-weight:900}
+  .stat span{font-size:11px;color:var(--dim)}
+  .newbest{text-align:center;color:var(--gold);font-weight:800;margin:-6px 0 12px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= MENU ================= -->
+  <section id="scrMenu" class="screen">
+    <div class="brand">
+      <h1>لمس النغمة</h1>
+      <p>دوس على المربعات في وقتها وخلي الموسيقى تكمل.</p>
+    </div>
+
+    <div class="own" id="ownCard">
+      <h3>شغّل أغنيتك من موبايلك</h3>
+      <p>اختار أي ملف صوت من تليفونك، والأغنية هتشتغل من جهازك بس: مفيش رفع، ومفيش أي ملف بيتخزن على الموقع.</p>
+      <label class="filelabel big" for="fileInput">اختار ملف صوت من جهازك</label>
+      <input type="file" id="fileInput" accept="audio/*">
+      <div class="tempobox hidden" id="tempoBox">
+        <div class="fname" id="fileName"></div>
+        <div class="tip">دوس ٤ دوسات على إيقاع الأغنية عشان اللعبة تمشي معاها، أو ظبّط الرقم بـ + و −.</div>
+        <button class="btn small ghost" id="tapTempo">دوس على الإيقاع (0)</button>
+        <div class="row">
+          <div class="stepper">
+            <button id="bpmDown">−</button>
+            <span id="bpmVal">120</span>
+            <button id="bpmUp">+</button>
+          </div>
+        </div>
+        <button class="btn" id="playLocal" style="margin-top:12px">شغّل الأغنية والعب</button>
+      </div>
+    </div>
+
+    <div class="sec-title">أو العب بتراكات جاهزة (ألحان معمولة جوه اللعبة)</div>
+    <div class="tracks" id="trackList"></div>
+    <div style="margin-top:14px">
+      <button class="btn" id="playBtn">إبدأ بالتراك المختار</button>
+    </div>
+
+    <div class="foot">
+      مفيش أي أغنية محمّلة في الصفحة: التراكات الجاهزة معزوفة لحظيًا، وأغنيتك بتشتغل من ملفك انت.<br>
+      <a href="./index.html">رجوع لموقع T FORGE</a>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="scrGame" class="screen hidden">
+    <canvas id="cv"></canvas>
+    <div class="hud">
+      <div class="hudtop">
+        <div>
+          <div class="score" id="score">0</div>
+          <div class="scorelbl">نقطة</div>
+        </div>
+        <div class="hearts" id="hearts"></div>
+        <button class="pausedbtn" id="pauseBtn">❚❚</button>
+      </div>
+      <div class="combo" id="combo"><b id="comboN">0</b><span>متتابعة</span></div>
+    </div>
+    <div class="hint" id="hint">دوس على المربع لما يوصل للخط</div>
+  </section>
+
+  <!-- ================= OVER ================= -->
+  <section id="scrOver" class="screen hidden" style="justify-content:center">
+    <h2 style="text-align:center;margin:0 0 6px;font-size:28px">خلصت القلوب</h2>
+    <p class="sub" id="overSub" style="text-align:center;color:var(--dim);margin:0 0 16px;font-size:13px"></p>
+    <div class="newbest hidden" id="newBest">رقم قياسي جديد 🔥</div>
+    <div class="stats">
+      <div class="stat"><b id="oScore">0</b><span>النقاط</span></div>
+      <div class="stat"><b id="oCombo">0</b><span>أطول متتابعة</span></div>
+      <div class="stat"><b id="oHits">0</b><span>مربعات صح</span></div>
+      <div class="stat"><b id="oAcc">0%</b><span>الدقة</span></div>
+    </div>
+    <button class="btn" id="againBtn" style="margin-bottom:10px">العب تاني</button>
+    <button class="btn ghost" id="menuBtn">التراكات</button>
+  </section>
+
+  <!-- ================= PAUSE ================= -->
+  <div class="overlay hidden" id="pauseOv">
+    <h2>وقفة</h2>
+    <p class="sub">اللعبة واقفة</p>
+    <button class="btn" id="resumeBtn" style="margin-bottom:10px">كمّل</button>
+    <button class="btn ghost" id="quitBtn">اقفل وارجع للتراكات</button>
+  </div>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   1. أدوات صغيرة
+   ========================================================= */
+var $ = function(s){ return document.querySelector(s); };
+var clamp = function(v,a,b){ return v<a?a:(v>b?b:v); };
+var mtof = function(m){ return 440*Math.pow(2,(m-69)/12); };
+
+/* =========================================================
+   2. محرك الصوت (تصنيع فونك داخل الصفحة)
+   ========================================================= */
+var AC=null, master=null, noiseBuf=null;
+var liveSet = [];
+
+function initAudio(){
+  if(!AC){
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return false;
+    AC = new Ctx();
+    var comp = AC.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 22; comp.ratio.value = 5;
+    comp.attack.value = 0.004; comp.release.value = 0.22;
+    master = AC.createGain();
+    master.gain.value = 0.8;
+    master.connect(comp); comp.connect(AC.destination);
+    noiseBuf = makeNoise();
+  }
+  if(AC.state === "suspended"){ AC.resume(); }
+  return true;
+}
+function makeNoise(){
+  var len = Math.floor(AC.sampleRate*1.2);
+  var b = AC.createBuffer(1,len,AC.sampleRate);
+  var d = b.getChannelData(0);
+  for(var i=0;i<len;i++){ d[i] = Math.random()*2-1; }
+  return b;
+}
+function reg(node){ liveSet.push(node); node.onended = function(){ var i=liveSet.indexOf(node); if(i>=0) liveSet.splice(i,1); }; return node; }
+function stopAllAudio(){
+  for(var i=0;i<liveSet.length;i++){ try{ liveSet[i].stop(0); }catch(e){} }
+  liveSet.length = 0;
+}
+function distCurve(k){
+  var n=1024, c=new Float32Array(n);
+  for(var i=0;i<n;i++){ var x=i*2/n-1; c[i]=(1+k)*x/(1+k*Math.abs(x)); }
+  return c;
+}
+var DIST = null;
+function dist(){ if(!DIST) DIST = distCurve(8); return DIST; }
+
+function kick(t, vol){
+  vol = vol||1;
+  var o=AC.createOscillator(), g=AC.createGain();
+  o.type="sine";
+  o.frequency.setValueAtTime(155,t);
+  o.frequency.exponentialRampToValueAtTime(44,t+0.11);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.95*vol,t+0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.34);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t+0.4); reg(o);
+}
+function snare(t, vol){
+  vol = vol||0.6;
+  var s=AC.createBufferSource(); s.buffer=noiseBuf;
+  var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1850; bp.Q.value=0.7;
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.17);
+  s.connect(bp); bp.connect(g); g.connect(master);
+  s.start(t); s.stop(t+0.22); reg(s);
+  var o=AC.createOscillator(), og=AC.createGain();
+  o.type="triangle"; o.frequency.setValueAtTime(190,t);
+  og.gain.setValueAtTime(0.0001,t);
+  og.gain.exponentialRampToValueAtTime(vol*0.45,t+0.004);
+  og.gain.exponentialRampToValueAtTime(0.0001,t+0.1);
+  o.connect(og); og.connect(master); o.start(t); o.stop(t+0.15); reg(o);
+}
+function hat(t, open, vol){
+  vol = vol||0.16;
+  var s=AC.createBufferSource(); s.buffer=noiseBuf; s.playbackRate.value=1.7;
+  var hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=7800;
+  var g=AC.createGain();
+  var d = open ? 0.2 : 0.042;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  s.connect(hp); hp.connect(g); g.connect(master);
+  s.start(t); s.stop(t+d+0.05); reg(s);
+}
+function bass808(t, midi, dur, vol){
+  vol = vol||0.55;
+  var f=mtof(midi);
+  var o=AC.createOscillator(), g=AC.createGain(), ws=AC.createWaveShaper(), lp=AC.createBiquadFilter();
+  o.type="sine";
+  o.frequency.setValueAtTime(f*1.6,t);
+  o.frequency.exponentialRampToValueAtTime(f,t+0.07);
+  ws.curve = dist(); ws.oversample = "2x";
+  lp.type="lowpass"; lp.frequency.value=850;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(ws); ws.connect(lp); lp.connect(g); g.connect(master);
+  o.start(t); o.stop(t+dur+0.06); reg(o);
+}
+function lead(t, midi, vol){
+  vol = vol||0.42;
+  var f=mtof(midi);
+  var g=AC.createGain(), bp=AC.createBiquadFilter();
+  bp.type="bandpass"; bp.frequency.value=clamp(f*2.1,300,7000); bp.Q.value=3.2;
+  var o1=AC.createOscillator(), o2=AC.createOscillator();
+  o1.type="square"; o1.frequency.value=f;
+  o2.type="sawtooth"; o2.frequency.value=f*1.004;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
+  o1.connect(bp); o2.connect(bp); bp.connect(g); g.connect(master);
+  o1.start(t); o2.start(t); o1.stop(t+0.34); o2.stop(t+0.34); reg(o1); reg(o2);
+}
+function click(t, vol){
+  vol = vol||0.18;
+  var o=AC.createOscillator(), g=AC.createGain();
+  o.type="square"; o.frequency.value=1200;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+0.08); reg(o);
+}
+function blip(t){
+  var o=AC.createOscillator(), g=AC.createGain();
+  o.type="triangle"; o.frequency.setValueAtTime(880,t);
+  o.frequency.exponentialRampToValueAtTime(1320,t+0.05);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.22,t+0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.1);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+0.12); reg(o);
+}
+function missSound(t){
+  var o=AC.createOscillator(), g=AC.createGain(), lp=AC.createBiquadFilter();
+  o.type="sawtooth"; o.frequency.setValueAtTime(180,t);
+  o.frequency.exponentialRampToValueAtTime(70,t+0.18);
+  lp.type="lowpass"; lp.frequency.value=700;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.3,t+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
+  o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t+0.26); reg(o);
+}
+function failSound(){
+  if(!AC) return;
+  var t = AC.currentTime;
+  [57,55,53,52].forEach(function(m,i){ lead(t+i*0.11, m, 0.4); });
+}
+
+/* =========================================================
+   3. التراكات (كلها من تأليفنا داخل الصفحة)
+   ========================================================= */
+var TRACKS = [
+  {
+    id:"night", name:"نفق الليل", desc:"فونك هادي • 96 BPM", bpm:96, lead:1.9, color:"#b46bff",
+    bars:[
+      [[0,0,69],[3,1,72],[6,2,67],[8,1,64],[11,3,62],[14,2,60]],
+      [[0,2,60],[2,1,62],[4,0,64],[7,2,67],[10,3,69],[12,1,72],[14,0,69]],
+      [[0,0,64],[3,3,62],[6,2,60],[8,1,57],[10,2,60],[13,3,62]],
+      [[0,1,67],[2,2,69],[4,0,72],[6,3,69],[8,2,67],[11,1,64],[14,0,62]]
+    ],
+    drums:{ kick:[0,6,8,14], snare:[4,12], hat:[0,2,4,6,8,10,12,14], open:[10], bass:[0,3,6,8,11,14], roots:[33,36,33,31] }
+  },
+  {
+    id:"speed", name:"سرعة", desc:"درِفت سريع • 124 BPM", bpm:124, lead:1.5, color:"#3ee8ff",
+    bars:[
+      [[0,0,64],[2,1,67],[4,2,69],[6,1,72],[8,3,69],[10,2,67],[12,1,64],[14,0,62]],
+      [[0,1,62],[2,2,64],[4,3,67],[6,2,69],[8,1,72],[10,0,74],[12,2,72],[14,3,69]],
+      [[0,2,69],[2,3,72],[4,1,74],[6,0,72],[8,2,69],[10,3,67],[12,1,64],[14,2,62]],
+      [[0,3,64],[2,2,67],[4,1,69],[6,3,72],[8,0,76],[10,1,74],[12,2,72],[14,3,69]]
+    ],
+    drums:{ kick:[0,4,7,8,12,15], snare:[4,12], hat:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], open:[7,15], bass:[0,2,4,6,8,10,12,14], roots:[36,33,36,31] }
+  },
+  {
+    id:"ghost", name:"شبح المدينة", desc:"هارد فونك • 142 BPM", bpm:142, lead:1.3, color:"#ff4d9d",
+    bars:[
+      [[0,0,57],[2,1,60],[3,2,62],[4,1,64],[6,3,67],[8,2,69],[10,1,72],[11,0,69],[12,2,67],[14,3,64]],
+      [[0,1,64],[2,2,67],[3,3,69],[4,0,72],[6,2,74],[8,1,72],[9,3,69],[10,2,67],[12,0,64],[14,1,62]],
+      [[0,2,62],[2,3,64],[3,1,67],[4,2,69],[6,0,72],[8,3,69],[10,2,67],[11,1,64],[12,3,62],[14,0,60]],
+      [[0,3,60],[2,2,62],[3,1,64],[4,3,67],[6,1,69],[8,0,72],[9,2,69],[10,3,67],[12,1,64],[14,2,60]]
+    ],
+    drums:{ kick:[0,3,6,8,11,14], snare:[4,12], hat:[0,2,4,6,8,10,12,14], open:[6,14], bass:[0,3,6,8,11,14], roots:[33,31,33,36] }
+  }
+];
+
+var LANES = 4;
+var LANE_COLORS = ["#3ee8ff","#b46bff","#ff4d9d","#ffcf5c"];
+
+/* =========================================================
+   4. الحالة
+   ========================================================= */
+var S = {
+  state:"menu",
+  track:TRACKS[0],
+  mode:"synth",
+  tiles:[],
+  startTime:0, stepDur:0, lead:1.8,
+  tileStep:0, drumStep:0,
+  score:0, combo:0, maxCombo:0, hearts:3, hits:0, misses:0, perfect:0,
+  audioEl:null, localUrl:null,
+  bpm:120,
+  pausedAt:0,
+  laneFlash:[0,0,0,0],
+  laneFlashBad:[0,0,0,0],
+  missFlash:0,
+  pulse:0,
+  raf:0
+};
+
+/* =========================================================
+   5. الكانفس
+   ========================================================= */
+var cv = $("#cv"), ctx = cv.getContext("2d");
+var cssW=360, cssH=640, dpr=1;
+
+function sizeCanvas(){
+  var r = cv.getBoundingClientRect();
+  cssW = Math.max(200, Math.round(r.width));
+  cssH = Math.max(300, Math.round(r.height));
+  dpr = Math.min(window.devicePixelRatio||1, 2.5);
+  cv.width = Math.round(cssW*dpr);
+  cv.height = Math.round(cssH*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize", function(){ sizeCanvas(); });
+
+function rr(c,x,y,w,h,r){
+  r = Math.min(r, w/2, h/2);
+  c.beginPath();
+  if(c.roundRect){ c.roundRect(x,y,w,h,r); return; }
+  c.moveTo(x+r,y); c.lineTo(x+w-r,y); c.quadraticCurveTo(x+w,y,x+w,y+r);
+  c.lineTo(x+w,y+h-r); c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  c.lineTo(x+r,y+h); c.quadraticCurveTo(x,y+h,x,y+h-r);
+  c.lineTo(x,y+r); c.quadraticCurveTo(x,y,x+r,y); c.closePath();
+}
+
+function hitLineY(){ return cssH*0.80; }
+
+function draw(now){
+  var W=cssW, H=cssH, laneW=W/LANES, hy=hitLineY();
+  var tileH = Math.min(laneW*0.92, 96);
+  var t = (window.performance && performance.now) ? performance.now()/1000 : 0;
+
+  // خلفية
+  var g = ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#0b0916");
+  g.addColorStop(0.55,"#0a0812");
+  g.addColorStop(1,"#120a1c");
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+  // وهج سفلي
+  var gl = ctx.createRadialGradient(W/2,hy+40,10,W/2,hy+40,W*0.9);
+  gl.addColorStop(0,"rgba(180,107,255,0.14)");
+  gl.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle = gl; ctx.fillRect(0,hy-120,W,H-hy+120);
+
+  // الأعمدة
+  for(var i=0;i<LANES;i++){
+    var x = i*laneW;
+    ctx.fillStyle = (i%2===0) ? "rgba(255,255,255,0.018)" : "rgba(255,255,255,0.035)";
+    ctx.fillRect(x,0,laneW,H);
+    // فاصل
+    if(i>0){
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.fillRect(x-0.5,0,1,H);
+    }
+    // باد تحت
+    var padH = 26;
+    var flash = S.laneFlash[i];
+    var bad = S.laneFlashBad[i];
+    var base = LANE_COLORS[i];
+    ctx.globalAlpha = 0.10 + flash*0.55;
+    ctx.fillStyle = base;
+    rr(ctx, x+4, hy+10, laneW-8, padH, 10); ctx.fill();
+    ctx.globalAlpha = 1;
+    if(flash>0.01){
+      ctx.globalAlpha = flash*0.85;
+      ctx.fillStyle = base;
+      rr(ctx, x+4, hy+10, laneW-8, padH, 10); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    if(bad>0.01){
+      ctx.globalAlpha = bad*0.8;
+      ctx.fillStyle = "#ff3b5c";
+      rr(ctx, x+4, hy+10, laneW-8, padH, 10); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // خط الضرب
+  var lineGrad = ctx.createLinearGradient(0,hy-3,W,hy+3);
+  lineGrad.addColorStop(0,"rgba(62,232,255,0)");
+  lineGrad.addColorStop(0.5,"rgba(255,255,255,0.9)");
+  lineGrad.addColorStop(1,"rgba(255,77,157,0)");
+  ctx.fillStyle = lineGrad;
+  ctx.fillRect(0,hy-1.5,W,3);
+  ctx.save();
+  ctx.shadowColor = "rgba(180,107,255,0.9)";
+  ctx.shadowBlur = 16 + S.pulse*22;
+  ctx.fillStyle = "rgba(255,255,255,"+(0.25+S.pulse*0.5)+")";
+  ctx.fillRect(0,hy-1,W,2);
+  ctx.restore();
+
+  // المربعات
+  for(var k=0;k<S.tiles.length;k++){
+    var ti = S.tiles[k];
+    var dt = ti.time - now;
+    var cy = hy - (dt/S.lead)*hy;
+    var top = cy - tileH/2;
+    var left = ti.lane*laneW + 5;
+    var wid = laneW - 10;
+    var col = LANE_COLORS[ti.lane];
+
+    if(ti.hit){
+      var age = now - ti.hitAt;
+      if(age < 0.22){
+        var a = 1 - age/0.22;
+        ctx.globalAlpha = a;
+        ctx.strokeStyle = col; ctx.lineWidth = 3;
+        rr(ctx, left-(1-a)*10, top-(1-a)*10, wid+(1-a)*20, tileH+(1-a)*20, 14); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      continue;
+    }
+    if(top > H+40 || top < -tileH*2) continue;
+
+    var tg = ctx.createLinearGradient(left, top, left+wid, top+tileH);
+    tg.addColorStop(0, col);
+    tg.addColorStop(1, "rgba(255,255,255,0.14)");
+    ctx.save();
+    ctx.shadowColor = col;
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = tg;
+    rr(ctx, left, top, wid, tileH, 12); ctx.fill();
+    ctx.restore();
+    // لمعة داخلية
+    ctx.fillStyle = "rgba(255,255,255,0.22)";
+    rr(ctx, left+5, top+5, wid-10, tileH*0.22, 8); ctx.fill();
+  }
+
+  // وميض الخطأ
+  if(S.missFlash>0.01){
+    ctx.fillStyle = "rgba(255,40,70,"+(S.missFlash*0.20)+")";
+    ctx.fillRect(0,0,W,H);
+  }
+}
+
+/* =========================================================
+   6. منطق اللعب
+   ========================================================= */
+function clockNow(){
+  if(S.mode==="local"){
+    return S.audioEl ? S.audioEl.currentTime : 0;
+  }
+  return AC ? AC.currentTime : 0;
+}
+
+function barPattern(bar){
+  if(S.mode==="local"){
+    return localBars[bar % localBars.length];
+  }
+  return S.track.bars[bar % S.track.bars.length];
+}
+
+var localBars = null;
+function makeLocalBars(){
+  var bars=[], steps=[0,2,4,6,8,10,12,14];
+  for(var b=0;b<4;b++){
+    var bar=[];
+    for(var i=0;i<steps.length;i++){
+      if(b%2===1 && (i===3 || i===6)) continue;
+      var lane = (i*1 + b*3 + (i%2)) % 4;
+      bar.push([steps[i], lane, 0]);
+    }
+    bars.push(bar);
+  }
+  return bars;
+}
+
+function spawnTile(step, time){
+  var bar = Math.floor(step/16);
+  var s = step%16;
+  var pat = barPattern(bar);
+  for(var i=0;i<pat.length;i++){
+    if(pat[i][0] === s){
+      S.tiles.push({ lane:pat[i][1], midi:pat[i][2], time:time, hit:false, hitAt:0 });
+    }
+  }
+}
+
+function schedDrums(step, time){
+  var d = S.track.drums;
+  var s = step%16, bar = Math.floor(step/16);
+  if(d.kick.indexOf(s)>=0) kick(time, s===0?1:0.85);
+  if(d.snare.indexOf(s)>=0) snare(time, 0.55);
+  if(d.hat.indexOf(s)>=0) hat(time, d.open.indexOf(s)>=0, d.open.indexOf(s)>=0?0.14:0.1);
+  if(d.bass.indexOf(s)>=0){
+    var root = d.roots[bar % d.roots.length];
+    var midi = root + (s===0?0:(s%8===0?7:0));
+    bass808(time, midi, 0.42, 0.5);
+  }
+}
+
+function scheduler(){
+  if(S.state!=="play") return;
+  var now = clockNow();
+  var sd = S.stepDur;
+
+  while(S.startTime + S.tileStep*sd < now + S.lead + 0.7){
+    var t1 = S.startTime + S.tileStep*sd;
+    spawnTile(S.tileStep, t1);
+    S.tileStep++;
+  }
+  if(S.mode==="synth"){
+    while(S.startTime + S.drumStep*sd < now + 0.15){
+      var t2 = S.startTime + S.drumStep*sd;
+      if(t2 > now - 0.03) schedDrums(S.drumStep, t2);
+      S.drumStep++;
+    }
+  }
+}
+
+function update(now){
+  for(var i=S.tiles.length-1;i>=0;i--){
+    var ti = S.tiles[i];
+    if(ti.hit){
+      if(now - ti.hitAt > 0.35) S.tiles.splice(i,1);
+      continue;
+    }
+    if(now - ti.time > 0.20){
+      S.tiles.splice(i,1);
+      onMiss(ti);
+    }
+  }
+  for(var l=0;l<LANES;l++){
+    S.laneFlash[l] *= 0.88;
+    S.laneFlashBad[l] *= 0.88;
+  }
+  S.missFlash *= 0.90;
+  S.pulse *= 0.90;
+}
+
+function frame(){
+  if(S.state!=="play") return;
+  var now = clockNow();
+  update(now);
+  draw(now);
+  S.raf = requestAnimationFrame(frame);
+}
+
+function onMiss(ti){
+  S.misses++; S.combo=0; S.hearts--;
+  S.missFlash = 1;
+  if(AC) missSound(AC.currentTime);
+  if(navigator.vibrate){ try{ navigator.vibrate([18,40,18]); }catch(e){} }
+  renderHud();
+  if(S.hearts<=0) gameOver();
+}
+
+function tap(lane){
+  if(S.state!=="play") return;
+  var now = clockNow();
+  var best=null, bestD=1e9;
+  for(var i=0;i<S.tiles.length;i++){
+    var ti=S.tiles[i];
+    if(ti.hit || ti.lane!==lane) continue;
+    var d = Math.abs(ti.time-now);
+    if(d < bestD && d <= 0.22){ bestD=d; best=ti; }
+  }
+  if(best){
+    best.hit = true; best.hitAt = now;
+    var acc = 1 - bestD/0.22;
+    var pts = 10 + Math.round(acc*10) + Math.min(S.combo,20);
+    S.score += pts;
+    S.combo++;
+    if(S.combo > S.maxCombo) S.maxCombo = S.combo;
+    S.hits++;
+    if(bestD <= 0.07) S.perfect++;
+    S.laneFlash[lane] = 1;
+    S.pulse = 1;
+    if(AC){
+      if(S.mode==="synth") lead(AC.currentTime+0.004, best.midi||60, 0.42);
+      else blip(AC.currentTime+0.004);
+    }
+    renderHud();
+  } else {
+    S.combo = 0;
+    S.laneFlashBad[lane] = 1;
+    if(navigator.vibrate){ try{ navigator.vibrate(10); }catch(e){} }
+    renderHud();
+  }
+}
+
+/* =========================================================
+   7. واجهة HUD
+   ========================================================= */
+function renderHud(){
+  $("#score").textContent = S.score;
+  var hs = "";
+  for(var i=0;i<3;i++){
+    hs += '<span class="h'+(i<S.hearts?'':' gone')+'">♥</span>';
+  }
+  $("#hearts").innerHTML = hs;
+  var cb = $("#combo");
+  if(S.combo >= 3){
+    $("#comboN").textContent = S.combo;
+    cb.classList.add("on");
+  } else {
+    cb.classList.remove("on");
+  }
+}
+
+/* =========================================================
+   8. بدء/إنهاء
+   ========================================================= */
+var schedTimer = null;
+
+function show(id){ var e=$(id); if(e) e.classList.remove("hidden"); }
+function hide(id){ var e=$(id); if(e) e.classList.add("hidden"); }
+
+function startGame(){
+  if(!initAudio()){ alert("المتصفح مش بيدعم الصوت."); return; }
+  stopEverything();
+
+  S.tiles = [];
+  S.score = 0; S.combo = 0; S.maxCombo = 0; S.hearts = 3;
+  S.hits = 0; S.misses = 0; S.perfect = 0;
+  S.laneFlash=[0,0,0,0]; S.laneFlashBad=[0,0,0,0]; S.missFlash=0; S.pulse=0;
+  S.tileStep = 0; S.drumStep = 0;
+
+  hide("#scrMenu"); hide("#scrOver"); hide("#pauseOv");
+  show("#scrGame");
+  sizeCanvas();
+  renderHud();
+  $("#hint").style.opacity = "1";
+  setTimeout(function(){ $("#hint").style.opacity = "0"; }, 3200);
+
+  var bpm = (S.mode==="local") ? S.bpm : S.track.bpm;
+  var beat = 60/bpm;
+  S.stepDur = beat/4;
+  S.lead = (S.mode==="local") ? clamp(4*beat*0.75, 1.0, 2.0) : S.track.lead;
+
+  if(S.mode==="local"){
+    if(!S.audioEl){ return; }
+    // الأغنية نفسها هي الساعة: أول مربع يوصل بعد lead من بداية التشغيل
+    S.audioEl.currentTime = 0;
+    S.startTime = S.lead + 0.35;
+    var pr = S.audioEl.play();
+    if(pr && pr.catch) pr.catch(function(){});
+  } else {
+    var now = AC.currentTime;
+    S.startTime = now + 4*beat;           // عدّ تنازلي 4 ضربات
+    for(var i=0;i<4;i++){
+      click(S.startTime - 4*beat + i*beat, i===0?0.22:0.15);
+    }
+  }
+
+  S.state = "play";
+  S.raf = requestAnimationFrame(frame);
+  if(schedTimer) clearInterval(schedTimer);
+  schedTimer = setInterval(scheduler, 40);
+}
+
+function stopEverything(){
+  if(schedTimer){ clearInterval(schedTimer); schedTimer = null; }
+  if(S.raf){ cancelAnimationFrame(S.raf); S.raf = 0; }
+  if(AC) stopAllAudio();
+  if(S.audioEl){ try{ S.audioEl.pause(); }catch(e){} }
+  S.state = "idle";
+}
+
+function gameOver(){
+  var wasState = S.state;
+  S.state = "over";
+  if(schedTimer){ clearInterval(schedTimer); schedTimer = null; }
+  if(S.raf){ cancelAnimationFrame(S.raf); S.raf = 0; }
+  if(AC){ failSound(); setTimeout(function(){ stopAllAudio(); }, 700); }
+  if(S.audioEl){ try{ S.audioEl.pause(); }catch(e){} }
+  if(navigator.vibrate){ try{ navigator.vibrate([60,80,120]); }catch(e){} }
+
+  var total = S.hits + S.misses;
+  var acc = total ? Math.round(100*S.hits/total) : 0;
+  $("#oScore").textContent = S.score;
+  $("#oCombo").textContent = S.maxCombo;
+  $("#oHits").textContent = S.hits;
+  $("#oAcc").textContent = acc + "%";
+  $("#overSub").textContent = (S.mode==="local" ? "أغنيتك" : S.track.name);
+
+  var key = "tn_best_" + (S.mode==="local" ? "local" : S.track.id);
+  var best = 0;
+  try{ best = parseInt(localStorage.getItem(key)||"0",10) || 0; }catch(e){}
+  if(S.score > best){
+    try{ localStorage.setItem(key, String(S.score)); }catch(e){}
+    show("#newBest");
+  } else {
+    hide("#newBest");
+  }
+  hide("#scrGame"); show("#scrOver");
+  S.state = "over";
+}
+
+function quitToMenu(){
+  stopEverything();
+  S.tiles = [];
+  hide("#scrGame"); hide("#scrOver"); hide("#pauseOv");
+  show("#scrMenu");
+  S.state = "menu";
+  buildTrackList();
+}
+
+/* =========================================================
+   9. الإيقاف المؤقت
+   ========================================================= */
+function pauseGame(){
+  if(S.state!=="play") return;
+  S.pausedAt = clockNow();
+  S.state = "paused";
+  if(schedTimer){ clearInterval(schedTimer); schedTimer = null; }
+  if(S.raf){ cancelAnimationFrame(S.raf); S.raf = 0; }
+  if(S.mode==="synth" && AC) stopAllAudio();
+  if(S.audioEl){ try{ S.audioEl.pause(); }catch(e){} }
+  show("#pauseOv");
+}
+function resumeGame(){
+  if(S.state!=="paused") return;
+  var now = clockNow();
+  var delta = now - S.pausedAt;
+  S.startTime += delta;
+  for(var i=0;i<S.tiles.length;i++) S.tiles[i].time += delta;
+  if(S.audioEl){ S.audioEl.play().catch(function(){}); }
+  S.state = "play";
+  hide("#pauseOv");
+  S.raf = requestAnimationFrame(frame);
+  schedTimer = setInterval(scheduler, 40);
+}
+
+/* =========================================================
+   10. قائمة التراكات
+   ========================================================= */
+var selectedId = TRACKS[0].id;
+
+function buildTrackList(){
+  var host = $("#trackList");
+  host.innerHTML = "";
+  for(var i=0;i<TRACKS.length;i++){
+    var t = TRACKS[i];
+    var best = 0;
+    try{ best = parseInt(localStorage.getItem("tn_best_"+t.id)||"0",10)||0; }catch(e){}
+    var el = document.createElement("div");
+    el.className = "track" + (t.id===selectedId ? " on" : "");
+    el.setAttribute("data-id", t.id);
+    var barsHtml = "";
+    for(var b=0;b<5;b++){
+      var h = 6 + ((b*7+i*5)%12);
+      barsHtml += '<i style="height:'+h+'px;color:'+t.color+'"></i>';
+    }
+    el.innerHTML =
+      '<span class="dot" style="background:'+t.color+';box-shadow:0 0 12px '+t.color+'"></span>'+
+      '<div class="tinfo"><div class="tname">'+t.name+'</div>'+
+      '<div class="tmeta">'+t.desc+'</div>'+
+      (best? '<div class="tbest">أفضل نتيجة: '+best+'</div>' : '')+
+      '</div>'+
+      '<div class="bars" style="color:'+t.color+'">'+barsHtml+'</div>';
+    el.addEventListener("click", function(){
+      selectedId = this.getAttribute("data-id");
+      buildTrackList();
+    });
+    host.appendChild(el);
+  }
+}
+
+/* =========================================================
+   11. الربط
+   ========================================================= */
+$("#playBtn").addEventListener("click", function(){
+  for(var i=0;i<TRACKS.length;i++){ if(TRACKS[i].id===selectedId){ S.track = TRACKS[i]; } }
+  S.mode = "synth";
+  startGame();
+});
+
+$("#againBtn").addEventListener("click", function(){ startGame(); });
+$("#menuBtn").addEventListener("click", function(){ quitToMenu(); });
+$("#pauseBtn").addEventListener("click", function(e){ e.stopPropagation(); pauseGame(); });
+$("#resumeBtn").addEventListener("click", function(){ resumeGame(); });
+$("#quitBtn").addEventListener("click", function(){ quitToMenu(); });
+
+// لمس
+cv.addEventListener("pointerdown", function(e){
+  if(S.state!=="play") return;
+  e.preventDefault();
+  var r = cv.getBoundingClientRect();
+  var x = e.clientX - r.left;
+  var lane = clamp(Math.floor(x / (r.width/LANES)), 0, LANES-1);
+  tap(lane);
+}, {passive:false});
+// متصفحات قديمة بدون pointer events
+cv.addEventListener("touchstart", function(e){
+  if(S.state!=="play" || window.PointerEvent) return;
+  e.preventDefault();
+  var r = cv.getBoundingClientRect();
+  for(var i=0;i<e.changedTouches.length;i++){
+    var x = e.changedTouches[i].clientX - r.left;
+    tap(clamp(Math.floor(x/(r.width/LANES)),0,LANES-1));
+  }
+}, {passive:false});
+
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden && S.state==="play") pauseGame();
+});
+
+// ملف صوت من الجهاز
+var fileInput = $("#fileInput");
+fileInput.addEventListener("change", function(){
+  var f = fileInput.files && fileInput.files[0];
+  if(!f) return;
+  if(S.localUrl){ try{ URL.revokeObjectURL(S.localUrl); }catch(e){} }
+  S.localUrl = URL.createObjectURL(f);
+  if(!S.audioEl){
+    S.audioEl = new Audio();
+    S.audioEl.preload = "auto";
+    S.audioEl.addEventListener("ended", function(){ if(S.state==="play") gameOver(); });
+  }
+  S.audioEl.src = S.localUrl;
+  $("#fileName").textContent = "الملف: " + f.name;
+  $("#tempoBox").classList.remove("hidden");
+});
+
+// ضبط السرعة
+var bpm = 120, taps = [];
+function setBpm(v){
+  bpm = clamp(Math.round(v), 60, 200);
+  S.bpm = bpm;
+  $("#bpmVal").textContent = bpm;
+}
+$("#bpmUp").addEventListener("click", function(){ setBpm(bpm+2); });
+$("#bpmDown").addEventListener("click", function(){ setBpm(bpm-2); });
+$("#tapTempo").addEventListener("click", function(){
+  var now = (window.performance && performance.now) ? performance.now() : Date.now();
+  if(taps.length && now - taps[taps.length-1] > 2500) taps = [];
+  taps.push(now);
+  if(taps.length > 6) taps.shift();
+  if(taps.length >= 2){
+    var sum = 0;
+    for(var i=1;i<taps.length;i++) sum += taps[i]-taps[i-1];
+    var avg = sum/(taps.length-1);
+    setBpm(60000/avg);
+  }
+  $("#tapTempo").textContent = "دوس على الإيقاع (" + taps.length + ")";
+});
+
+$("#playLocal").addEventListener("click", function(){
+  if(!S.audioEl || !S.audioEl.src){ alert("اختار ملف صوت الأول."); return; }
+  S.mode = "local";
+  localBars = makeLocalBars();
+  setBpm(bpm);
+  S.audioEl.currentTime = 0;
+  startGame();
+});
+
+// فتح الصوت من أول لمسة
+document.addEventListener("pointerdown", function once(){
+  initAudio();
+  document.removeEventListener("pointerdown", once);
+}, {once:true});
+
+/* =========================================================
+   12. إقلاع
+   ========================================================= */
+buildTrackList();
+setBpm(120);
+sizeCanvas();
+
+})();
+</script>
+</body>
+</html>
