@@ -937,11 +937,25 @@ fileInput.addEventListener("change", function(){
     S.audioEl.id = "localAudio";
     S.audioEl.preload = "auto";
     S.audioEl.setAttribute("playsinline","");
-    S.audioEl.style.display = "none";
+    S.audioEl.style.position = "absolute";
+    S.audioEl.style.left = "-20px";
+    S.audioEl.style.top = "-20px";
+    S.audioEl.style.width = "1px";
+    S.audioEl.style.height = "1px";
+    S.audioEl.style.opacity = "0";
     document.body.appendChild(S.audioEl);
     S.audioEl.addEventListener("ended", function(){ if(S.state==="play") gameOver(); });
+    S.audioEl.addEventListener("error", function(){
+      if(!S.localUrl) return;
+      if(!S.audioRetried){
+        // بعض المتصفحات بترفض أول تحميل للملف: بنعيد المحاولة مرة واحدة
+        S.audioRetried = true;
+        setTimeout(function(){ try{ S.audioEl.src = S.localUrl; S.audioEl.load(); }catch(e){} }, 60);
+      }
+    });
   }
   S.localUrl = url;
+  S.audioRetried = false;
   S.audioEl.src = url;
   try{ S.audioEl.load(); }catch(e){}
   if(old){ setTimeout(function(){ try{ URL.revokeObjectURL(old); }catch(e){} }, 5000); }
