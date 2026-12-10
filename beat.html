@@ -950,7 +950,14 @@ fileInput.addEventListener("change", function(){
       if(!S.audioRetried){
         // بعض المتصفحات بترفض أول تحميل للملف: بنعيد المحاولة مرة واحدة
         S.audioRetried = true;
-        setTimeout(function(){ try{ S.audioEl.src = S.localUrl; S.audioEl.load(); }catch(e){} }, 60);
+        setTimeout(function(){
+          try{
+            S.audioEl.removeAttribute("src");
+            S.audioEl.load();
+            S.audioEl.src = S.localUrl;
+            S.audioEl.load();
+          }catch(e){}
+        }, 80);
       }
     });
   }
