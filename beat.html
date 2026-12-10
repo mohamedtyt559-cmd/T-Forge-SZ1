@@ -562,6 +562,10 @@ function showAudioHint(){
 }
 function tryPlayLocal(){
   if(!S.audioEl) return;
+  if(S.audioEl.error && S.localUrl){
+    // الملف كان واقع في حالة خطأ: نعيد تحميله مرة قبل التشغيل
+    try{ S.audioEl.src = S.localUrl; S.audioEl.load(); }catch(e){}
+  }
   var pr = S.audioEl.play();
   if(pr && pr.catch) pr.catch(function(){ S.audioBlocked = true; showAudioHint(); });
 }
@@ -926,8 +930,8 @@ var fileInput = $("#fileInput");
 fileInput.addEventListener("change", function(){
   var f = fileInput.files && fileInput.files[0];
   if(!f) return;
-  if(S.localUrl){ try{ URL.revokeObjectURL(S.localUrl); }catch(e){} }
-  S.localUrl = URL.createObjectURL(f);
+  var url = URL.createObjectURL(f);
+  var old = S.localUrl;
   if(!S.audioEl){
     S.audioEl = new Audio();
     S.audioEl.id = "localAudio";
@@ -937,7 +941,10 @@ fileInput.addEventListener("change", function(){
     document.body.appendChild(S.audioEl);
     S.audioEl.addEventListener("ended", function(){ if(S.state==="play") gameOver(); });
   }
-  S.audioEl.src = S.localUrl;
+  S.localUrl = url;
+  S.audioEl.src = url;
+  try{ S.audioEl.load(); }catch(e){}
+  if(old){ setTimeout(function(){ try{ URL.revokeObjectURL(old); }catch(e){} }, 5000); }
   $("#fileName").textContent = "الملف: " + f.name;
   $("#tempoBox").classList.remove("hidden");
 });
