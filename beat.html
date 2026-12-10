@@ -560,12 +560,19 @@ function showAudioHint(){
   h.style.opacity = "1";
   setTimeout(function(){ h.style.opacity = "0"; }, 4000);
 }
+function resetAudioSrc(){
+  if(!S.audioEl || !S.localUrl) return;
+  try{
+    S.audioEl.removeAttribute("src");
+    S.audioEl.load();
+    S.audioEl.src = S.localUrl;
+    S.audioEl.load();
+  }catch(e){}
+}
 function tryPlayLocal(){
   if(!S.audioEl) return;
-  if(S.audioEl.error && S.localUrl){
-    // الملف كان واقع في حالة خطأ: نعيد تحميله مرة قبل التشغيل
-    try{ S.audioEl.src = S.localUrl; S.audioEl.load(); }catch(e){}
-  }
+  // بعض المتصفحات بترفض أول تحميل للملف من غير سبب واضح، فبنعيد التحميل قبل التشغيل
+  if(S.audioEl.error || S.audioEl.readyState < 1){ resetAudioSrc(); }
   var pr = S.audioEl.play();
   if(pr && pr.catch) pr.catch(function(){ S.audioBlocked = true; showAudioHint(); });
 }
@@ -946,19 +953,9 @@ fileInput.addEventListener("change", function(){
     document.body.appendChild(S.audioEl);
     S.audioEl.addEventListener("ended", function(){ if(S.state==="play") gameOver(); });
     S.audioEl.addEventListener("error", function(){
-      if(!S.localUrl) return;
-      if(!S.audioRetried){
-        // بعض المتصفحات بترفض أول تحميل للملف: بنعيد المحاولة مرة واحدة
-        S.audioRetried = true;
-        setTimeout(function(){
-          try{
-            S.audioEl.removeAttribute("src");
-            S.audioEl.load();
-            S.audioEl.src = S.localUrl;
-            S.audioEl.load();
-          }catch(e){}
-        }, 80);
-      }
+      if(!S.localUrl || S.audioRetried) return;
+      S.audioRetried = true;
+      resetAudioSrc();
     });
   }
   S.localUrl = url;
