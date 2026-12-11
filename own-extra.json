@@ -50,7 +50,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v29/blueprint-table-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v55.0.0/TFORGE_BlueprintTable_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v29/blueprint-table-cover.jpg"
+},
+{
+ "slug": "contract-board",
+ "ar": "لوحة العقود",
+ "en": "T FORGE CONTRACT BOARD",
+ "tag": "استكشاف",
+ "cat": "addons",
+ "line": "لوحة بتكتب شغل من العالم اللي حواليك، وبتشيله لما مابقاش صح.",
+ "what": "استخدم اللوحة وهي بتقرا المكان اللي انت واقف فيه: لو فيه وحوش حواليك بتقدملك عقد تنضّفهم، لو فيه حديد في الصخر بتقدملك عقد تقتلع جزء منه، ولو فيه زرع ناقص بتقدملك عقد تكمّله. العقد بيتبني على فحص بيتنفذ فعلاً، ومفيش عقد مكتوب بإيدي. كل مرة ترجع تستخدم اللوحة بتعيد نفس الفحص: لو الشغل خلص بتاخد المكافأة (زمرد وخبز ومكانة)، ولو الفحص بقى مش مطابق (الزرع اتشال، أو الحديد زاد) العقد بيتشال من غير مكافأة. sneak + استخدام بيشيل العقد الحالي.",
+ "bullets": [
+  "عقود من فحص حقيقي للمكان",
+  "بتعيد الفحص كل مرة",
+  "بتشيل العقد لو مابقاش مطابق",
+  "٣ أنواع: وحوش، حديد، غلة",
+  "مكافأة زمرد ومكانة",
+  "مفيش عقد من قايمة مكتوبة"
+ ],
+ "look": "لوحة خشب معلّق عليها ورق.",
+ "how": "اصنعها من ٨ خشب و١ قمح. قف في مكان فيه حاجة تستاهل، واستخدمها، وبعدين اشتغل.",
+ "limit": "الفحص بيمشي في مربع ١٧×١٧ بلوك حواليك، ٩ طبقات فوق وتحت، والوحوش في دايرة ٢٤ بلوك. عقد واحد في نفس الوقت، ومفيش عقد غير لما الفحص يلاقي حاجة. العقد بيتشال لما الفحص يقول خلص أو مش مطابق. المكافأة زمرد وخبز ومكانة، مش حاجة نادرة.",
+ "kb": 49,
+ "size": 49414,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v30/contract-board-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v30/contract-board-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v56.0.0/TFORGE_ContractBoard_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v30/contract-board-cover.jpg"
 }]
+
 
 
 
