@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>TANJIRO SMP</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden;
+    font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#8ef08e}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  #hud{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:13px;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">drag to turn &middot; pinch to zoom</div>
+<script>
+const GLYPHS = {
+  T:["11111","00100","00100","00100","00100","00100","00100"],
+  A:["01110","10001","10001","11111","10001","10001","10001"],
+  N:["10001","11001","10101","10011","10001","10001","10001"],
+  J:["00111","00010","00010","00010","00010","10010","01100"],
+  I:["11111","00100","00100","00100","00100","00100","11111"],
+  R:["11110","10001","10001","11110","10100","10010","10001"],
+  O:["01110","10001","10001","10001","10001","10001","01110"],
+  S:["01111","10000","10000","01110","00001","00001","11110"],
+  M:["10001","11011","10101","10101","10001","10001","10001"],
+  P:["11110","10001","10001","11110","10000","10000","10000"],
+  " ":["00000","00000","00000","00000","00000","00000","00000"]
+};
+const TEXT = "TANJIRO SMP";
+const GREEN = [64, 200, 88], BLACK = [26, 28, 30];
+
+// build voxels: green letters at z=1, black backing at z=0
+const vox = [];
+let x = 0;
+for (const ch of TEXT) {
+  const g = GLYPHS[ch] || GLYPHS[" "];
+  for (let r = 0; r < 7; r++) {
+    for (let c = 0; c < 5; c++) {
+      if (g[r][c] === "1") {
+        vox.push([x + c, 6 - r, 1, GREEN]);
+        vox.push([x + c, 6 - r, 0, BLACK]);
+      }
+    }
+  }
+  x += 6;
+}
+const W = x - 1, H = 7, D = 2;
+
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+let yaw = -0.45, pitch = 0.28, zoom = 1, dragging = false, lastX = 0, lastY = 0, pinch = 0;
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener("resize", resize); resize();
+
+function touchStart(e) {
+  if (e.touches.length === 1) { dragging = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; }
+  else if (e.touches.length === 2) {
+    dragging = false;
+    pinch = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  }
+}
+function touchMove(e) {
+  e.preventDefault();
+  if (e.touches.length === 1 && dragging) {
+    const t = e.touches[0];
+    yaw += (t.clientX - lastX) * 0.01;
+    pitch = Math.max(-1.2, Math.min(1.2, pitch + (t.clientY - lastY) * 0.008));
+    lastX = t.clientX; lastY = t.clientY;
+  } else if (e.touches.length === 2) {
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    if (pinch) zoom = Math.max(0.45, Math.min(3.2, zoom * d / pinch));
+    pinch = d;
+  }
+}
+function touchEnd() { dragging = false; pinch = 0; }
+cv.addEventListener("touchstart", touchStart, { passive: false });
+cv.addEventListener("touchmove", touchMove, { passive: false });
+cv.addEventListener("touchend", touchEnd);
+cv.addEventListener("mousedown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+cv.addEventListener("mousemove", e => {
+  if (!dragging) return;
+  yaw += (e.clientX - lastX) * 0.01;
+  pitch = Math.max(-1.2, Math.min(1.2, pitch + (e.clientY - lastY) * 0.008));
+  lastX = e.clientX; lastY = e.clientY;
+});
+cv.addEventListener("mouseup", () => dragging = false);
+cv.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(0.45, Math.min(3.2, zoom * (e.deltaY < 0 ? 1.08 : 0.93))); }, { passive: false });
+
+const FACES = [
+  { n: [0, 0, 1], v: [[0,0,1],[1,0,1],[1,1,1],[0,1,1]], shade: 1.0 },
+  { n: [0, 0, -1], v: [[1,0,0],[0,0,0],[0,1,0],[1,1,0]], shade: 0.55 },
+  { n: [1, 0, 0], v: [[1,0,1],[1,0,0],[1,1,0],[1,1,1]], shade: 0.82 },
+  { n: [-1, 0, 0], v: [[0,0,0],[0,0,1],[0,1,1],[0,1,0]], shade: 0.7 },
+  { n: [0, 1, 0], v: [[0,1,1],[1,1,1],[1,1,0],[0,1,0]], shade: 0.92 },
+  { n: [0, -1, 0], v: [[0,0,0],[1,0,0],[1,0,1],[0,0,1]], shade: 0.45 }
+];
+
+function draw() {
+  const w = innerWidth, h = innerHeight;
+  ctx.fillStyle = "#0b0d10"; ctx.fillRect(0, 0, w, h);
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const cx = W / 2, cyy = H / 2, cz = D / 2;
+  const scale = Math.min(w / (W * 1.15), h / (H * 1.9)) * zoom;
+  const dist = 60;
+  const polys = [];
+  for (const [vx, vy, vz, col] of vox) {
+    for (const f of FACES) {
+      // world-space normal
+      let nx = f.n[0] * cy - f.n[2] * sy;
+      let nz = f.n[0] * sy + f.n[2] * cy;
+      let ny = f.n[1] * cp - nz * sp;
+      nz = f.n[1] * sp + nz * cp;
+      if (nz > 0) continue; // back-face cull (camera looks along +z)
+      const pts = [];
+      let depth = 0;
+      for (const v of f.v) {
+        let px = vx + v[0] - cx, py = vy + v[1] - cyy, pz = vz + v[2] - cz;
+        // yaw
+        let rx = px * cy - pz * sy, rz = px * sy + pz * cy;
+        // pitch
+        let ry = py * cp - rz * sp; rz = py * sp + rz * cp;
+        const zz = rz + dist;
+        const f2 = scale * dist / Math.max(1, zz);
+        pts.push([w / 2 + rx * f2, h / 2 - ry * f2]);
+        depth += zz;
+      }
+      const s = f.shade;
+      polys.push([depth, pts, `rgb(${col[0]*s|0},${col[1]*s|0},${col[2]*s|0})`]);
+    }
+  }
+  polys.sort((a, b) => b[0] - a[0]);
+  for (const [d, pts, fill] of polys) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.strokeStyle = fill; ctx.lineWidth = 0.7; ctx.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
