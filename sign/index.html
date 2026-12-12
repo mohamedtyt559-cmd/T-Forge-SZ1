@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>TANJIRO SMP</title>
 <style>
-  html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden;
-    font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#8ef08e}
-  canvas{display:block;width:100%;height:100%;touch-action:none}
-  #hud{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:13px;opacity:.75}
+html,body{margin:0;height:100%;background:#8a8f96;overflow:hidden;
+font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:13px;opacity:.8}
+#top{position:fixed;left:0;right:0;top:10px;text-align:center;font-size:13px;opacity:.75}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="top">TANJIRO SMP &middot; sign preview</div>
 <div id="hud">drag to turn &middot; pinch to zoom</div>
 <script>
 const GLYPHS = {
@@ -30,23 +32,53 @@ const GLYPHS = {
 };
 const TEXT = "TANJIRO SMP";
 const GREEN = [64, 200, 88], BLACK = [26, 28, 30];
+const ADV = 7; // 5 wide glyph + 2 blank columns so each outline stays separate
 
-// build voxels: green letters at z=1, black backing at z=0
-const vox = [];
-let x = 0;
+// green letter cells
+const green = new Set();
+let gx = 0;
 for (const ch of TEXT) {
   const g = GLYPHS[ch] || GLYPHS[" "];
   for (let r = 0; r < 7; r++) {
     for (let c = 0; c < 5; c++) {
-      if (g[r][c] === "1") {
-        vox.push([x + c, 6 - r, 0, GREEN]);
-        vox.push([x + c, 6 - r, 1, BLACK]);
-      }
+      if (g[r][c] === "1") green.add((gx + c) + "," + (6 - r));
     }
   }
-  x += 6;
+  gx += ADV;
 }
-const W = x - 1, H = 7, D = 2;
+// one-block black outline around every letter (8-neighbour), not on green cells
+const black = new Set();
+for (const k of green) {
+  const p = k.split(","), a = +p[0], b = +p[1];
+  for (let dx = -1; dx <= 1; dx++) {
+    for (let dy = -1; dy <= 1; dy++) {
+      if (!dx && !dy) continue;
+      const kk = (a + dx) + "," + (b + dy);
+      if (!green.has(kk)) black.add(kk);
+    }
+  }
+}
+// bounds + normalise to origin
+let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+for (const k of [...green, ...black]) {
+  const p = k.split(","), a = +p[0], b = +p[1];
+  if (a < minX) minX = a; if (a > maxX) maxX = a;
+  if (b < minY) minY = b; if (b > maxY) maxY = b;
+}
+const W = maxX - minX + 1, H = maxY - minY + 1, D = 2;
+
+// voxels: z=0 is the front face (green letters + black outline), z=1 the black backing behind them
+const vox = [];
+for (const k of green) {
+  const p = k.split(","), a = +p[0] - minX, b = +p[1] - minY;
+  vox.push([a, b, 0, GREEN]);
+  vox.push([a, b, 1, BLACK]);
+}
+for (const k of black) {
+  const p = k.split(","), a = +p[0] - minX, b = +p[1] - minY;
+  vox.push([a, b, 0, BLACK]);
+  vox.push([a, b, 1, BLACK]);
+}
 
 const cv = document.getElementById("c"), ctx = cv.getContext("2d");
 let yaw = -0.38, pitch = 0.22, zoom = 1, dragging = false, lastX = 0, lastY = 0, pinch = 0;
@@ -90,6 +122,7 @@ cv.addEventListener("mousemove", e => {
   lastX = e.clientX; lastY = e.clientY;
 });
 cv.addEventListener("mouseup", () => dragging = false);
+cv.addEventListener("mouseleave", () => dragging = false);
 cv.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(0.45, Math.min(3.2, zoom * (e.deltaY < 0 ? 1.08 : 0.93))); }, { passive: false });
 
 const FACES = [
@@ -103,7 +136,7 @@ const FACES = [
 
 function draw() {
   const w = innerWidth, h = innerHeight;
-  ctx.fillStyle = "#0b0d10"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "#8a8f96"; ctx.fillRect(0, 0, w, h);
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const cx = W / 2, cyy = H / 2, cz = D / 2;
   const dist = Math.max(W, H) * 3.4;
@@ -111,19 +144,16 @@ function draw() {
   const polys = [];
   for (const [vx, vy, vz, col] of vox) {
     for (const f of FACES) {
-      // world-space normal
       let nx = f.n[0] * cy - f.n[2] * sy;
       let nz = f.n[0] * sy + f.n[2] * cy;
       let ny = f.n[1] * cp - nz * sp;
       nz = f.n[1] * sp + nz * cp;
-      if (nz > 0) continue; // back-face cull (camera looks along +z)
+      if (nz > 0) continue; // back-face cull
       const pts = [];
       let depth = 0;
       for (const v of f.v) {
         let px = vx + v[0] - cx, py = vy + v[1] - cyy, pz = vz + v[2] - cz;
-        // yaw
         let rx = px * cy - pz * sy, rz = px * sy + pz * cy;
-        // pitch
         let ry = py * cp - rz * sp; rz = py * sp + rz * cp;
         const zz = rz + dist;
         const f2 = scale * dist / Math.max(1, zz);
@@ -135,7 +165,7 @@ function draw() {
     }
   }
   polys.sort((a, b) => b[0] - a[0]);
-  for (const [d, pts, fill] of polys) {
+  for (const [_, pts, fill] of polys) {
     ctx.beginPath();
     ctx.moveTo(pts[0][0], pts[0][1]);
     for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
