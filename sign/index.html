@@ -46,7 +46,28 @@ for (const ch of TEXT) {
   }
   gx += ADV;
 }
-// one-block black outline around every letter (8-neighbour), not on green cells
+// one-block black outline around every letter, on the outside only:
+// flood fill the empty area from outside the sign, then outline the outside
+// cells that touch a green cell. Enclosed holes (the middle of O, R, A) stay
+// empty so the letters still read correctly.
+let gminX = 1e9, gmaxX = -1e9, gminY = 1e9, gmaxY = -1e9;
+for (const k of green) {
+  const p = k.split(","), a = +p[0], b = +p[1];
+  if (a < gminX) gminX = a; if (a > gmaxX) gmaxX = a;
+  if (b < gminY) gminY = b; if (b > gmaxY) gmaxY = b;
+}
+const pad = 2;
+const x0 = gminX - pad, x1 = gmaxX + pad, y0 = gminY - pad, y1 = gmaxY + pad;
+const outside = new Set();
+const stack = [[x0, y0]];
+while (stack.length) {
+  const [a, b] = stack.pop();
+  const kk = a + "," + b;
+  if (a < x0 || a > x1 || b < y0 || b > y1) continue;
+  if (green.has(kk) || outside.has(kk)) continue;
+  outside.add(kk);
+  stack.push([a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]);
+}
 const black = new Set();
 for (const k of green) {
   const p = k.split(","), a = +p[0], b = +p[1];
@@ -54,7 +75,7 @@ for (const k of green) {
     for (let dy = -1; dy <= 1; dy++) {
       if (!dx && !dy) continue;
       const kk = (a + dx) + "," + (b + dy);
-      if (!green.has(kk)) black.add(kk);
+      if (!green.has(kk) && outside.has(kk)) black.add(kk);
     }
   }
 }
