@@ -69,6 +69,14 @@ while (stack.length) {
   stack.push([a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]);
 }
 const black = new Set();
+// enclosed counters (the inside of A, R, O, P) are filled black too, so each
+// letter reads as one solid heavy shape
+for (let a = gminX; a <= gmaxX; a++) {
+  for (let b = gminY; b <= gmaxY; b++) {
+    const kk = a + "," + b;
+    if (!green.has(kk) && !outside.has(kk)) black.add(kk);
+  }
+}
 for (const k of green) {
   const p = k.split(","), a = +p[0], b = +p[1];
   for (let dx = -1; dx <= 1; dx++) {
