@@ -76,7 +76,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v30/contract-board-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v56.0.0/TFORGE_ContractBoard_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v30/contract-board-cover.jpg"
+},
+{
+ "slug": "rock-echo",
+ "ar": "صدى الصخر",
+ "en": "T FORGE ROCK ECHO",
+ "tag": "تعدين",
+ "cat": "addons",
+ "line": "اطرق الصخر واسمعه: بيقولك اللي مدفون وراه.",
+ "what": "بص على وش صخر واستخدم مطرقة الصدى. بتقرا اللي ورا الوش في مربع ٥×٥ بعمق ٨ بلوكات، وبتقولك كل خام لقيته وكام واحد، وكمان لو ورا الصخر تجويف أو مياه أو حمم. بتطرق تاني بعد ثانية تقريباً. مش خريطة ومش كاشف: لازم تقف قصاد الصخر وتطرق في الاتجاه اللي انت عايزه، واللي أبعد من ٨ بلوكات مابيبانش.",
+ "bullets": [
+  "٥×٥ بعمق ٨ بلوكات",
+  "كل خام وكام واحد",
+  "بيقولك لو فيه تجويف أو مياه أو حمم",
+  "طرقة كل ثانية تقريباً",
+  "مش كاشف خامات ولا خريطة",
+  "بيسيب الصخر زي ما هو"
+ ],
+ "look": "مطرقة حديد راسها صافي.",
+ "how": "اصنعها من ٦ حديد و٢ عصاية. قف قصاد وش الصخر واستخدمها، وامشي على الوش لغاية ما الصدى يقولك فين.",
+ "limit": "الطرقة بتقرا ٥×٥×٨ بلوكات بس، يعني ٢٠٠ بلوك في الطرقة، وأي حاجة أبعد من كده مابتبانش ومحتاجة طرق تاني. مش بتقرا بلوكات مش محمّلة، ولو نص النطاق مش محمّل بتقولك. مابتكشفش خامات مخفية ولا بتشيل الصخر، وبتقرا بس اللي ورا الوش اللي انت بتبص عليه.",
+ "kb": 57,
+ "size": 57871,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v31/rock-echo-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v31/rock-echo-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v57.0.0/TFORGE_RockEcho_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v31/rock-echo-cover.jpg"
 }]
+
 
 
 
