@@ -102,7 +102,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v31/rock-echo-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v57.0.0/TFORGE_RockEcho_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v31/rock-echo-cover.jpg"
+},
+{
+ "slug": "trapline",
+ "ar": "خط الفخاخ",
+ "en": "T FORGE TRAPLINE",
+ "tag": "صيد",
+ "cat": "addons",
+ "line": "حط الفخ وامشي: الصيد بيستنى عليك.",
+ "what": "بص على الأرض واستخدم الفخ، فبيتحط لوح ضغط على الأرض وبيتسجل مكانه. كل ثانية الفخ بيبص حواليه: لو دجاجة أو أرنب أو خنزير أو بقرة أو خروف داس عليه، بيتشال وبتلاقي اللحمة والجلد مكانه. لو وحش داس عليه، بياخد ضرر وبيتثبّت شوية، والفخ بيتكسر. الفخ الواحد بيشتغل مرة واحدة، وعندك ١٢ فخ في نفس الوقت.",
+ "bullets": [
+  "١٢ فخ في نفس الوقت",
+  "بيصطاد الدجاج والأرانب والخنازير والبقر والغنم",
+  "الوحش بيتثبّت ويتأذي",
+  "كل فخ بيشتغل مرة واحدة",
+  "بيشتغل وانت بعيد",
+  "الفخ مكان حقيقي على الأرض"
+ ],
+ "look": "حلقة سلك على لوح ضغط.",
+ "how": "اصنع الفخ من ٤ خيوط و٢ حديد. حطه على الأرض في مكان بتمر منه الحيوانات، وارجع بعد شوية.",
+ "limit": "الفخ بيتحط على الأرض بس، ولازم يكون فوقه فاضي. ١٢ فخ في نفس الوقت، وكل فخ بيبص على دايرة ١.٦ بلوك حواليه مرة كل ثانية. الفخ بيشتغل مرة واحدة وبعدها بيتكسر، ومابيصطادش اللاعبين ولا القرويين. الحيوانات الكبيرة زي الحصان مابتتصطادش.",
+ "kb": 59,
+ "size": 60311,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v32/trapline-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v32/trapline-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v58.0.0/TFORGE_Trapline_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v32/trapline-cover.jpg"
 }]
+
 
 
 
