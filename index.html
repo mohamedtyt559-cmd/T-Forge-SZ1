@@ -1009,45 +1009,40 @@
   <div class="sb-wrap">
     <div class="sb-head">
       <h1>أرسل مودك لـ T FORGE</h1>
-      <p>عامل مود أو إضافة لماينكرافت بيدروك وعايزها تتنشر على الموقع؟ اختار الملف من جهازك واملأ البيانات. كل مود بيتراجع بإيدي قبل ما يظهر على الموقع، والملف نفسه بيتفحص قبل النشر.</p>
+      <p>عامل مود أو إضافة لماينكرافت بيدروك وعايزها تتنشر على الموقع؟ حط لينك الملف ولينك فحص VirusTotal واملأ البيانات. كل مود بيتراجع بإيدي قبل ما يظهر على الموقع، والملف نفسه بيتفحص قبل النشر.</p>
     </div>
 
-    <form class="panel sb-form" id="sb-form" novalidate method="POST" enctype="multipart/form-data" action="https://formsubmit.co/mohamedtyt559@gmail.com">
+    <form class="panel sb-form" id="sb-form" novalidate method="POST" target="tf_sub_sink" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSeamCkXdPRRXjifdqushnkRCJfbhLVr4FrmDY3uRcxGlfe1Mw/formResponse">
       <div class="sb-grid">
         <div class="sb-field">
           <label for="sb-name">اسمك</label>
-          <input id="sb-name" name="name" type="text" autocomplete="name" placeholder="الاسم اللي عايز يظهر مع المود">
+          <input id="sb-name" name="entry.381386076" type="text" autocomplete="name" placeholder="الاسم اللي عايز يظهر مع المود">
         </div>
         <div class="sb-field">
           <label for="sb-email">إيميلك</label>
-          <input id="sb-email" name="email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
+          <input id="sb-email" name="entry.1500226976" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
         </div>
         <div class="sb-field">
           <label for="sb-mod">اسم المود</label>
-          <input id="sb-mod" name="mod" type="text" placeholder="مثال: Vein Miner">
+          <input id="sb-mod" name="entry.1824540935" type="text" placeholder="مثال: Vein Miner">
         </div>
         <div class="sb-field">
           <label for="sb-desc">وصف قصير</label>
-          <textarea id="sb-desc" name="description" rows="3" maxlength="600" placeholder="المود بيعمل إيه في سطرين أو تلاتة"></textarea>
+          <textarea id="sb-desc" name="entry.944999322" rows="3" maxlength="600" placeholder="المود بيعمل إيه في سطرين أو تلاتة"></textarea>
         </div>
-        <div class="sb-field sb-file" id="sb-file-field">
-          <label for="sb-file">ملف المود — لازم يكون <span class="sb-ltr" dir="ltr">.mcaddon</span> أو <span class="sb-ltr" dir="ltr">.mcpack</span>، وأقصى حجم ١٠ ميجا</label>
-          <input id="sb-file" name="attachment" type="file" accept=".mcaddon,.mcpack" class="sb-input-file">
-          <label class="sb-pick" for="sb-file" id="sb-pick">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5"></path><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path></svg>
-            اختار الملف من جهازك
-          </label>
-          <div class="sb-fname" id="sb-fname">لسه مفيش ملف مختار.</div>
+        <div class="sb-field">
+          <label for="sb-file">لينك ملف المود — لازم يكون <span class="sb-ltr" dir="ltr">.mcaddon</span> أو <span class="sb-ltr" dir="ltr">.mcpack</span>، ولينك مفتوح لأي حد يفتحه</label>
+          <input id="sb-file" name="entry.1049587569" type="url" dir="ltr" placeholder="https://drive.google.com/...">
+        </div>
+        <div class="sb-field">
+          <label for="sb-vt">لينك فحص VirusTotal للملف — مطلوب</label>
+          <input id="sb-vt" name="entry.829248512" type="url" dir="ltr" placeholder="https://www.virustotal.com/gui/file/...">
         </div>
         <label class="sb-check" for="sb-own">
-          <input id="sb-own" name="own_work" type="checkbox">
+          <input id="sb-own" name="entry.1691628045" type="checkbox" value="أيوه، المود من شغلي">
           <span>أنا اللي عملت المود ده بنفسي، ومش منقول ولا معمول له إعادة تسمية من شغل حد تاني.</span>
         </label>
       </div>
-      <input type="hidden" name="_subject" value="T FORGE — مود جديد">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://mohamedtyt559-cmd.github.io/T-Forge-SZ1/#/thanks">
       <input type="text" name="_honey" id="sb-honey" class="sb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="sb-bar" id="sb-bar"><i id="sb-bar-fill"></i></div>
       <div class="sb-msg" id="sb-msg" role="status" aria-live="polite"></div>
@@ -1055,12 +1050,12 @@
         <button class="btn-primary" type="submit" id="sb-send">📤 ابعت المود</button>
         <a class="btn-ghost" href="#/">رجوع للكتالوج</a>
       </div>
-      <p class="sb-note">الملف والبيانات بيروحوا على إيميل صاحب الموقع. لو الإرسال فشل، ابعت الملف بنفسك على <a href="mailto:mohamedtyt559@gmail.com">mohamedtyt559@gmail.com</a>.</p>
+      <p class="sb-note">البيانات بتروح لصاحب الموقع في جدول بيراجعه بنفسه. لو حصلت مشكلة في الإرسال، ابعت على <a href="mailto:mohamedtyt559@gmail.com">mohamedtyt559@gmail.com</a>.</p>
     </form>
 
     <div class="panel">
       <h2>الفحص بيتم إزاي</h2>
-      <p>مفيش فحص فيروسات أوتوماتيك على الموقع. اللي بيحصل: تحقق من البيانات والملف قبل الإرسال، وبعدها مراجعة بإيدي لكل مود قبل النشر، وفتح الملف نفسه للتأكد إنه حزمة حقيقية شغالة.</p>
+      <p>الفحص بيتم قبل الإرسال: لازم تحط لينك فحص VirusTotal للملف نفسه، وأي طلب من غير لينك فحص مش بيتبعت. بعد كده صاحب الموقع بيراجع الفحص والملف بإيده قبل النشر، وبيحمّل الملف ويتأكد إنه حزمة حقيقية شغالة.</p>
     </div>
 
     <div class="panel">
@@ -1069,7 +1064,7 @@
         <li>أي مود منقول أو مأخوذ من شغل حد تاني من غير إذنه.</li>
         <li>حزم معمول لها إعادة تسمية وبتتقدّم كأنها شغل جديد.</li>
         <li>ملف مش بيفتح فعلاً كـ <span class="sb-ltr" dir="ltr">.mcaddon</span> أو <span class="sb-ltr" dir="ltr">.mcpack</span>.</li>
-        <li>ملف أكبر من ١٠ ميجا أو مش من نفس نوع الحزم.</li>
+        <li>لينك مش مفتوح للتحميل، أو طلب من غير لينك فحص VirusTotal.</li>
       </ul>
     </div>
   </div>
@@ -1084,8 +1079,9 @@
   <div class="sb-wrap">
     <div class="panel sb-thanks">
       <div class="sb-tick" aria-hidden="true">✅</div>
-      <h2>تم إرسال مودك</h2>
-      <p>شكراً! استلمنا طلبك وهنراجعه قبل النشر. لو محتاجين أي حاجة هنكلمك على الإيميل اللي كتبته.</p>
+      <h2>تم إرسال بياناتك</h2>
+      <p>شكراً! البيانات اتبعتت لصاحب الموقع، وهو بيراجع المود والفحص قبل النشر. لو محتاجين أي حاجة هنكلمك على الإيميل اللي كتبته.</p>
+      <p class="sb-note">لو حصلت مشكلة في الإرسال، ابعت على <a href="mailto:mohamedtyt559@gmail.com">mohamedtyt559@gmail.com</a>.</p>
       <p class="sb-note">لو عايز تبعت مود تاني، <a href="#/submit">ارجع للفورم</a>.</p>
     </div>
   </div>
@@ -2748,7 +2744,9 @@ setTimeout(seoAlt, 400);
 
 /* بوابة التحميل: خانة إيميل بس، والتحميل ما بيتعطلش أبدًا لو أي حاجة فشلت */
 const GATE_KEY = 'tforge_dl_email_v1';
-const GATE_URL = 'https://formsubmit.co/ajax/mohamedtyt559@gmail.com';
+const GATE_FORM = 'https://docs.google.com/forms/u/0/d/e/1FAIpQLScYYJ4DJyim2Eq6uau9-uAMSZDbRsNCac68zdGZZJEdAIHbcQ/formResponse';
+const GATE_E_EMAIL = 'entry.1019115281';
+const GATE_E_FILE = 'entry.423078192';
 function gateIsDl(a) {
   return !!(a && a.href && /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//.test(a.href));
 }
@@ -2756,20 +2754,38 @@ function gateLabel(u) {
   try { return decodeURIComponent(String(u).split('/').pop() || '').replace(/\.(mcaddon|mcpack|apk)$/i, '').replace(/^\d+-/, '').replace(/_/g, ' '); }
   catch (e) { return String(u); }
 }
+function gatePostForm(email, url) {
+  try {
+    const f = document.createElement('form');
+    f.method = 'POST';
+    f.action = GATE_FORM;
+    f.target = 'tf_gate_sink';
+    f.style.display = 'none';
+    [[GATE_E_EMAIL, email], [GATE_E_FILE, gateLabel(url)]].forEach(function (p) {
+      const i = document.createElement('input');
+      i.type = 'hidden'; i.name = p[0]; i.value = p[1];
+      f.appendChild(i);
+    });
+    if (!document.getElementById('tf_gate_sink')) {
+      const sink = document.createElement('iframe');
+      sink.id = 'tf_gate_sink'; sink.name = 'tf_gate_sink';
+      sink.setAttribute('aria-hidden', 'true');
+      sink.style.cssText = 'position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none';
+      document.body.appendChild(sink);
+    }
+    document.body.appendChild(f);
+    f.submit();
+    setTimeout(function () { try { f.remove(); } catch (e) {} }, 4000);
+  } catch (e) {}
+}
 function gateSend(email, url) {
   try {
-    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
-    if (ctl) setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 5000);
-    fetch(GATE_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        email: email, mod: gateLabel(url), file: url, page: location.href,
-        _subject: 'T FORGE download: ' + gateLabel(url), _template: 'table', _captcha: 'false'
-      }),
-      keepalive: true, credentials: 'omit', signal: ctl ? ctl.signal : undefined
-    }).catch(function () {});
-  } catch (e) {}
+    const data = new FormData();
+    data.append(GATE_E_EMAIL, email);
+    data.append(GATE_E_FILE, gateLabel(url));
+    fetch(GATE_FORM, { method: 'POST', mode: 'no-cors', body: data, keepalive: true })
+      .catch(function () { gatePostForm(email, url); });
+  } catch (e) { gatePostForm(email, url); }
 }
 function gateGo(url) {
   const a = document.createElement('a');
@@ -2863,7 +2879,7 @@ document.addEventListener('click', function (ev) {
 /* --------------------- صفحة إرسال المودات --------------------- */
 (function () {
   var MAIL = "mohamedtyt559@gmail.com";
-  var MAX_BYTES = 10 * 1024 * 1024;
+  var SUB_FORM = 'https://docs.google.com/forms/u/0/d/e/1FAIpQLSeamCkXdPRRXjifdqushnkRCJfbhLVr4FrmDY3uRcxGlfe1Mw/formResponse';
   var view = document.getElementById('view-submit');
   var thanks = document.getElementById('view-thanks');
   var form = document.getElementById('sb-form');
@@ -2872,8 +2888,8 @@ document.addEventListener('click', function (ev) {
   var btn = document.getElementById('sb-send');
   var bar = document.getElementById('sb-bar');
   var fill = document.getElementById('sb-bar-fill');
-  var fname = document.getElementById('sb-fname');
   var fileIn = document.getElementById('sb-file');
+  var vtIn = document.getElementById('sb-vt');
   var fab = document.getElementById('fab-add');
   if (fab) fab.addEventListener('click', function () { location.hash = '#/submit'; });
   var HOME_TITLE = document.title;
@@ -2925,47 +2941,49 @@ document.addEventListener('click', function (ev) {
   function say(kind, text) { msg.className = 'sb-msg show ' + kind; msg.textContent = text; }
   function clearMsg() { msg.className = 'sb-msg'; msg.textContent = ''; }
   function bad(el, on) { if (el) el.classList.toggle('bad', !!on); }
-  function fmtSize(n) {
-    if (n >= 1048576) return (Math.round(n / 104857.6) / 10) + ' ميجا';
-    return Math.max(1, Math.round(n / 1024)) + ' كيلو';
-  }
-
-  fileIn.addEventListener('change', function () {
-    bad(document.getElementById('sb-file-field'), false);
-    var f = fileIn.files && fileIn.files[0];
-    if (!f) { fname.textContent = 'لسه مفيش ملف مختار.'; return; }
-    fname.innerHTML = '';
-    fname.appendChild(document.createTextNode('الملف المختار: '));
-    var b = document.createElement('b');
-    b.textContent = f.name;
-    fname.appendChild(b);
-    fname.appendChild(document.createTextNode(' — ' + fmtSize(f.size)));
-  });
-
   function validate() {
     var name = document.getElementById('sb-name');
     var mail = document.getElementById('sb-email');
     var mod = document.getElementById('sb-mod');
     var desc = document.getElementById('sb-desc');
     var own = document.getElementById('sb-own');
-    var fileField = document.getElementById('sb-file-field');
-    [name, mail, mod, desc].forEach(function (el) { bad(el, false); });
-    bad(fileField, false);
+    var link = document.getElementById('sb-file');
+    var vt = document.getElementById('sb-vt');
+    [name, mail, mod, desc, link, vt].forEach(function (el) { bad(el, false); });
 
     var problems = [];
-    var f = fileIn.files && fileIn.files[0];
-    if (!f) { bad(fileField, true); problems.push('اختار ملف المود الأول.'); }
-    else {
-      if (!/\.(mcaddon|mcpack)$/i.test(f.name)) { bad(fileField, true); problems.push('الملف لازم يكون \u2066.mcaddon\u2069 أو \u2066.mcpack\u2069.'); }
-      else if (f.size > MAX_BYTES) { bad(fileField, true); problems.push('الملف أكبر من ١٠ ميجا، صغّره وجرّب تاني.'); }
-      else if (f.size === 0) { bad(fileField, true); problems.push('الملف فاضي، اختار ملف تاني.'); }
-    }
     if (!name.value.trim()) { bad(name, true); problems.push('اكتب اسمك.'); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim())) { bad(mail, true); problems.push('الإيميل مش مظبوط، اكتبه زي \u2066name@example.com\u2069.'); }
     if (!mod.value.trim()) { bad(mod, true); problems.push('اكتب اسم المود.'); }
     if (desc.value.trim().length < 10) { bad(desc, true); problems.push('اكتب وصف قصير للمود (١٠ حروف على الأقل).'); }
+    if (!/^https?:\/\/\S+\.\S+/.test(link.value.trim())) { bad(link, true); problems.push('حط لينك الملف، لازم يبدأ بـ \u2066https://\u2069 ويكون مفتوح لأي حد.'); }
+    if (!/^https?:\/\/\S*virustotal\.com\//i.test(vt.value.trim())) { bad(vt, true); problems.push('حط لينك فحص VirusTotal للملف.'); }
     if (!own.checked) problems.push('لازم تأكد إن المود من شغلك انت.');
     return problems;
+  }
+
+  function subPostForm(data) {
+    return new Promise(function (resolve) {
+      try {
+        if (!document.getElementById('tf_sub_sink')) {
+          var sink = document.createElement('iframe');
+          sink.id = 'tf_sub_sink'; sink.name = 'tf_sub_sink';
+          sink.setAttribute('aria-hidden', 'true');
+          sink.style.cssText = 'position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none';
+          document.body.appendChild(sink);
+        }
+        var f = document.createElement('form');
+        f.method = 'POST'; f.action = SUB_FORM; f.target = 'tf_sub_sink'; f.style.display = 'none';
+        data.forEach(function (v, k) {
+          var i = document.createElement('input');
+          i.type = 'hidden'; i.name = k; i.value = v;
+          f.appendChild(i);
+        });
+        document.body.appendChild(f);
+        f.submit();
+        setTimeout(function () { try { f.remove(); } catch (e) {} resolve(true); }, 3500);
+      } catch (e) { resolve(false); }
+    });
   }
 
   form.addEventListener('submit', function (ev) {
@@ -2980,35 +2998,27 @@ document.addEventListener('click', function (ev) {
       if (firstBad) { var inp = firstBad.querySelector('input, textarea'); (inp || firstBad).focus(); }
       return;
     }
-
-    // حالة الإرسال: الزرار يتقفل، سبينر، وشريط بيتحرك لحد ما الصفحة تروح لصفحة الشكر
-    var modName = document.getElementById('sb-mod').value.trim();
-    var subj = form.querySelector('input[name="_subject"]');
-    if (subj) subj.value = 'T FORGE — مود جديد: ' + modName;
+    var data = new FormData(form);
     btn.disabled = true;
-    btn.innerHTML = '<span class="sb-spin"></span>بنبعت الملف…';
+    btn.innerHTML = '<span class="sb-spin"></span>بنبعت…';
     bar.classList.add('on');
-    fill.style.width = '8%';
-    say('ok', 'بنرفع الملف، سيب الصفحة مفتوحة لحد ما تخلص.');
-    setTimeout(function () { fill.style.width = '35%'; }, 400);
-    setTimeout(function () { fill.style.width = '62%'; }, 1600);
-    setTimeout(function () { fill.style.width = '82%'; }, 4000);
-    setTimeout(function () {
-      if (!btn.disabled) return;
-      fill.style.width = '90%';
-      say('ok', 'الملف كبير شوية، استنى شوية كمان…');
-    }, 9000);
-    setTimeout(function () {
-      if (!btn.disabled) return;
-      btn.disabled = false;
-      btn.innerHTML = '📤 ابعت المود';
-      bar.classList.remove('on');
-      fill.style.width = '0%';
-      say('err', 'ما اتبعتش. جرّب تاني بعد شوية، أو ابعت الملف بنفسك على ' + MAIL + '.');
-    }, 45000);
-
-    // الإرسال العادي بالـ multipart — هو الطريق اللي بيتبعت فيه الملف فعلاً
-    HTMLFormElement.prototype.submit.call(form);
+    fill.style.width = '60%';
+    say('ok', 'بنسجّل البيانات…');
+    fetch(SUB_FORM, { method: 'POST', mode: 'no-cors', body: data })
+      .then(function () { return true; })
+      .catch(function () { return subPostForm(data); })
+      .then(function (ok) {
+        btn.disabled = false;
+        btn.innerHTML = '📤 ابعت المود';
+        bar.classList.remove('on');
+        fill.style.width = '0%';
+        if (ok === false) {
+          say('err', 'ما اتبعتش. جرّب تاني بعد شوية، أو ابعت على ' + MAIL + '.');
+          return;
+        }
+        clearMsg();
+        location.hash = '#/thanks';
+      });
   });
 
   window.addEventListener('pageshow', function (ev) {
