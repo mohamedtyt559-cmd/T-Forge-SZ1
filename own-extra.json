@@ -123,12 +123,13 @@
  "how": "اصنع الفخ من ٤ خيوط و٢ حديد. حطه على الأرض في مكان بتمر منه الحيوانات، وارجع بعد شوية.",
  "limit": "الفخ بيتحط على الأرض بس، ولازم يكون فوقه فاضي. ١٢ فخ في نفس الوقت، وكل فخ بيبص على دايرة ١.٦ بلوك حواليه مرة كل ثانية. الفخ بيشتغل مرة واحدة وبعدها بيتكسر، ومابيصطادش اللاعبين ولا القرويين. الحيوانات الكبيرة زي الحصان مابتتصطادش.",
  "kb": 59,
- "size": 60311,
+ "size": 60365,
  "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v32/trapline-icon.jpg",
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v32/trapline-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v58.0.0/TFORGE_Trapline_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v32/trapline-cover.jpg"
 }]
+
 
 
 
