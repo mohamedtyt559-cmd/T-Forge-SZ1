@@ -128,7 +128,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v32/trapline-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v58.0.0/TFORGE_Trapline_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v32/trapline-cover.jpg"
+},
+{
+ "slug": "sorting-wand",
+ "ar": "عصا الترتيب",
+ "en": "T FORGE SORTING WAND",
+ "tag": "تخزين",
+ "cat": "addons",
+ "line": "المخزن بيفضى نفسه في الصناديق الصح.",
+ "what": "استخدم العصا على الصندوق اللي فيه الحاجات المخلوطة، فبيبقى هو المخزن. الصناديق اللي حواليه في حدود ٦ بلوك بتتعلم لوحدها من اللي فيها: صندوق فيه حديد بيبقى صندوق خامات، وصندوق فيه خبز بيبقى صندوق أكل. بعد كده sneak + استخدام، والمخزن بيوزّع اللي فيه على الصناديق الصح. اللي مفيش له صندوق بيفضل مكانه، والعصا بتقولك فضل كام.",
+ "bullets": [
+  "المخزن بيفضى نفسه لوحده",
+  "الصناديق بتتعلم من اللي فيها",
+  "٦ بلوك حوالين المخزن",
+  "خامات، خشب، أكل، عدة، بلوكات",
+  "اللي مفيش له صندوق بيفضل مكانه",
+  "بيقولك فضل كام وسنة كام"
+ ],
+ "look": "عصا خشب في آخرها كريستالة.",
+ "how": "اصنعها من شظية أميثست و٢ عصاية. حط في كل صندوق حوالين المخزن نوع واحد الأول، وبعدين رتّب.",
+ "limit": "الترتيب بين الصناديق بس، مش من شنطة اللاعب. المخزن الواحد بيدوّر في ٦ بلوك حواليه و٣ بلوك فوق وتحت. الصندوق الفاضي مابيبقاش مقصد، لأن العصا بتعرف نوعه من اللي جواه، فحط في كل صندوق حاجة واحدة الأول. اللي مفيش له صندوق مطابق بيفضل في المخزن.",
+ "kb": 63,
+ "size": 64174,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v33/sorting-wand-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v33/sorting-wand-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v59.0.0/TFORGE_SortingWand_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v33/sorting-wand-cover.jpg"
 }]
+
 
 
 
