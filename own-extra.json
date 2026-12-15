@@ -154,7 +154,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v33/sorting-wand-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v59.0.0/TFORGE_SortingWand_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v33/sorting-wand-cover.jpg"
+},
+{
+ "slug": "greenhouse",
+ "ar": "الصوبة",
+ "en": "T FORGE GREENHOUSE",
+ "tag": "زراعة",
+ "cat": "addons",
+ "line": "سقّف زرعك بزجاج وهو هينمو أسرع.",
+ "what": "استخدم الوتد على الأرض عشان تعلّم صوبة (١٣×١٣ بلوك). بعد كده سقّف الزرع اللي جواها بزجاج: أول بلوك صلب فوق الزرع لو كان زجاج، الزرع بينمو مرحلة كل ٥ ثواني، يعني أسرع بكتير من الحقل العادي. لو السقف حجر أو أي حاجة تانية مش زجاج، مفيش تسريع. sneak + استخدام بيشيل الصوبات كلها. ٣ صوبات في نفس الوقت.",
+ "bullets": [
+  "١٣×١٣ بلوك للصوبة",
+  "الزرع تحت الزجاج بس هو اللي بيسرع",
+  "مرحلة كل ٥ ثواني",
+  "٣ صوبات في نفس الوقت",
+  "بيشتغل على القمح والجزر والبطاطس والبنجر",
+  "مابيخلقش زرع، بيسرّع اللي موجود"
+ ],
+ "look": "وتد خشب فوقه لوح زجاج.",
+ "how": "اصنع الوتد من ٤ زجاج و١ حديد و١ عصاية. علّم الأرض، وابني سقف زجاج فوق الزرع على ارتفاع قريب.",
+ "limit": "الزرع اللي أول بلوك صلب فوقه زجاج بس هو اللي بيتسرّع، والباقي بينمو عادي. كل صوبة بتسرّع ٦٤ زرعة في المرة الواحدة، فالصوبة الكبيرة بتتوزّع على كام مرة. مابيشملش الشجر ولا القصب ولا الفطر، ومابيخلقش زرع جديد. البذور والتربة والمية زي ما هي، التغيير في سرعة النمو بس.",
+ "kb": 59,
+ "size": 60753,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v34/greenhouse-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v34/greenhouse-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v60.0.0/TFORGE_Greenhouse_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v34/greenhouse-cover.jpg"
 }]
+
 
 
 
