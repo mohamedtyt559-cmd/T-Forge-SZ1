@@ -180,7 +180,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v34/greenhouse-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v60.0.0/TFORGE_Greenhouse_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v34/greenhouse-cover.jpg"
+},
+{
+ "slug": "herding-whistle",
+ "ar": "صفارة الراعي",
+ "en": "T FORGE HERDING WHISTLE",
+ "tag": "زراعة",
+ "cat": "addons",
+ "line": "انفخ فيها والحيوانات تمشي وراك.",
+ "what": "انفخ في الصفارة والحيوانات اللي في حدود ١٦ بلوك تبدأ تمشي ناحيتك: كل ثانيتين بتقرب خطوتين، وتقف لما تبقى قريبة منك، وبتوقف خالص بعد نص دقيقة. sneak + نفخ بيوقفهم على طول. البقر والغنم والخنازير والفراخ والأرانب والخيول والحمير والعنز واللاما بس، ١٢ حيوان في المرة.",
+ "bullets": [
+  "١٦ بلوك حواليك",
+  "نص دقيقة متابعة",
+  "١٢ حيوان في المرة",
+  "بتقف عند الحيطة",
+  "sneak بيوقفهم",
+  "الوحوش مابتتبعش"
+ ],
+ "look": "صفارة نحاس صغيرة.",
+ "how": "اصنعها من ٤ ذهب و٢ حديد. قف في المكان اللي عايز الحيوانات تروحه، وانفخ، وامشي قدامهم.",
+ "limit": "الحيوانات بتمشي خطوة خطوتين كل ثانيتين، مش بتلف حوالين الحيطة: لو الحيطة بينكم بتقف مكانها. ١٢ حيوان في المرة، ونص دقيقة بس وبعدها ترجع لحالها. مابتشتغلش على الوحوش ولا القرويين.",
+ "kb": 61,
+ "size": 62054,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v35/herding-whistle-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v35/herding-whistle-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v61.0.0/TFORGE_HerdingWhistle_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v35/herding-whistle-cover.jpg"
 }]
+
 
 
 
