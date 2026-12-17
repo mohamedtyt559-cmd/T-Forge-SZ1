@@ -206,7 +206,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v35/herding-whistle-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v61.0.0/TFORGE_HerdingWhistle_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v35/herding-whistle-cover.jpg"
+},
+{
+ "slug": "the-well",
+ "ar": "البيّارة",
+ "en": "T FORGE THE WELL",
+ "tag": "زراعة",
+ "cat": "addons",
+ "line": "مية واحدة تكفي حقل كامل.",
+ "what": "بص على بلوك مية واستخدم الوتد، فالمية دي بتبقى بير. كل الأرض الزراعية في حدود ١٢ بلوك حوالين البير بتفضل مبلولة على طول، يعني مابقاش لازم تحفر قناة مية كل ٤ سطور. ٣ آبار في نفس الوقت. لو المية اتشالت أو اتغيرت، البير بيسكت. sneak + استخدام بيشيل الآبار كلها.",
+ "bullets": [
+  "١٢ بلوك حوالين البير",
+  "الأرض بتفضل مبلولة",
+  "٣ آبار في نفس الوقت",
+  "لو المية نشفت البير بيقف",
+  "مابتزوّدش سرعة النمو",
+  "بيسيب المية زي ما هي"
+ ],
+ "look": "وتد خشب جنبه بلوك مية.",
+ "how": "اصنعه من ٦ عصايات و٣ خشب. حطه في بير أو أي مية جنب حقلك، والحقل كله هيفضل مروي.",
+ "limit": "البير بيسيب الأرض مبلولة بس، مابيسرّعش النمو ومابيزوّدش المحصول. البير بيمشي على بلوك مية واحد، فلو اتشال أو اتحوّل البير بيقف ومابيرويش. ٣ آبار بس، وكل بير ١٢ بلوك في الاتجاهات الأربعة، طبقتين فوق وتحت مستوى المية. قِسته على سيرفر حقيقي: البير الواحد بياخد حوالي ٢٢ مللي ثانية كل ٥ ثواني، فالتلاتة مع بعض حوالي ٦٥ مللي ثانية كل ٥ ثواني.",
+ "kb": 50,
+ "size": 51455,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v36/the-well-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v36/the-well-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v62.0.0/TFORGE_TheWell_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v36/the-well-cover.jpg"
 }]
+
 
 
 
