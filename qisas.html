@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07070d">
+<title>القصّاص</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  html,body{height:100%;background:#07070d;color:#e8e8f2;overflow:hidden;
+    font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+    -webkit-user-select:none;user-select:none;overscroll-behavior:none}
+  body{touch-action:manipulation}
+  #app{position:relative;height:100%;height:100dvh;max-width:520px;margin:0 auto;
+    display:flex;flex-direction:column;gap:6px;padding:8px 8px 10px}
+  /* CRT overlay */
+  #crt{position:fixed;inset:0;pointer-events:none;z-index:50;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.20) 0 1px,rgba(0,0,0,0) 1px 3px);
+    box-shadow:inset 0 0 90px rgba(0,0,0,.85);mix-blend-mode:multiply;opacity:.9}
+
+  /* ---- HUD ---- */
+  #hud{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  #lvlbadge{flex:0 0 auto;min-width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+    background:#141428;border:3px solid #2c2c46;color:#ffc233;font-weight:900;font-size:16px;
+    box-shadow:0 0 0 2px #000,inset 0 0 0 2px #0b0b16}
+  #goalbox{flex:1;min-width:0;background:#141428;border:3px solid #2c2c46;padding:4px 8px;
+    box-shadow:0 0 0 2px #000,inset 0 0 0 2px #0b0b16}
+  #goallabel{font-size:9px;letter-spacing:1px;color:#7d7da8;line-height:1.1}
+  #goaltext{font-size:12.5px;font-weight:800;color:#ffe08a;line-height:1.3;
+    text-shadow:1px 1px 0 #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #mute{flex:0 0 auto;width:34px;height:38px;background:#141428;border:3px solid #2c2c46;color:#9a9ac4;
+    font-size:14px;box-shadow:0 0 0 2px #000;font-family:inherit}
+
+  /* ---- panels ---- */
+  #panels{flex:0 0 auto;height:27vh;max-height:170px;min-height:112px;display:flex;gap:5px}
+  .panel{position:relative;flex:1;background:#101020;border:3px solid #2c2c46;
+    box-shadow:0 0 0 2px #000,inset 0 0 0 2px #08080f;overflow:hidden;transition:border-color .12s}
+  .panel canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+  .panel .num{position:absolute;top:1px;left:4px;font-size:9px;color:#4d4d75;pointer-events:none}
+  .panel.on{border-color:#ffc233;box-shadow:0 0 0 2px #000,0 0 14px rgba(255,194,51,.35)}
+  .panel.sel{border-color:#57d3ff}
+  .panel.done{border-color:#3d6b3d}
+
+  /* ---- caption ---- */
+  #caption{flex:0 0 auto;height:34px;display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;color:#9de2a8;text-align:center;line-height:1.2;
+    text-shadow:1px 1px 0 #000;padding:0 4px}
+  #caption.bad{color:#ff8a8a}
+  #caption.hint{color:#ffc233;font-weight:800}
+
+  /* ---- controls ---- */
+  #controls{flex:0 0 auto;display:flex;gap:6px}
+  button{font-family:inherit;cursor:pointer;border:3px solid #2c2c46;background:#1a1a30;color:#e8e8f2;
+    box-shadow:0 0 0 2px #000;font-weight:800;letter-spacing:0}
+  button:active{transform:translateY(2px)}
+  #play{flex:1;height:46px;font-size:16px;background:#1f5c2a;border-color:#39a04a;color:#d8ffd8;
+    text-shadow:1px 1px 0 #000}
+  #play[disabled]{background:#181826;border-color:#2a2a3e;color:#5a5a78;text-shadow:none}
+  #clear,#hint{flex:0 0 auto;width:62px;height:46px;font-size:12px}
+  #hint{background:#3a2c10;border-color:#a07a1a;color:#ffd96a}
+  .hide{display:none!important}
+
+  /* ---- cast ---- */
+  #cast{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+    grid-auto-rows:minmax(58px,1fr);overflow-y:auto;padding:2px 0 4px}
+  .slot{position:relative;background:#111120;border:3px solid #232338;box-shadow:0 0 0 2px #000;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0 3px;
+    transition:border-color .1s,background .1s;min-height:62px;overflow:hidden}
+  .slot canvas{display:block;flex:1 1 auto;width:100%;min-height:0;max-height:88px;
+    image-rendering:pixelated;image-rendering:crisp-edges}
+  .slot .nm{font-size:9.5px;color:#a9a9cc;font-weight:700;line-height:1;margin-top:1px}
+  .slot.pick{border-color:#57d3ff;background:#152838;box-shadow:0 0 0 2px #000,0 0 12px rgba(87,211,255,.4)}
+  .slot.used .nm{color:#6c6c92}
+  .slot.newborn{animation:pop .5s steps(4) 2}
+  @keyframes pop{0%{background:#2c3a15}50%{background:#5a7a1a}100%{background:#111120}}
+
+  /* ---- overlay ---- */
+  #overlay{position:fixed;inset:0;z-index:60;background:transparent;display:flex;
+    align-items:flex-end;justify-content:center;padding:14px;pointer-events:none}
+  #overlay::before{content:"";position:absolute;inset:auto 0 0 0;height:46%;
+    background:rgba(4,4,10,.72);pointer-events:none}
+  #card{position:relative;width:100%;max-width:340px;background:#12121f;border:4px solid #2c2c46;
+    box-shadow:0 0 0 3px #000,0 0 30px rgba(0,0,0,.9);padding:14px 14px 12px;text-align:center;
+    pointer-events:auto}
+  #cardTitle{font-size:20px;font-weight:900;color:#ffd54a;text-shadow:2px 2px 0 #000;margin-bottom:6px}
+  #cardGoal{font-size:12px;color:#9a9ac4;line-height:1.5;margin-bottom:14px}
+  #cardBtns{display:flex;flex-direction:column;gap:8px}
+  #cardBtns button{height:44px;font-size:15px}
+  #again{background:#1a1a30}
+  #next{background:#1f5c2a;border-color:#39a04a;color:#d8ffd8}
+  #toast{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:70;
+    background:#1a1a30;border:3px solid #ffc233;color:#ffd96a;font-size:11px;font-weight:800;
+    padding:6px 10px;max-width:90%;text-align:center;line-height:1.4;box-shadow:0 0 0 2px #000}
+</style>
+</head>
+<body>
+<div id="crt"></div>
+<div id="app">
+  <div id="hud">
+    <div id="lvlbadge">١</div>
+    <div id="goalbox">
+      <div id="goallabel">الهدف</div>
+      <div id="goaltext">—</div>
+    </div>
+    <button id="mute" aria-label="الصوت">♪</button>
+  </div>
+
+  <div id="panels">
+    <div class="panel" data-p="0"><canvas></canvas><span class="num">١</span></div>
+    <div class="panel" data-p="1"><canvas></canvas><span class="num">٢</span></div>
+    <div class="panel" data-p="2"><canvas></canvas><span class="num">٣</span></div>
+  </div>
+
+  <div id="caption">اختار شخصية وحطها في لوحة</div>
+
+  <div id="controls">
+    <button id="play" disabled>شغّل القصة</button>
+    <button id="clear">مسح</button>
+    <button id="hint" class="hide">تلميح</button>
+  </div>
+
+  <div id="cast"></div>
+</div>
+
+<div id="overlay" class="hide">
+  <div id="card">
+    <div id="cardTitle"></div>
+    <div id="cardGoal"></div>
+    <div id="cardBtns">
+      <button id="next">المستوى اللي بعده</button>
+      <button id="again">جرّب تاني</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   القصّاص — offline pixel story puzzle
+   No network, no fonts, no images. Everything drawn on canvas.
+   ============================================================ */
+
+/* ---------- palette ---------- */
+const C = {
+  k:'#12121d', skin:'#f2c79a', skinD:'#c78d5e', white:'#f2f2f7',
+  grey:'#9aa0b4', greyD:'#5a6076', gold:'#ffc233', goldD:'#b07d00',
+  purple:'#7a3fa8', purpleD:'#4a2168', red:'#d81e3a', redD:'#8a0f22',
+  green:'#57ae4a', greenD:'#2c6b2a', blue:'#3a6fd8', blueD:'#22407f',
+  brown:'#8a5a2b', brownD:'#4e3016', pink:'#e46aa8', pinkD:'#a03a6f',
+  hairGrey:'#d8d8e2', hairGold:'#e8c25a', hairBrown:'#8a5a2b'
+};
+
+/* ---------- characters ---------- */
+const CH = {
+  king:      {n:'الملك',    cloth:C.purple},
+  queen:     {n:'الملكة',   cloth:C.pink},
+  knight:    {n:'الفارس',   cloth:C.blue},
+  princess:  {n:'الأميرة',  cloth:C.pink},
+  witch:     {n:'الساحرة',  cloth:C.purpleD},
+  wolf:      {n:'الذئب',    cloth:C.greyD},
+  monster:   {n:'الوحش',    cloth:C.greenD},
+  devil:     {n:'الشيطان',  cloth:'#2b0f18'},
+  baby:      {n:'الطفل',    cloth:C.white},
+  corpse:    {n:'الجثة',    cloth:C.greyD},
+  detective: {n:'المحقق',   cloth:'#c9a97a'},
+  servant:   {n:'الخادم',   cloth:C.brown}
+};
+
+/* ---------- pixel art ---------- */
+function head(P, hair, skin){
+  skin = skin || C.skin;
+  P(5,3,6,6, skin);
+  P(5,2,6,2, hair);
+  P(4,3,1,5, hair); P(11,3,1,5, hair);
+  P(6,6,1,1, C.k);  P(9,6,1,1, C.k);
+  P(7,8,2,1, C.skinD);
+}
+function torso(P, cloth, dark){
+  P(4,10,8,7, cloth);
+  P(4,10,8,1, dark || cloth);
+  P(3,10,1,5, cloth); P(12,10,1,5, cloth);
+  P(4,17,3,2, C.k);   P(9,17,3,2, C.k);
+}
+
+const ART = {
+  king(P){
+    head(P, C.hairGrey);
+    P(5,9,6,2, C.hairGrey);            /* beard */
+    P(4,10,8,1, C.gold);
+    torso(P, C.purple, C.purpleD);
+    P(5,15,6,1, C.gold); P(6,12,4,3, C.gold); P(7,13,2,1, C.purpleD);
+    P(5,0,6,2, C.gold);                /* crown */
+    P(5,0,1,1, C.goldD); P(7,0,1,1, C.goldD); P(9,0,1,1, C.goldD); P(11,0,1,1, C.goldD);
+    P(8,1,1,1, C.red);
+  },
+  queen(P){
+    head(P, C.hairGold);
+    P(4,3,1,10, C.hairGold); P(11,3,1,10, C.hairGold);
+    P(4,0,2,2, C.gold); P(10,0,2,2, C.gold); P(5,1,6,1, C.gold); P(8,1,1,1, C.red);
+    torso(P, '#c2477f', '#8a2a58');
+    P(5,11,6,1, C.gold); P(5,15,6,1, '#8a2a58'); P(6,12,1,3, C.gold);
+  },
+  knight(P){
+    P(4,1,8,8, C.grey);                /* helm */
+    P(5,2,5,1, C.white);
+    P(5,6,6,1, C.k);                   /* visor */
+    P(7,0,2,2, C.red);                 /* plume */
+    P(4,9,8,1, C.greyD);
+    P(3,10,10,7, C.blue);
+    P(7,12,2,3, C.white);
+    P(13,6,1,9, C.white);              /* sword */
+    P(12,15,3,1, C.goldD);
+    P(4,17,3,2, C.greyD); P(9,17,3,2, C.greyD);
+  },
+  princess(P){
+    head(P, '#6b4423');
+    P(4,3,1,10, '#6b4423'); P(11,3,1,10, '#6b4423');
+    P(7,0,2,1, C.gold); P(8,1,1,1, C.red);
+    torso(P, '#ff9ec7', '#d9699c');
+    P(5,12,6,1, C.white); P(5,15,6,1, '#d9699c'); P(5,11,6,1, C.white);
+  },
+  witch(P){
+    P(5,4,6,5, '#8fbf6a');             /* green face */
+    P(6,6,1,1, C.k); P(9,6,1,1, C.k);
+    P(7,8,2,1, C.greenD);
+    P(5,8,1,1, '#6f9a4a');             /* wart */
+    P(7,0,2,1, C.purpleD); P(6,1,4,1, C.purpleD); P(5,2,6,1, C.purpleD);
+    P(3,3,10,1, C.purpleD); P(4,3,8,1, C.purple);
+    torso(P, C.purpleD, C.purple);
+    P(6,12,4,3, C.purple);
+  },
+  wolf(P){
+    P(2,11,9,6, C.grey);               /* body */
+    P(9,6,6,6, C.grey);                /* head */
+    P(9,4,2,3, C.greyD); P(13,4,2,3, C.greyD);
+    P(11,7,1,1, C.red);  P(13,7,1,1, C.red);
+    P(13,9,3,2, C.greyD); P(14,9,1,1, C.k);
+    P(14,11,1,1, C.white);
+    P(1,9,2,4, C.greyD);               /* tail */
+    P(3,17,2,2, C.greyD); P(8,17,2,2, C.greyD);
+    P(6,12,3,1, C.greyD);
+  },
+  monster(P){
+    P(4,8,8,10, C.green);              /* body */
+    P(4,2,8,7, C.green);               /* head */
+    P(4,0,2,3, C.greenD); P(10,0,2,3, C.greenD);
+    P(5,4,2,2, C.white);  P(9,4,2,2, C.white);
+    P(6,5,1,1, C.k);      P(9,5,1,1, C.k);
+    P(5,7,6,1, C.k);
+    P(6,7,1,1, C.white);  P(9,7,1,1, C.white);
+    P(3,9,1,7, C.greenD); P(12,9,1,7, C.greenD);
+    P(6,12,4,3, C.greenD);
+    P(5,18,2,2, C.greenD); P(9,18,2,2, C.greenD);
+  },
+  devil(P){
+    P(5,3,6,6, C.red);
+    P(5,2,6,1, C.redD);
+    P(6,6,1,1, C.gold); P(9,6,1,1, C.gold);
+    P(5,8,6,1, C.k);
+    P(6,8,1,1, C.white); P(9,8,1,1, C.white);
+    P(4,0,2,3, C.redD); P(10,0,2,3, C.redD);
+    P(4,10,8,7, '#2b0f18');
+    P(4,10,8,1, C.redD);
+    P(7,12,2,2, C.red);
+    P(3,10,1,5, '#2b0f18'); P(12,10,1,5, '#2b0f18');
+    P(15,13,1,1, C.red); P(14,14,1,2, C.red);
+    P(4,17,3,2, C.redD); P(9,17,3,2, C.redD);
+  },
+  baby(P){
+    P(6,6,4,4, C.skin);
+    P(7,5,2,1, C.hairBrown);
+    P(7,7,1,1, C.k); P(9,7,1,1, C.k);
+    P(7,9,2,1, C.skinD);
+    P(6,10,4,4, C.white);
+    P(5,11,1,2, C.skin); P(10,11,1,2, C.skin);
+    P(7,14,1,1, C.gold);
+  },
+  corpse(P){
+    P(2,13,9,1, C.grey);
+    P(2,14,9,4, C.skin);
+    P(10,12,4,4, C.skin);
+    P(11,13,1,1, C.k); P(13,13,1,1, C.k);
+    P(2,18,11,1, C.greyD);
+    P(4,15,5,1, C.greyD);
+  },
+  detective(P){
+    head(P, C.hairBrown);
+    P(4,0,8,2, C.brownD); P(3,2,10,1, C.brownD); P(5,1,6,1, C.brown);
+    torso(P, '#c9a97a', '#a08050');
+    P(7,10,2,7, '#a08050');
+    P(12,9,1,1, C.goldD); P(14,9,1,1, C.goldD);
+    P(13,8,1,1, C.white); P(13,10,1,1, C.white);
+    P(13,9,1,1, C.white);
+    P(14,11,1,2, C.brownD);
+  },
+  servant(P){
+    head(P, '#3a2a1a');
+    torso(P, C.brown, C.brownD);
+    P(6,12,4,4, C.white);
+    P(6,11,4,1, C.white);
+    P(12,11,3,1, C.greyD); P(13,10,1,1, C.gold);
+  }
+};
+
+function artFrog(P){
+  P(4,12,8,6, C.green);
+  P(4,9,3,3, C.green); P(9,9,3,3, C.green);
+  P(5,10,1,1, C.k);    P(10,10,1,1, C.k);
+  P(5,14,6,1, C.greenD);
+  P(3,17,2,2, C.greenD); P(11,17,2,2, C.greenD);
+  P(2,13,2,2, C.green); P(12,13,2,2, C.green);
+}
+function artDead(P, cloth){
+  P(2,13,9,1, C.greyD);
+  P(2,14,9,4, cloth);
+  P(10,12,4,4, C.skin);
+  P(11,13,1,1, C.k); P(13,13,1,1, C.k);
+  P(2,18,11,1, C.greyD);
+}
+
+function drawChar(ctx, id, x, y, u, st){
+  const P = (a,b,w,h,col)=>{
+    ctx.fillStyle = col;
+    ctx.fillRect(Math.round(x+a*u), Math.round(y+b*u), Math.ceil(w*u), Math.ceil(h*u));
+  };
+  if(id === 'princess' && st.frog){ artFrog(P); return; }
+  if(id === 'corpse' || !st.alive){ artDead(P, CH[id].cloth); return; }
+  ART[id](P);
+}
+
+/* ============================================================
+   SIMULATION
+   ============================================================ */
+const ORDER = ['king','queen','knight','princess','witch','wolf','monster','devil','baby','corpse','detective','servant'];
+const HUMANS = ['king','queen','princess','servant','detective','witch','baby'];
+
+function initState(){
+  const c = {};
+  for(const id in CH){
+    c[id] = {alive:true, frog:false, spouse:null, killer:null, wasFrog:false, taken:false, exists:true};
+  }
+  c.corpse.alive = false; c.corpse.killer = null;
+  c.baby.alive = false; c.baby.exists = false;
+  return {chars:c, murder:false, solved:false, killer:null, babyBorn:false};
+}
+function kill(S, id, by){
+  const c = S.chars[id];
+  if(!c.alive) return false;
+  c.alive = false; c.killer = by; S.murder = true;
+  return true;
+}
+function marry(S, a, b){
+  S.chars[a].spouse = b; S.chars[b].spouse = a;
+}
+
+function simulate(placements){
+  const S = initState();
+  const log = [];
+  const panels = placements.map(a => a.filter(Boolean));
+  const auto = [[],[],[]];
+  for(let p = 0; p < 3; p++){
+    const ids = panels[p];
+    const ev = [];
+    const has  = id => ids.includes(id);
+    const live = id => has(id) && S.chars[id].alive;
+
+    /* 1. الفارس يقتل الوحش والذئب */
+    if(live('knight')){
+      for(const beast of ['monster','wolf']){
+        if(live(beast) && kill(S, beast, 'knight')) ev.push({t:'kill', a:'knight', b:beast});
+      }
+    }
+    /* 2. الذئب ياكل الطفل */
+    if(live('wolf') && live('baby') && kill(S, 'baby', 'wolf')) ev.push({t:'kill', a:'wolf', b:'baby'});
+    /* 3. الوحش يقتل كل الناس */
+    if(live('monster')){
+      for(const h of HUMANS){
+        if(live(h) && kill(S, h, 'monster')) ev.push({t:'kill', a:'monster', b:h});
+      }
+    }
+    /* 4. الساحرة تلعن الأميرة */
+    if(live('witch') && live('princess') && !live('knight') && !S.chars.princess.frog){
+      S.chars.princess.frog = true; S.chars.princess.wasFrog = true;
+      ev.push({t:'frog', a:'witch', b:'princess'});
+    }
+    /* 5. الفارس يفك اللعنة */
+    if(live('knight') && live('princess') && S.chars.princess.frog){
+      S.chars.princess.frog = false;
+      ev.push({t:'kiss', a:'knight', b:'princess'});
+    }
+    /* 6. الشيطان ياخد روح أول واحد مات في اللوحة */
+    const died = ev.filter(e => e.t === 'kill').map(e => e.b);
+    if(has('devil') && died.length && !S.chars.devil.spouse){
+      const d = died[0];
+      S.chars.devil.spouse = d; S.chars[d].taken = true;
+      ev.push({t:'devil', a:'devil', b:d});
+    }
+    /* 7. الجواز */
+    if(live('king') && live('queen') && !S.chars.king.spouse && !S.chars.queen.spouse){
+      marry(S,'king','queen'); ev.push({t:'marry', a:'king', b:'queen'});
+    }
+    if(live('knight') && live('princess') && !S.chars.knight.spouse && !S.chars.princess.spouse && !S.chars.princess.frog){
+      marry(S,'knight','princess'); ev.push({t:'marry', a:'knight', b:'princess'});
+    }
+    if(live('queen') && live('servant') && !live('king') && !S.chars.queen.spouse && !S.chars.servant.spouse){
+      marry(S,'queen','servant'); ev.push({t:'marry', a:'servant', b:'queen'});
+    }
+    /* 8. المحقق */
+    const bodies = ids.filter(id => !S.chars[id].alive);
+    if(live('detective') && bodies.length){
+      const b = bodies.find(id => S.chars[id].killer);
+      if(b){ S.solved = true; S.killer = S.chars[b].killer; ev.push({t:'solve', a:'detective', b}); }
+      else ev.push({t:'nosolve', a:'detective'});
+    }
+    /* 9. الطفل بيتولد */
+    if(ev.some(e => e.t === 'marry' && (e.a === 'king' || e.b === 'king')) && !S.babyBorn){
+      S.babyBorn = true; S.chars.baby.exists = true; S.chars.baby.alive = true;
+      ev.push({t:'born', next:p+1});
+      if(p < 2 && !panels[p+1].includes('baby')){ panels[p+1].push('baby'); auto[p+1].push('baby'); }
+    }
+    log.push({ids:ids.slice(), ev});
+  }
+  return {S, log, panels, auto};
+}
+
+/* ============================================================
+   LEVELS
+   ============================================================ */
+const LEVELS = [
+  { goal:'الملك والملكة يتجوزوا',
+    hint:'حط الملك والملكة في نفس اللوحة.',
+    sol:[['king','queen'],[],[]],
+    ok:s => s.chars.queen.spouse === 'king' },
+
+  { goal:'الفارس يتجوز الأميرة',
+    hint:'الفارس والأميرة لوحدهم في لوحة.',
+    sol:[['knight','princess'],[],[]],
+    ok:s => s.chars.princess.spouse === 'knight' },
+
+  { goal:'الأميرة تتحول لضفدع',
+    hint:'الساحرة مع الأميرة، من غير الفارس.',
+    sol:[['witch','princess'],[],[]],
+    ok:s => s.chars.princess.frog },
+
+  { goal:'الملكة تتجوز الخادم',
+    hint:'الملكة والخادم لوحدهم. أبعد الملك.',
+    sol:[['queen','servant'],[],[]],
+    ok:s => s.chars.queen.spouse === 'servant' },
+
+  { goal:'الأميرة ترجع آدمية بعد اللعنة',
+    hint:'لوحة ١: الساحرة والأميرة. لوحة ٢: الفارس والأميرة.',
+    sol:[['witch','princess'],['knight','princess'],[]],
+    ok:s => s.chars.princess.wasFrog && !s.chars.princess.frog && s.chars.princess.alive },
+
+  { goal:'الشيطان يتجوز الملك',
+    hint:'الوحش يقتل الملك، والشيطان في نفس اللوحة.',
+    sol:[['king','monster','devil'],[],[]],
+    ok:s => s.chars.devil.spouse === 'king' },
+
+  { goal:'الذئب ياكل الطفل',
+    hint:'لوحة ١: الملك والملكة يجيبوا طفل. لوحة ٢: الذئب مع الطفل.',
+    sol:[['king','queen'],['wolf','baby'],[]],
+    ok:s => s.chars.baby.exists && !s.chars.baby.alive },
+
+  { goal:'الفارس ينقذ الطفل من الذئب',
+    hint:'لوحة ١: جواز. لوحة ٢: الفارس والذئب والطفل.',
+    sol:[['king','queen'],['knight','wolf','baby'],[]],
+    ok:s => s.chars.baby.exists && s.chars.baby.alive && !s.chars.wolf.alive },
+
+  { goal:'المحقق يعرف مين القاتل',
+    hint:'لوحة ١: الوحش يقتل. لوحة ٢: المحقق مع الملك الميت.',
+    sol:[['king','monster'],['detective','king'],[]],
+    ok:s => s.solved === true },
+
+  { goal:'الشيطان يتجوز الأميرة',
+    hint:'الوحش يقتل الأميرة، والشيطان معاهم.',
+    sol:[['princess','monster','devil'],[],[]],
+    ok:s => s.chars.devil.spouse === 'princess' },
+
+  { goal:'الشيطان يتجوز الأميرة الملعونة',
+    hint:'لوحة ١: الساحرة تلعن. لوحة ٢: الوحش والشيطان والأميرة.',
+    sol:[['witch','princess'],['princess','monster','devil'],[]],
+    ok:s => s.chars.devil.spouse === 'princess' && s.chars.princess.wasFrog },
+
+  { goal:'الملك يموت، الشيطان يتجوزه، والملكة تتجوز الخادم',
+    hint:'لوحة ١: الوحش والشيطان والملك. لوحة ٢: الملكة والخادم.',
+    sol:[['king','monster','devil'],['queen','servant'],[]],
+    ok:s => !s.chars.king.alive && s.chars.devil.spouse === 'king' && s.chars.queen.spouse === 'servant' }
+];
+
+/* ============================================================
+   GAME
+   ============================================================ */
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ar = n => String(n).split('').map(d => AR[+d]).join('');
+
+const $ = s => document.querySelector(s);
+const el = {
+  lvl:$('#lvlbadge'), goal:$('#goaltext'), cap:$('#caption'),
+  panels:[...document.querySelectorAll('.panel')],
+  play:$('#play'), clear:$('#clear'), hint:$('#hint'), cast:$('#cast'),
+  overlay:$('#overlay'), cardTitle:$('#cardTitle'), cardGoal:$('#cardGoal'),
+  next:$('#next'), again:$('#again'), mute:$('#mute')
+};
+
+const G = {
+  level:0,
+  panels:[[],[],[]],
+  sel:null,
+  fails:0,
+  playing:false,
+  view:null,
+  steps:[],
+  t0:0,
+  stepIdx:0,
+  cap:'',
+  fx:[],
+  extra:{},          /* panel -> extra chars (newborn) */
+  lastS:null,
+  sound:true
+};
+
+/* ---------- audio (tiny square bleeps) ---------- */
+let AC = null;
+function beep(freq, dur, type, vol){
+  if(!G.sound) return;
+  try{
+    if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'square';
+    o.frequency.value = freq;
+    g.gain.value = vol || 0.045;
+    o.connect(g); g.connect(AC.destination);
+    const t = AC.currentTime;
+    g.gain.setValueAtTime(g.gain.value, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.start(t); o.stop(t + dur);
+  }catch(e){}
+}
+
+/* ---------- progress ---------- */
+function loadProgress(){
+  try{ const v = +localStorage.getItem('qisas.lvl') || 0; return Math.max(0, Math.min(LEVELS.length-1, v)); }
+  catch(e){ return 0; }
+}
+function saveProgress(n){ try{ localStorage.setItem('qisas.lvl', String(n)); }catch(e){} }
+
+/* ---------- rendering ---------- */
+function fitCanvas(cv){
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+  if(cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+  return {w, h, dpr};
+}
+
+function drawPanel(p, now){
+  const cv = el.panels[p].querySelector('canvas');
+  const {w, h} = fitCanvas(cv);
+  const ctx = cv.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0,0,w,h);
+
+  /* background: dark room with floor line */
+  ctx.fillStyle = '#0c0c16';
+  ctx.fillRect(0,0,w,h);
+  const floorY = h * 0.82;
+  ctx.fillStyle = '#141426';
+  ctx.fillRect(0, floorY, w, h - floorY);
+  ctx.fillStyle = '#1e1e34';
+  for(let x = 0; x < w; x += 8){ ctx.fillRect(x, floorY, 4, 1); }
+
+  const ids = (G.view && (G.playing || G.finalView)) ? viewIds(p) : G.panels[p];
+  const n = ids.length;
+
+  if(n === 0){
+    /* empty marker */
+    ctx.fillStyle = '#22223a';
+    const s = Math.min(w, h) * 0.16;
+    ctx.fillRect(w/2 - s, h/2 - s, s*2, s*2);
+    ctx.fillStyle = '#0c0c16';
+    ctx.fillRect(w/2 - s*0.12, h/2 - s*0.7, s*0.24, s*1.4);
+    ctx.fillRect(w/2 - s*0.7, h/2 - s*0.12, s*1.4, s*0.24);
+    return;
+  }
+
+  const unit = Math.min((h * 0.72) / 20, (w * 0.92) / (n * 18));
+  const totalW = n * 16 * unit + (n-1) * 2 * unit;
+  let x = (w - totalW) / 2;
+  const baseY = floorY - 19 * unit;
+
+  for(let i = 0; i < n; i++){
+    const id = ids[i];
+    const st = (G.view && (G.playing || G.finalView)) ? G.view.chars[id] : liveState(id);
+    const bob = Math.sin(now/520 + i * 1.7) * unit * 0.35;
+    const shake = (G.playing && G.shake && G.shake[id] > now) ? (Math.random()-0.5) * unit * 1.2 : 0;
+    drawChar(ctx, id, x + shake, baseY + bob, unit, st);
+    if(st && st.frog && id === 'princess'){ /* frog drawn already */ }
+    x += 18 * unit;
+  }
+
+  /* effects */
+  for(const f of G.fx){
+    if(f.p !== p) continue;
+    const age = (now - f.t) / 1000;
+    if(age < 0 || age > 1.4) continue;
+    drawFx(ctx, f, age, w, h, unit, ids);
+  }
+  /* keep fx list small */
+  if(G.fx.length > 24) G.fx = G.fx.filter(f => now - f.t < 1600);
+}
+
+function viewIds(p){
+  const src = (G.playPanels && (G.playing || G.finalView)) ? G.playPanels[p] : G.panels[p];
+  const ids = src.filter(Boolean);
+  const extra = G.extra[p] || [];
+  return ids.concat(extra.filter(id => !ids.includes(id)));
+}
+
+function liveState(id){
+  return G.live ? G.live.chars[id] : {alive:true, frog:false};
+}
+
+function drawFx(ctx, f, age, w, h, unit, ids){
+  const idx = Math.max(0, ids.indexOf(f.b));
+  const n = Math.max(1, ids.length);
+  const totalW = n * 16 * unit + (n-1) * 2 * unit;
+  const cx = (w - totalW)/2 + idx * 18 * unit + 8 * unit;
+  const topY = h * 0.82 - 19 * unit;
+  const rise = age * 26;
+  const alpha = Math.max(0, 1 - age/1.3);
+  ctx.globalAlpha = alpha;
+
+  if(f.type === 'heart' || f.type === 'marry'){
+    for(let k = 0; k < 3; k++){
+      const q = Math.max(1, unit * 0.6);
+      const hx = cx - q*1.5 + k * q*1.6 + Math.sin(age*4 + k) * q;
+      const hy = topY - q - rise - k * q*1.4;
+      ctx.fillStyle = '#ff5a8a';
+      ctx.fillRect(hx, hy, q*1.2, q*1.2);
+      ctx.fillRect(hx-q*0.6, hy+q*0.6, q*2.4, q*1.2);
+      ctx.fillRect(hx-q*0.6, hy+q*1.8, q*2.4, q*0.9);
+      ctx.fillStyle = '#ff9ab5';
+      ctx.fillRect(hx, hy, q*0.6, q*0.6);
+    }
+  } else if(f.type === 'skull'){
+    const q = Math.max(1, unit * 0.55);
+    ctx.fillStyle = '#e8e8f2';
+    const sx = cx - q*2.5, sy = topY - q*5 - rise;
+    ctx.fillRect(sx, sy, q*5, q*4);
+    ctx.fillStyle = '#12121d';
+    ctx.fillRect(sx+q, sy+q, q, q); ctx.fillRect(sx+q*3, sy+q, q, q);
+    ctx.fillRect(sx+q*1.5, sy+q*3, q*2, q);
+    ctx.fillStyle = '#e8e8f2';
+    ctx.fillRect(sx+q*0.5, sy+q*4.5, q*4, q);
+  } else if(f.type === 'stars'){
+    for(let k = 0; k < 5; k++){
+      const a = age * 6 + k * 1.3;
+      const sx = cx + Math.cos(a) * (8 + age*10);
+      const sy = topY + 8 + Math.sin(a) * (6 + age*6);
+      ctx.fillStyle = k % 2 ? '#ffd54a' : '#57d3ff';
+      ctx.fillRect(sx, sy, 3, 3);
+    }
+  } else if(f.type === 'flame'){
+    for(let k = 0; k < 4; k++){
+      const q = Math.max(1, unit * 0.5);
+      const fx2 = cx - q*3 + k * q*2;
+      const fh = q*2 + Math.abs(Math.sin(age*9 + k)) * q*4;
+      ctx.fillStyle = k % 2 ? '#ff8a2b' : '#ffd54a';
+      ctx.fillRect(fx2, topY + q*9 - fh, q, fh);
+    }
+  } else if(f.type === 'glint'){
+    ctx.fillStyle = '#57d3ff';
+    const s = 3 + Math.abs(Math.sin(age*10)) * 3;
+    ctx.fillRect(cx - s/2, topY - 6, s, s);
+  } else if(f.type === 'poof'){
+    for(let k = 0; k < 6; k++){
+      const a = k * 1.05;
+      ctx.fillStyle = k % 2 ? '#9aa0b4' : '#f2f2f7';
+      ctx.fillRect(cx + Math.cos(a)*(6+age*14) - 2, topY + 8 + Math.sin(a)*(6+age*10), 4, 4);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* main loop */
+let lastT = 0;
+function loop(now){
+  requestAnimationFrame(loop);
+  if(G.playing) advance(now);
+  for(let p = 0; p < 3; p++) drawPanel(p, now);
+}
+
+/* ---------- UI build ---------- */
+function buildCast(){
+  el.cast.innerHTML = '';
+  const list = castList();
+  for(const id of list){
+    const d = document.createElement('div');
+    d.className = 'slot';
+    d.dataset.id = id;
+    const cv = document.createElement('canvas');
+    d.appendChild(cv);
+    const nm = document.createElement('div');
+    nm.className = 'nm';
+    nm.textContent = CH[id].n;
+    d.appendChild(nm);
+    d.addEventListener('click', () => pick(id));
+    el.cast.appendChild(d);
+  }
+  drawCast();
+}
+
+function castList(){
+  const list = ORDER.filter(id => G.avail.includes(id));
+  return list;
+}
+
+function drawCast(){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  for(const slot of el.cast.children){
+    const id = slot.dataset.id;
+    const cv = slot.querySelector('canvas');
+    const box = fitCanvas(cv);
+    const w = box.w, h = box.h;
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0,0,w,h);
+    const u = Math.min(w/16, h/20);
+    const st = G.live ? G.live.chars[id] : {alive:true, frog:false};
+    drawChar(ctx, id, (w - 16*u)/2, (h - 20*u)/2, u, st);
+    slot.classList.toggle('pick', G.sel === id);
+    slot.classList.toggle('used', placedCount(id) > 0);
+  }
+}
+
+function placedCount(id){
+  return G.panels.reduce((n,p) => n + (p.includes(id) ? 1 : 0), 0);
+}
+
+/* ---------- interactions ---------- */
+function pick(id){
+  if(G.playing) return;
+  beep(520, .05);
+  G.sel = (G.sel === id) ? null : id;
+  el.cap.className = '';
+  el.cap.textContent = G.sel ? ('فين تحط ' + CH[id].n + '؟') : 'اختار شخصية وحطها في لوحة';
+  drawCast();
+}
+
+function place(p){
+  if(G.playing) return;
+  if(!G.sel) return;
+  const arr = G.panels[p];
+  if(arr.includes(G.sel)){ /* already there: remove */
+    G.panels[p] = arr.filter(x => x !== G.sel);
+    beep(300, .06);
+  } else {
+    if(arr.length >= 3){ toast('اللوحة بتاخد ٣ بس'); beep(180,.08); return; }
+    arr.push(G.sel);
+    beep(660, .06);
+  }
+  G.sel = null;
+  el.cap.className = '';
+  el.cap.textContent = 'شغّل القصة لما تخلص';
+  updatePlay();
+  drawCast();
+}
+
+function toast(msg){
+  let t = document.getElementById('toast');
+  if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg;
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.remove(), 1600);
+}
+
+function updatePlay(){
+  el.play.disabled = G.panels.every(p => p.length === 0) || G.playing;
+}
+
+/* ---------- playback ---------- */
+function buildSteps(){
+  const {S, log, panels} = simulate(G.panels);
+  const steps = [];
+  let t = 0;
+  for(let p = 0; p < 3; p++){
+    if(G.panels[p].length === 0) continue;
+    steps.push({t, type:'panel', p});
+    t += 420;
+    for(const e of log[p].ev){
+      steps.push({t, type:'event', p, e});
+      t += 780;
+    }
+  }
+  steps.push({t: t + 300, type:'end'});
+  return {steps, S, panels};
+}
+
+function startPlay(){
+  if(G.playing) return;
+  const {steps, S, panels} = buildSteps();
+  clearTimeout(G.capTimer);
+  G.steps = steps; G.stepIdx = 0; G.playing = true;
+  G.view = initState();
+  G.finalView = false;
+  G.playPanels = panels;
+  G.extra = {}; G.fx = []; G.live = null;
+  G.start = performance.now();
+  G.final = S;
+  el.play.disabled = true;
+  el.cap.className = '';
+  el.cap.textContent = '...';
+  for(const p of el.panels) p.classList.remove('on','done');
+  beep(440, .07);
+}
+
+function advance(now){
+  const el2 = now - G.start;
+  while(G.stepIdx < G.steps.length && G.steps[G.stepIdx].t <= el2){
+    const s = G.steps[G.stepIdx++];
+    applyStep(s);
+  }
+  if(el2 > G.steps[G.steps.length-1].t + 500) finish();
+}
+
+function applyStep(s){
+  if(s.type === 'panel'){
+    el.panels.forEach((p,i) => p.classList.toggle('on', i === s.p));
+    G.cap = '';
+  } else if(s.type === 'event'){
+    const e = s.e, V = G.view.chars;
+    const name = id => CH[id].n;
+    if(e.t === 'kill'){
+      V[e.b].alive = false; V[e.b].killer = e.a;
+      G.shake = G.shake || {}; G.shake[e.b] = performance.now() + 320;
+      G.fx.push({p:s.p, b:e.b, type:'skull', t:performance.now()});
+      G.cap = (e.a === 'wolf') ? 'الذئب أكل ' + name(e.b) : (name(e.a) + ' قتل ' + name(e.b));
+      beep(160, .14, 'sawtooth', .06);
+    } else if(e.t === 'frog'){
+      V[e.b].frog = true; V[e.b].wasFrog = true;
+      G.fx.push({p:s.p, b:e.b, type:'stars', t:performance.now()});
+      G.cap = 'الساحرة لعنت ' + name(e.b);
+      beep(300, .18, 'triangle', .05);
+    } else if(e.t === 'kiss'){
+      V[e.b].frog = false;
+      G.fx.push({p:s.p, b:e.b, type:'heart', t:performance.now()});
+      G.cap = 'الفارس فك اللعنة';
+      beep(760, .12, 'square', .05);
+    } else if(e.t === 'marry'){
+      V[e.a].spouse = e.b; V[e.b].spouse = e.a;
+      G.fx.push({p:s.p, b:e.b, type:'marry', t:performance.now()});
+      G.fx.push({p:s.p, b:e.a, type:'marry', t:performance.now()});
+      G.cap = name(e.a) + ' اتجوز ' + name(e.b);
+      beep(880, .12, 'square', .05);
+      setTimeout(() => beep(1040, .12, 'square', .05), 120);
+    } else if(e.t === 'devil'){
+      V[e.b].taken = true; V.devil.spouse = e.b;
+      G.fx.push({p:s.p, b:e.b, type:'flame', t:performance.now()});
+      G.cap = 'الشيطان خد روح ' + name(e.b);
+      beep(120, .2, 'sawtooth', .06);
+    } else if(e.t === 'born'){
+      V.baby.exists = true; V.baby.alive = true;
+      if(!G.avail.includes('baby')){ G.avail.push('baby'); buildCast(); }
+      const np = e.next;
+      if(np < 3){
+        G.fx.push({p:np, b:'baby', type:'stars', t:performance.now() + 450});
+        G.cap = 'اتولد طفل!';
+      } else G.cap = 'اتولد طفل!';
+      beep(980, .1, 'square', .05);
+    } else if(e.t === 'solve'){
+      G.fx.push({p:s.p, b:e.a, type:'glint', t:performance.now()});
+      G.cap = 'المحقق عرف القاتل: ' + name(V[e.b].killer || e.b);
+      beep(700, .1, 'square', .05);
+    } else if(e.t === 'nosolve'){
+      G.cap = 'المحقق مش لاقي قاتل';
+      beep(200, .1, 'square', .04);
+    }
+    el.cap.textContent = G.cap;
+  }
+}
+
+function finish(){
+  G.playing = false;
+  G.finalView = true;
+  const S = G.final;
+  const lvl = LEVELS[G.level];
+  const ok = lvl.ok(S);
+  for(const p of el.panels) p.classList.remove('on');
+  if(ok){
+    el.cap.className = '';
+    el.cap.textContent = 'الهدف اتحقق!';
+    beep(660,.1); setTimeout(()=>beep(880,.1),110); setTimeout(()=>beep(1180,.16),220);
+    G.live = S; drawCast();
+    saveProgress(Math.min(LEVELS.length-1, G.level + 1));
+    showCard(true);
+  } else {
+    G.fails++;
+    el.cap.className = 'bad';
+    el.cap.textContent = 'الهدف لسه ما اتحققش';
+    beep(220,.16,'square',.05);
+    G.live = S; drawCast();
+    if(G.fails >= 3){
+      el.hint.classList.remove('hide');
+      showHint();
+    }
+    clearTimeout(G.capTimer);
+    G.capTimer = setTimeout(() => { if(!G.playing) { el.cap.className=''; el.cap.textContent='عدّل وجرّب تاني'; } }, 1400);
+  }
+  updatePlay();
+}
+
+function showHint(){
+  const lvl = LEVELS[G.level];
+  el.cap.className = 'hint';
+  el.cap.textContent = 'تلميح: ' + lvl.hint;
+}
+
+function showCard(win){
+  el.cardTitle.textContent = win ? 'خلصت اللوحة!' : 'مش ماشية';
+  el.cardGoal.textContent = LEVELS[G.level].goal;
+  el.next.classList.toggle('hide', !win || G.level >= LEVELS.length-1);
+  el.again.textContent = win ? 'شوفها تاني' : 'رجّع الشخصيات';
+  el.overlay.classList.remove('hide');
+}
+
+/* ---------- level load ---------- */
+function loadLevel(i, keepFails){
+  G.level = Math.max(0, Math.min(LEVELS.length-1, i));
+  G.panels = [[],[],[]];
+  G.sel = null; G.playing = false; G.view = null; G.finalView = false; G.playPanels = null;
+  G.extra = {}; G.fx = []; G.live = null;
+  G.steps = []; G.stepIdx = 0;
+  if(!keepFails) G.fails = 0;
+  const lvl = LEVELS[G.level];
+  el.lvl.textContent = ar(G.level + 1);
+  el.goal.textContent = lvl.goal;
+  el.cap.className = '';
+  el.cap.textContent = 'اختار شخصية وحطها في لوحة';
+  el.hint.classList.toggle('hide', G.fails < 3);
+  el.overlay.classList.add('hide');
+  G.avail = ORDER.filter(id => id !== 'baby');
+  buildCast();
+  updatePlay();
+  for(const p of el.panels) p.classList.remove('on','done','sel');
+}
+
+/* ---------- wiring ---------- */
+el.panels.forEach((p,i) => p.addEventListener('click', () => place(i)));
+el.play.addEventListener('click', () => { if(!G.playing) startPlay(); });
+el.clear.addEventListener('click', () => {
+  if(G.playing) return;
+  G.panels = [[],[],[]]; G.sel = null; G.fx = []; G.live = null;
+  G.view = null; G.finalView = false; G.playPanels = null;
+  el.cap.className = ''; el.cap.textContent = 'اختار شخصية وحطها في لوحة';
+  updatePlay(); drawCast(); beep(280,.06);
+});
+el.hint.addEventListener('click', showHint);
+el.next.addEventListener('click', () => {
+  el.overlay.classList.add('hide');
+  if(G.level < LEVELS.length-1) loadLevel(G.level+1);
+});
+el.again.addEventListener('click', () => {
+  el.overlay.classList.add('hide');
+  G.panels = [[],[],[]]; G.sel = null; G.live = null; G.fx = [];
+  G.view = null; G.finalView = false; G.playPanels = null;
+  el.cap.className = ''; el.cap.textContent = 'اختار شخصية وحطها في لوحة';
+  updatePlay(); drawCast();
+});
+el.mute.addEventListener('click', () => {
+  G.sound = !G.sound;
+  el.mute.textContent = G.sound ? '♪' : '×';
+  el.mute.style.color = G.sound ? '#9a9ac4' : '#5a5a78';
+  if(G.sound) beep(600,.08);
+});
+window.addEventListener('resize', () => { drawCast(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden && G.playing){ /* keep state */ } });
+
+/* ---------- boot ---------- */
+function boot(){
+  const q = new URLSearchParams(location.search);
+  const lv = q.get('lvl');
+  loadLevel(lv ? (+lv - 1) : loadProgress());
+  requestAnimationFrame(loop);
+  /* test hook: ?lvl=3&auto=1 pre-places the intended solution and plays it */
+  if(q.get('auto') === '1'){
+    const sol = LEVELS[G.level].sol;
+    G.panels = sol.map(a => a.slice());
+    updatePlay(); drawCast();
+    setTimeout(startPlay, 60);
+  }
+  if(q.get('skip') === '1'){
+    /* jump straight to the end of playback for screenshots */
+    setTimeout(() => { while(G.playing && G.stepIdx < G.steps.length){ applyStep(G.steps[G.stepIdx++]); } if(G.playing) finish(); }, 900);
+  }
+}
+boot();
+</script>
+</body>
+</html>
