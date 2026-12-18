@@ -232,7 +232,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v36/the-well-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v62.0.0/TFORGE_TheWell_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v36/the-well-cover.jpg"
+},
+{
+ "slug": "sentry-post",
+ "ar": "برج الحراسة",
+ "en": "T FORGE SENTRY POST",
+ "tag": "قتال",
+ "cat": "addons",
+ "line": "برج بيضرب الوحوش بسهام انت بتوفرها.",
+ "what": "استخدم الوتد على الأرض فيبقى المكان برج حراسة. كل ثانيتين البرج بيدوّر على أقرب وحش في حدود ١٦ بلوك، وبياخد سهم من أي صندوق جنبه (٤ بلوك)، وبيضرب الوحش. لو مفيش سهام البرج بيسكت وبيقولك وانت قريب منه. ٣ أبراج في نفس الوقت، sneak + استخدام بيشيلهم.",
+ "bullets": [
+  "١٦ بلوك مدى",
+  "سهم واحد كل ثانيتين",
+  "بياخد السهام من صندوق جنبه",
+  "مفيش سهام يعني مفيش دفاع",
+  "٣ أبراج في نفس الوقت",
+  "بيقولك لما يخلص سهام"
+ ],
+ "look": "وتد حديد فوقه برج خشب صغير.",
+ "how": "اصنعه من ٤ أقواس و١ عصاية و١ حديد. حطه على الأرض وحط صندوق سهام جنبه.",
+ "limit": "البرج بياخد سهم من صندوق في حدود ٤ بلوك كل ما يضرب، وبيضرب كل ثانيتين، فمعدل الاستهلاك ٣٠ سهم في الدقيقة لو فيه وحوش على طول. مابيضربش الوحوش اللي أبعد من ١٦ بلوك، ومابيشتريش سهام لوحده، ومابيشوفش من ورا الحيطة (بيضرب اللي في المدى بس).",
+ "kb": 54,
+ "size": 55285,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v37/sentry-post-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v37/sentry-post-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v63.0.0/TFORGE_SentryPost_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v37/sentry-post-cover.jpg"
 }]
+
 
 
 
