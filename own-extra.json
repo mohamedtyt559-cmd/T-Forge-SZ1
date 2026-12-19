@@ -258,7 +258,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v37/sentry-post-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v63.0.0/TFORGE_SentryPost_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v37/sentry-post-cover.jpg"
+},
+{
+ "slug": "the-workshop",
+ "ar": "الورشة",
+ "en": "T FORGE THE WORKSHOP",
+ "tag": "أدوات",
+ "cat": "addons",
+ "line": "سيب عدتك المتكسرة في الصندوق، والورشة بتصلّحها.",
+ "what": "استخدم المفتاح على صندوق، فبيبقى ورشة. حط فيه العدة اللي اتكسرت (أي حاجة ليها عمر زي الفأس والسيف والأقواس) وحط معدن (حديد أو نحاس أو ذهب) في نفس الصندوق أو أي صندوق في حدود ٤ بلوك. كل ٥ ثواني الورشة بتاخد سبيكة وتشيل ٤٠ نقطة تلف من حاجة واحدة، لحد ٨ حاجات في المرة. لو مفيش معدن بتقف. ورشتين في نفس الوقت، sneak + استخدام بيشيلهم.",
+ "bullets": [
+  "بتصلّح العدة لوحدها",
+  "سبيكة مقابل ٤٠ نقطة",
+  "٨ حاجات في المرة",
+  "٤ بلوك حوالين الورشة للصندوق",
+  "مفيش معدن يعني مفيش تصليح",
+  "ورشتين في نفس الوقت"
+ ],
+ "look": "مفتاح حديد بسيط.",
+ "how": "اصنعه من ٣ حديد و٢ عصاية. حطه على صندوق فيه عدتك المتكسرة، وحط حديد جنبه.",
+ "limit": "بتصلّح العدة اللي ليها عمر بس (مش البلوكات ولا الأكل)، وبتصرف سبيكة واحدة لكل ٤٠ نقطة تلف، يعني الفأس اللي فاضلها ٢٠٠ نقطة تاخد ٥ سبايك. مابتضيفش تحسينات ولا بتغيّر نوع العدة، ومابتصلّحش العدة اللي اتكسرت خلاص واختفت. ورشتين بس، وكل ورشة ٨ حاجات كل ٥ ثواني.",
+ "kb": 58,
+ "size": 59629,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v38/the-workshop-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v38/the-workshop-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v64.0.0/TFORGE_TheWorkshop_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v38/the-workshop-cover.jpg"
 }]
+
 
 
 
