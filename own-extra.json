@@ -284,7 +284,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v38/the-workshop-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v64.0.0/TFORGE_TheWorkshop_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v38/the-workshop-cover.jpg"
+},
+{
+ "slug": "the-kiln",
+ "ar": "الفرن",
+ "en": "T FORGE THE KILN",
+ "tag": "تعدين",
+ "cat": "addons",
+ "line": "حط الخام والفحم في الصندوق، والفرن بيشوي لوحده.",
+ "what": "استخدم الوتد على صندوق فبيبقى فرن. حط فيه الخام أو الرمل أو اللحمة أو الخشب، وحط فحم أو فحم نباتي في نفس الصندوق أو أي صندوق في حدود ٤ بلوك. كل ٥ ثواني الفرن بياخد فحمة ويشوي ٨ حاجات مرة واحدة ويرجّع الناتج في نفس الصندوق. لو مفيش فحم بيقف، ولو مفيش حاجة تتشوي مابيحرقش فحم. فرنين في نفس الوقت.",
+ "bullets": [
+  "٨ حاجات في المرة",
+  "خام لسبيكة، رمل لزجاج",
+  "لحمة مشوية، خشب لفحم نباتي",
+  "بيحرق فحمة كل مرة",
+  "مابيحرقش فحم على الفاضي",
+  "فرنين في نفس الوقت"
+ ],
+ "look": "وتد طوب نار جنبه لهب.",
+ "how": "اصنعه من ٨ طوب و١ قداحة. حطه على صندوق فيه خامك، وحط الفحم جنبه.",
+ "limit": "بيشوي القايمة اللي جواه بس (حديد وذهب ونحاس ورمل وحجر ولحمة وخشب)، وأي حاجة تانية بتفضل مكانها. فحمة واحدة لكل ٨ حاجات، فمعدل الاستهلاك فحمة كل ٥ ثواني طول ما فيه شغل. لو الصندوق اتملى والناتج مالقاش مكان بيقع جنب الصندوق. فرنين بس، ومابيشتريش فحم لوحده.",
+ "kb": 49,
+ "size": 49840,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v39/the-kiln-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v39/the-kiln-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v65.0.0/TFORGE_TheKiln_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v39/the-kiln-cover.jpg"
 }]
+
 
 
 
