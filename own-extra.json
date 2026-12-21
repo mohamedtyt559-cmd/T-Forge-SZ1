@@ -310,7 +310,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v39/the-kiln-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v65.0.0/TFORGE_TheKiln_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v39/the-kiln-cover.jpg"
+},
+{
+ "slug": "caltrops",
+ "ar": "الشوك",
+ "en": "T FORGE CALTROPS",
+ "tag": "قتال",
+ "cat": "addons",
+ "line": "انثر الشوك، وخلّي الوحوش تدوس عليه.",
+ "what": "استخدم الشوك وانت بتبص على الأرض، فبيتنثر في دايرة ٣ بلوك حوالين المكان. أي وحش يدوس على شوكة بياخد ضرر وبيبطّأ شوية، والشوكة اللي داس عليها بتخلص. كل نثرة بتحط ٢٠ شوكة، والحد ٤٠ شوكة في الأرض في نفس الوقت. sneak + استخدام بيشيلهم كلهم. مفيد عند باب البيت أو في ممر ضيق.",
+ "bullets": [
+  "٢٠ شوكة كل نثرة، ٤٠ في الأرض",
+  "ضرر وتباطؤ للوحوش",
+  "كل شوكة بتشتغل مرة واحدة",
+  "بتنثر في دايرة ٣ بلوك",
+  "اللاعبين والقرويين مابيتأذوش",
+  "sneak بيشيلهم"
+ ],
+ "look": "شوك حديد صغير.",
+ "how": "اصنعه من ٥ قطع حديد. انثره على الأرض في المكان اللي الوحوش بتمر منه.",
+ "limit": "بيأذي الوحوش بس، مش اللاعبين ولا القرويين ولا الحيوانات. كل شوكة بتشتغل مرة واحدة وبتختفي، فمحتاج تنثر من جديد. الشوك بيدوّر على وحش في نص بلوك من مكانه مرة كل ثانية، فلو الوحش جري بسرعة ممكن يعدي بين شوكتين. ٤٠ شوكة بس في الأرض في نفس الوقت، وكل نثرة ٢٠.",
+ "kb": 55,
+ "size": 56682,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v40/caltrops-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v40/caltrops-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v66.0.0/TFORGE_Caltrops_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v40/caltrops-cover.jpg"
 }]
+
 
 
 
