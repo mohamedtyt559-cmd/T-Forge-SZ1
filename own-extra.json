@@ -336,7 +336,34 @@
  "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v40/caltrops-cover.jpg",
  "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v66.0.0/TFORGE_Caltrops_v1.0.0.mcaddon",
  "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v40/caltrops-cover.jpg"
+},
+{
+ "slug": "fishing-net",
+ "ar": "الشبكة",
+ "en": "T FORGE FISHING NET",
+ "tag": "صيد",
+ "cat": "addons",
+ "line": "حط الشبكة في المية وسيبها تصطاد.",
+ "what": "بص على بلوك مية واستخدم الوتد، فالشبكة بتتحط هناك وبتفضل تصطاد لوحدها كل ٢٠ ثانية. الصيد بيعتمد على المية اللي حواليها: لو المية قليلة بتطلع سمكة واحدة، ولو المية غزيرة بتطلع سمكة وزيادة، ولو المية مش كفاية مفيش صيد. حط صندوق جنب الشبكة (٤ بلوك) والسمك بيروح فيه، ولو مفيش صندوق بيقع جنبها. ٣ شبك، sneak + استخدام بيشيلهم.",
+ "bullets": [
+  "بتصطاد لوحدها كل ٢٠ ثانية",
+  "المية الغزيرة بتدي أكتر",
+  "الصندوق جنبها بياخد السمك",
+  "٣ شبك في نفس الوقت",
+  "مفيش مية كفاية يعني مفيش صيد",
+  "sneak بيشيلهم"
+ ],
+ "look": "شبكة خيوط على وتد.",
+ "how": "اصنعها من ٨ خيوط. حطها في مية مفتوحة، وحط صندوق جنبها عشان تجمع.",
+ "limit": "الشبكة بتشوف المية في مربع ٥×٥ حوالينها وطبقة فوق وطبقة تحت، فالشبكة في نهر ضيق أو بركة صغيرة مابتجمعش. الصيد سمك عادي بس (سمك وسمك سلمون)، مفيش كنوز ولا حاجات نادرة. ٣ شبك، وكل واحدة بتصطاد كل ٢٠ ثانية.",
+ "kb": 57,
+ "size": 59124,
+ "icon": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v41/fishing-net-icon.jpg",
+ "illus": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v41/fishing-net-cover.jpg",
+ "url": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/originals-v67.0.0/TFORGE_FishingNet_v1.0.0.mcaddon",
+ "cover": "https://github.com/mohamedtyt559-cmd/T-Forge-SZ1/releases/download/art-v41/fishing-net-cover.jpg"
 }]
+
 
 
 
